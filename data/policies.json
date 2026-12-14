@@ -1,0 +1,39 @@
+[
+  {
+    "policy_id": "shinkong_xdd_2025",
+    "insurer": "新光人壽",
+    "name": "Go 實在門診手術暨處置醫療健康保險附約",
+    "category": "門診手術醫療險",
+    "keywords": [
+      "新光",
+      "新光人壽",
+      "Go實在",
+      "門診手術"
+    ],
+    "pdf_path": "data/pdfs/XDD_1_CT.pdf"
+  },
+  {
+    "policy_id": "cathay_med_2025",
+    "insurer": "國泰人壽",
+    "name": "真康順住院醫療終身保險",
+    "category": "住院醫療險",
+    "keywords": [
+      "國泰",
+      "國泰人壽",
+      "真康順"
+    ],
+    "pdf_path": "data/pdfs/cathay_med.pdf"
+  },
+  {
+    "policy_id": "fubon_cancer_2025",
+    "insurer": "富邦人壽",
+    "name": "愛實在防癌終身健康保險",
+    "category": "癌症險",
+    "keywords": [
+      "富邦",
+      "富邦人壽",
+      "愛實在"
+    ],
+    "pdf_path": "data/pdfs/fubon_cancer.pdf"
+  }
+]
