@@ -43,6 +43,7 @@ gcloud services enable \
   secretmanager.googleapis.com \
   sheets.googleapis.com \
   drive.googleapis.com \
+  generativelanguage.googleapis.com \
   --project "${PROJECT_ID}"
 
 echo "==> Artifact Registry repo：${AR_REPO}"
