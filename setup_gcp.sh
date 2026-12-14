@@ -107,7 +107,7 @@ gcloud iam service-accounts add-iam-policy-binding "${DEPLOY_SA}" \
   --project "${PROJECT_ID}" --quiet >/dev/null
 
 echo "==> Secret Manager 密鑰（只建容器，不寫入值）"
-for secret in LINE_CHANNEL_SECRET LINE_CHANNEL_ACCESS_TOKEN; do
+for secret in LINE_CHANNEL_SECRET LINE_CHANNEL_ACCESS_TOKEN GEMINI_API_KEY; do
   if ! gcloud secrets describe "${secret}" \
       --project "${PROJECT_ID}" >/dev/null 2>&1; then
     gcloud secrets create "${secret}" \
@@ -119,6 +119,12 @@ for secret in LINE_CHANNEL_SECRET LINE_CHANNEL_ACCESS_TOKEN; do
     --role "roles/secretmanager.secretAccessor" \
     --project "${PROJECT_ID}" --quiet >/dev/null
 done
+# 部署帳戶只需能查看 GEMINI_API_KEY 是否已有啟用版本（決定是否掛載），
+# viewer 不含讀取值權限。
+gcloud secrets add-iam-policy-binding GEMINI_API_KEY \
+  --member "serviceAccount:${DEPLOY_SA}" \
+  --role "roles/secretmanager.viewer" \
+  --project "${PROJECT_ID}" --quiet >/dev/null
 
 cat <<EOF
 
@@ -128,6 +134,8 @@ GCP 基礎設定完成。接下來請依序完成：
 1) 寫入 LINE 密鑰值（在 Cloud Shell 執行，不要把值貼到聊天或 repo）：
    printf %s '你的 Channel Secret' | gcloud secrets versions add LINE_CHANNEL_SECRET --data-file=- --project ${PROJECT_ID}
    printf %s '你的 Channel Access Token' | gcloud secrets versions add LINE_CHANNEL_ACCESS_TOKEN --data-file=- --project ${PROJECT_ID}
+   選用 AI 功能再寫入 Gemini 金鑰（未寫入時條款問答用關鍵字搜尋 fallback）：
+   printf %s '你的 Gemini API Key' | gcloud secrets versions add GEMINI_API_KEY --data-file=- --project ${PROJECT_ID}
 
 2) 部署步驟 5：把下面 5 個變數逐一加進 GitHub repo
    ${GITHUB_REPO} 的 Settings > Secrets and variables > Actions > Variables：
