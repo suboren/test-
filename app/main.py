@@ -32,6 +32,7 @@ def create_app(
     def root() -> dict[str, str]:
         return {"service": "insurance-line-bot", "status": "ok"}
 
+    @app.get("/health")
     @app.get("/healthz")
     def healthz() -> dict[str, str]:
         return {"status": "ok"}
