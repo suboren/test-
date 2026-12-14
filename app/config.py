@@ -1,45 +1,55 @@
-"""環境設定：所有密鑰只從環境變數讀取，絕不寫入程式碼或 log。"""
+"""集中管理環境變數與共用的 Gemini client。
 
-from __future__ import annotations
-
+load_dotenv() 必須在任何模組讀取環境變數之前執行，所以所有模組都從這裡取設定。
+Gemini client 採延遲建立，讓單元測試在沒有 API key 時也能匯入模組。
+"""
 import os
-from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
+from dotenv import load_dotenv
 
-@dataclass(frozen=True)
-class Settings:
-    """應用程式設定。"""
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
-    line_channel_secret: str = ""
-    line_channel_access_token: str = ""
-    google_sheet_id: str = ""
-    google_application_credentials: str = ""
-    pdf_dir: Path = Path("data/pdfs")
-    port: int = 8080
+# gemini-2.5-flash 已於 2026-10-16 停用；模型名稱一律可由環境變數覆寫
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+GEMINI_ROUTER_MODEL = os.getenv("GEMINI_ROUTER_MODEL") or GEMINI_MODEL
 
-    @classmethod
-    def from_env(cls) -> "Settings":
-        return cls(
-            line_channel_secret=os.environ.get("LINE_CHANNEL_SECRET", ""),
-            line_channel_access_token=os.environ.get(
-                "LINE_CHANNEL_ACCESS_TOKEN", ""
-            ),
-            google_sheet_id=os.environ.get("GOOGLE_SHEET_ID", ""),
-            google_application_credentials=os.environ.get(
-                "GOOGLE_APPLICATION_CREDENTIALS", ""
-            ),
-            pdf_dir=Path(os.environ.get("PDF_DIR", "data/pdfs")),
-            port=int(os.environ.get("PORT", "8080")),
-        )
+POLICY_CATALOG_PATH = os.getenv("POLICY_CATALOG_PATH", "data/policies.json")
+MEMORY_MAX_TURNS = int(os.getenv("MEMORY_MAX_TURNS", "6"))
 
-    @property
-    def sheets_configured(self) -> bool:
-        return bool(self.google_sheet_id)
+GOOGLE_SHEET_ID = os.getenv("GOOGLE_SHEET_ID", "").strip()
+GOOGLE_SHEET_WORKSHEET = os.getenv("GOOGLE_SHEET_WORKSHEET", "保單明細")
+GOOGLE_SHEET_CONTACT_WORKSHEET = os.getenv("GOOGLE_SHEET_CONTACT_WORKSHEET", "諮詢需求")
+GOOGLE_SERVICE_ACCOUNT_FILE = os.getenv("GOOGLE_SERVICE_ACCOUNT_FILE", "service_account.json")
+
+LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
+
+# Gemini 為選用：未設定 GEMINI_API_KEY 時，條款問答自動退回關鍵字搜尋，
+# 照片辨識與 AI 健診建議停用，其餘功能（選單、建檔紀錄、健診統計）照常。
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 
 
-def mask_user_id(user_id: str) -> str:
-    """遮罩 LINE user ID，只保留前後各 2 碼供除錯辨識。"""
-    if len(user_id) <= 4:
-        return "****"
-    return f"{user_id[:2]}***{user_id[-2:]}"
+def gemini_configured() -> bool:
+    return bool(GEMINI_API_KEY)
+
+
+def require_env(name: str) -> str:
+    value = os.getenv(name, "").strip()
+    if not value:
+        raise RuntimeError(f"缺少必要環境變數：{name}（請參考 .env.example）")
+    return value
+
+
+def resolve_path(path: str) -> Path:
+    """相對路徑一律以專案根目錄為基準，避免因啟動目錄不同而找不到檔案。"""
+    p = Path(path)
+    return p if p.is_absolute() else BASE_DIR / p
+
+
+@lru_cache(maxsize=1)
+def get_genai_client():
+    from google import genai
+
+    return genai.Client(api_key=require_env("GEMINI_API_KEY"))

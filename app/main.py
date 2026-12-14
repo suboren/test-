@@ -1,70 +1,451 @@
-"""FastAPI 入口：健康檢查與 LINE Webhook。"""
+"""智慧保險 LINE 助理 Bot — FastAPI 進入點。
 
-from __future__ import annotations
+/callback（及相容別名 /webhook）只做簽章驗證與事件解析，立即回 200；實際處理
+（呼叫 Gemini、Google Sheets）交給 BackgroundTasks 在背景執行緒進行，避免 LINE
+webhook 逾時重送。
 
-import json
+合併版說明：以 insurance-line-bot 版為主體（Gemini 條款問答、多保單路由、
+Flex 選單、照片辨識建檔、保單健診），並保留先前部署版的關鍵字搜尋 fallback
+（未設定 GEMINI_API_KEY 或 Gemini 呼叫失敗時，改以條款原文段落回覆）、
+/webhook 路徑與 /health 健康檢查，讓既有 LINE webhook 設定不需變更。
+"""
 import logging
+import threading
+import time
+from typing import Dict, List, Optional
+from urllib.parse import parse_qs
 
-from fastapi import FastAPI, Header, Request
-from fastapi.responses import JSONResponse
+from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Request
+from fastapi.responses import PlainTextResponse
+from linebot.v3 import WebhookParser
+from linebot.v3.exceptions import InvalidSignatureError
+from linebot.v3.messaging import (
+    ApiClient,
+    ApiException,
+    Configuration,
+    MessagingApi,
+    MessagingApiBlob,
+    PushMessageRequest,
+    ReplyMessageRequest,
+    ShowLoadingAnimationRequest,
+    TextMessage,
+)
+from linebot.v3.webhooks import (
+    FollowEvent,
+    ImageMessageContent,
+    MessageEvent,
+    PostbackEvent,
+    TextMessageContent,
+)
 
-from .config import Settings
-from .handlers import BotHandler
-from .line_client import verify_signature
-from .sheets import build_sheets_appender
+from app import config
+from app.conversation_memory import ConversationMemoryManager
+from app.flex_menus import build_insurance_main_menu, build_policy_selector_menu
+from app.insurance_ai import (
+    ask_insurance_question_with_history,
+    format_policy_extraction_message,
+    parse_policy_image,
+)
+from app.policy_analytics import format_user_summary_text, summarize_user_policies
+from app.policy_checkup import generate_policy_checkup_guide
+from app.pdf_search import extract_chunks, format_results, search as keyword_search
+from app.policy_registry import PolicyRegistry
+from app.sheets_exporter import PolicySheetsExporter
+from app.text_utils import to_line_text
 
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
+logging.basicConfig(
+    level=config.LOG_LEVEL,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+)
+logger = logging.getLogger("insurance-line-bot")
+
+parser = WebhookParser(config.require_env("LINE_CHANNEL_SECRET"))
+configuration = Configuration(access_token=config.require_env("LINE_CHANNEL_ACCESS_TOKEN"))
+
+registry = PolicyRegistry(config.POLICY_CATALOG_PATH)
+memory_manager = ConversationMemoryManager(max_turns=config.MEMORY_MAX_TURNS)
+sheets_exporter: Optional[PolicySheetsExporter] = (
+    PolicySheetsExporter() if config.GOOGLE_SHEET_ID else None
+)
+
+MENU_COMMANDS = {"選單", "功能", "主選單", "menu", "help", "幫助", "開始", "start"}
+SELECT_COMMANDS = {"切換保單", "選擇保單", "保單列表"}
+CLEAR_COMMANDS = {"忘記對話", "清除記憶", "重新開始"}
+CHECKUP_COMMANDS = {"保單健診", "我的保單", "保單摘要", "保費統計"}
+CANCEL_COMMANDS = {"取消", "不用了", "算了"}
+
+LOADING_SECONDS = 60  # 5 的倍數，最多 60
+CONTACT_WINDOW_SECONDS = 10 * 60
+GENERIC_ERROR = "系統暫時忙碌，請稍後再試一次 🙏"
 
 
-def create_app(
-    settings: Settings | None = None,
-    handler: BotHandler | None = None,
-) -> FastAPI:
-    settings = settings or Settings.from_env()
-    handler = handler or BotHandler(
-        settings, sheets=build_sheets_appender(settings)
+class PendingContactStore:
+    """記錄「已按下聯絡專人、等待使用者回覆聯絡時段」的使用者。"""
+
+    def __init__(self, ttl_seconds: int):
+        self.ttl = ttl_seconds
+        self._expires: Dict[str, float] = {}
+        self._lock = threading.Lock()
+
+    def add(self, user_id: str) -> None:
+        with self._lock:
+            self._expires[user_id] = time.time() + self.ttl
+
+    def discard(self, user_id: str) -> None:
+        with self._lock:
+            self._expires.pop(user_id, None)
+
+    def pop_if_active(self, user_id: str) -> bool:
+        with self._lock:
+            expires = self._expires.pop(user_id, None)
+        return expires is not None and expires > time.time()
+
+
+pending_contacts = PendingContactStore(CONTACT_WINDOW_SECONDS)
+
+
+# ---------------------------------------------------------------- 共用工具
+def _chat_id(event) -> Optional[str]:
+    src = event.source
+    return (
+        getattr(src, "group_id", None)
+        or getattr(src, "room_id", None)
+        or getattr(src, "user_id", None)
     )
 
-    app = FastAPI(title="insurance-line-bot")
 
-    @app.get("/")
-    def root() -> dict[str, str]:
-        return {"service": "insurance-line-bot", "status": "ok"}
+def _user_key(event) -> str:
+    """記憶與鎖定保單的 key：優先用 user_id，群組中未授權時退回聊天室 id。"""
+    return getattr(event.source, "user_id", None) or _chat_id(event) or "anonymous"
 
-    @app.get("/health")
-    @app.get("/healthz")
-    def healthz() -> dict[str, str]:
-        return {"status": "ok"}
 
-    @app.post("/webhook")
-    async def webhook(
-        request: Request,
-        x_line_signature: str = Header(default=""),
-    ) -> JSONResponse:
-        body = await request.body()
-        if not settings.line_channel_secret:
-            logger.warning("LINE_CHANNEL_SECRET 未設定，拒絕 webhook")
-            return JSONResponse(
-                status_code=503,
-                content={"detail": "LINE_CHANNEL_SECRET not configured"},
+def _send(api: MessagingApi, event, messages: List) -> None:
+    """優先 reply；reply token 逾時（處理太久）時改用 push 推給同一個聊天室。"""
+    try:
+        api.reply_message(ReplyMessageRequest(reply_token=event.reply_token, messages=messages))
+    except ApiException as e:
+        to = _chat_id(event)
+        if e.status == 400 and to:
+            logger.warning("reply 失敗（%s），改用 push 傳送", e.reason)
+            api.push_message(PushMessageRequest(to=to, messages=messages))
+        else:
+            raise
+
+
+def _start_loading(api: MessagingApi, event) -> None:
+    """Loading 動畫只支援一對一聊天。"""
+    if getattr(event.source, "type", "") != "user":
+        return
+    try:
+        api.show_loading_animation(
+            ShowLoadingAnimationRequest(chat_id=event.source.user_id, loading_seconds=LOADING_SECONDS)
+        )
+    except Exception:
+        logger.debug("show_loading_animation 失敗", exc_info=True)
+
+
+def _policy_label(policy: dict) -> str:
+    return f"【{policy['insurer']} - {policy['name']}】"
+
+
+# ---------------------------------------------------------------- 保單健診
+def _build_checkup_messages(user_id: str) -> List[TextMessage]:
+    if not sheets_exporter:
+        return [TextMessage(text="系統尚未設定 Google Sheets 試算表連線，暫時無法讀取您的保單紀錄。")]
+
+    try:
+        all_rows = sheets_exporter.fetch_all_records()
+    except Exception:
+        logger.exception("讀取 Google Sheets 失敗")
+        return [TextMessage(text="讀取保單試算表時發生錯誤，請稍後再試。")]
+
+    summary = summarize_user_policies(all_rows, target_user_id=user_id)
+    if summary.matched_rows == 0:
+        return [
+            TextMessage(
+                text=(
+                    "目前在系統中還找不到您的保單建檔紀錄喔！📋\n\n"
+                    "您可以先傳送清晰的「保單首頁」或「保障明細表」照片給我，"
+                    "我會自動幫您整理險種、保額並建檔，之後隨時輸入「保單健診」就能查看分析。"
+                )
             )
-        if not verify_signature(
-            body, x_line_signature, settings.line_channel_secret
-        ):
-            return JSONResponse(
-                status_code=400, content={"detail": "invalid signature"}
-            )
+        ]
+
+    summary_text = format_user_summary_text(summary)
+    try:
+        checkup_text = generate_policy_checkup_guide(summary)
+    except Exception:
+        logger.exception("產生健診建議失敗")
+        checkup_text = "AI 健診建議暫時無法產生，請稍後再輸入「保單健診」重試。"
+
+    return [
+        TextMessage(text=to_line_text(summary_text)),
+        TextMessage(text=to_line_text(checkup_text)),
+    ]
+
+
+# ---------------------------------------------------------------- 事件處理
+def handle_follow(api: MessagingApi, event: FollowEvent) -> None:
+    _send(
+        api,
+        event,
+        [
+            TextMessage(
+                text="您好！歡迎使用智慧保險助理，我可以幫您查詢保單條款、整理保單照片，並進行保單結構健診。"
+            ),
+            build_insurance_main_menu(),
+        ],
+    )
+
+
+def _record_contact(user_id: str, content: str) -> None:
+    if sheets_exporter:
         try:
-            payload = json.loads(body.decode("utf-8")) if body else {}
-        except (UnicodeDecodeError, json.JSONDecodeError):
-            return JSONResponse(
-                status_code=400, content={"detail": "invalid json"}
+            sheets_exporter.append_contact_request(user_id, content)
+            return
+        except Exception:
+            logger.exception("寫入諮詢需求失敗")
+    logger.info("專人諮詢需求 user=%s content=%s", user_id, content)
+
+
+def _answer_question(api: MessagingApi, event: MessageEvent, user_key: str, question: str) -> None:
+    _start_loading(api, event)
+
+    policy, auto_switched = registry.route_question(user_key, question)
+    if not policy:
+        _send(
+            api,
+            event,
+            [
+                TextMessage(text="請問您想查詢哪一張保單的條款呢？請先點選下方商品，或在問題中註明保險公司與商品名稱："),
+                build_policy_selector_menu(registry.policies.values()),
+            ],
+        )
+        return
+
+    policy_id = policy["policy_id"]
+    memory_manager.sync_policy_context(user_key, policy_id)
+
+    pdf_path = config.resolve_path(policy["pdf_path"])
+    answer = None
+    if config.gemini_configured():
+        try:
+            policy_file = registry.get_policy_file(policy_id)
+            answer = ask_insurance_question_with_history(
+                question=question,
+                policy_file=policy_file,
+                history=memory_manager.get_history(user_key),
+                policy_meta=policy,
             )
-        handler.handle_events(payload.get("events", []))
-        return JSONResponse(content={"status": "ok"})
+        except FileNotFoundError:
+            logger.error("條款 PDF 不存在：%s", policy.get("pdf_path"))
+            _send(api, event, [TextMessage(text=f"{_policy_label(policy)} 的條款檔案尚未上架，請稍後再試或改選其他商品。")])
+            return
+        except Exception:
+            logger.exception("Gemini 條款問答失敗，改用關鍵字搜尋")
+            answer = None
+    if not answer:
+        if not pdf_path.exists():
+            logger.error("條款 PDF 不存在：%s", policy.get("pdf_path"))
+            _send(api, event, [TextMessage(text=f"{_policy_label(policy)} 的條款檔案尚未上架，請稍後再試或改選其他商品。")])
+            return
+        # 無 Gemini 金鑰或 AI 失敗：以條款原文關鍵字搜尋回覆，附來源與頁碼
+        chunks = [c for c in extract_chunks(pdf_path.parent) if c.source == pdf_path.name]
+        answer = format_results(question, keyword_search(question, chunks))
+    memory_manager.append_turn(user_key, question, answer)
 
-    return app
+    if auto_switched:
+        header = f"🔄 已自動為您切換至：{_policy_label(policy)}"
+    else:
+        header = f"📌 查詢依據：{_policy_label(policy)}"
+    _send(api, event, [TextMessage(text=to_line_text(f"{header}\n\n{answer}"))])
 
 
-app = create_app()
+def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
+    user_key = _user_key(event)
+    user_text = event.message.text.strip()
+
+    if user_text.lower() in MENU_COMMANDS:
+        _send(api, event, [build_insurance_main_menu()])
+        return
+
+    if user_text in SELECT_COMMANDS:
+        _send(api, event, [build_policy_selector_menu(registry.policies.values())])
+        return
+
+    if user_text in CLEAR_COMMANDS:
+        memory_manager.clear(user_key)
+        pending_contacts.discard(user_key)
+        _send(api, event, [TextMessage(text="已為您清除先前的對話紀錄，我們重新開始查詢吧！")])
+        return
+
+    if user_text in CHECKUP_COMMANDS:
+        _start_loading(api, event)
+        _send(api, event, _build_checkup_messages(user_key))
+        return
+
+    if pending_contacts.pop_if_active(user_key):
+        if user_text in CANCEL_COMMANDS:
+            _send(api, event, [TextMessage(text="好的，已取消專人聯絡登記。")])
+        else:
+            _record_contact(user_key, user_text)
+            _send(api, event, [TextMessage(text="✅ 已收到您的諮詢需求，專人會在您方便的時段與您聯繫！")])
+        return
+
+    _answer_question(api, event, user_key, user_text)
+
+
+def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
+    user_key = _user_key(event)
+    params = parse_qs(event.postback.data)
+    action = params.get("action", [""])[0]
+
+    if action == "run_policy_checkup":
+        _start_loading(api, event)
+        _send(api, event, _build_checkup_messages(user_key))
+        return
+
+    if action == "show_policy_selector":
+        _send(api, event, [build_policy_selector_menu(registry.policies.values())])
+        return
+
+    if action == "select_policy":
+        policy_id = params.get("policy_id", [""])[0]
+        selected = registry.set_user_policy(user_key, policy_id)
+        if selected:
+            memory_manager.sync_policy_context(user_key, policy_id)
+            reply_text = (
+                f"✅ 已為您鎖定商品：\n{_policy_label(selected)}\n\n"
+                "現在您可以直接詢問這張保單的任何條款細節。"
+            )
+        else:
+            reply_text = "找不到該保單資料，請重新選擇。"
+    elif action == "guide_upload_policy":
+        reply_text = (
+            "📸 保單拍照上傳小提醒：\n"
+            "1. 請拍攝或選擇「保單首頁／保障明細表」。\n"
+            "2. 盡量保持光線充足、文字清晰，避免反光遮擋保額數字。\n"
+            "3. 建議上傳前先將「身分證字號」與「聯絡地址」遮蔽。\n\n"
+            "準備好後直接傳送圖片給我即可！"
+        )
+    elif action == "contact_advisor":
+        pending_contacts.add(user_key)
+        reply_text = (
+            "好的！👨‍💼 請直接回覆：\n"
+            "• 您方便聯繫的時段\n"
+            "• 想優先了解哪方面的保障\n\n"
+            "（10 分鐘內回覆有效；輸入「取消」可略過）"
+        )
+    else:
+        reply_text = "收到您的操作指令，請問有什麼我可以協助您的嗎？"
+
+    _send(api, event, [TextMessage(text=reply_text)])
+
+
+def handle_image_message(api: MessagingApi, blob_api: MessagingApiBlob, event: MessageEvent) -> None:
+    _start_loading(api, event)
+    user_key = _user_key(event)
+
+    if not config.gemini_configured():
+        _send(api, event, [TextMessage(text=(
+            "已收到保單照片 📸\n"
+            "AI 照片辨識尚未啟用（待設定 GEMINI_API_KEY），本次未建檔、系統也不保存照片本身。\n"
+            "條款查詢與選單功能可正常使用，輸入「選單」查看。"
+        ))])
+        return
+
+    try:
+        image_bytes = blob_api.get_message_content(message_id=event.message.id)
+        extraction = parse_policy_image(image_bytes)
+    except Exception:
+        logger.exception("保單圖片解析失敗")
+        _send(api, event, [TextMessage(text="保單圖片解析時發生錯誤，請確認圖片清晰後再試一次。")])
+        return
+
+    saved_rows = 0
+    sheet_failed = False
+    if sheets_exporter and extraction.is_insurance_document:
+        try:
+            saved_rows = sheets_exporter.append_policy_extraction(extraction=extraction, user_id=user_key)
+        except Exception:
+            logger.exception("Google Sheets 寫入失敗")
+            sheet_failed = True
+
+    reply_text = format_policy_extraction_message(extraction, saved_rows=saved_rows)
+    if saved_rows > 0:
+        reply_text += "\n\n💡 輸入「保單健診」即可查看您目前的總保費與保障結構分析。"
+    elif sheet_failed:
+        reply_text += "\n\n⚠️ 本次結果寫入試算表失敗，尚未建檔，請稍後重新上傳。"
+
+    _send(api, event, [TextMessage(text=to_line_text(reply_text))])
+
+
+def _dispatch(api: MessagingApi, blob_api: MessagingApiBlob, event) -> None:
+    if isinstance(event, FollowEvent):
+        handle_follow(api, event)
+    elif isinstance(event, MessageEvent):
+        if isinstance(event.message, TextMessageContent):
+            handle_text_message(api, event)
+        elif isinstance(event.message, ImageMessageContent):
+            handle_image_message(api, blob_api, event)
+        else:
+            _send(api, event, [TextMessage(text="目前支援文字提問與保單照片喔！輸入「選單」可查看所有功能。")])
+    elif isinstance(event, PostbackEvent):
+        handle_postback(api, event)
+
+
+def process_events(events: list) -> None:
+    with ApiClient(configuration) as api_client:
+        api = MessagingApi(api_client)
+        blob_api = MessagingApiBlob(api_client)
+        for event in events:
+            try:
+                _dispatch(api, blob_api, event)
+            except Exception:
+                logger.exception("處理事件失敗：%s", type(event).__name__)
+                if getattr(event, "reply_token", None):
+                    try:
+                        _send(api, event, [TextMessage(text=GENERIC_ERROR)])
+                    except Exception:
+                        logger.exception("錯誤訊息回覆失敗")
+
+
+# ---------------------------------------------------------------- FastAPI
+app = FastAPI(title="Insurance LINE Bot")
+
+
+@app.get("/")
+def root():
+    return {"service": "insurance-line-bot", "status": "ok"}
+
+
+@app.get("/health")
+@app.get("/healthz")
+def health():
+    return {
+        "status": "ok",
+        "policies": len(registry.policies),
+        "sheets": bool(sheets_exporter),
+        "gemini": config.gemini_configured(),
+    }
+
+
+@app.post("/callback", response_class=PlainTextResponse)
+@app.post("/webhook", response_class=PlainTextResponse)
+async def callback(
+    request: Request,
+    background_tasks: BackgroundTasks,
+    x_line_signature: Optional[str] = Header(None, alias="X-Line-Signature"),
+):
+    if not x_line_signature:
+        raise HTTPException(status_code=400, detail="Missing X-Line-Signature")
+
+    body_text = (await request.body()).decode("utf-8")
+    try:
+        events = parser.parse(body_text, x_line_signature)
+    except InvalidSignatureError:
+        raise HTTPException(status_code=400, detail="Invalid signature")
+
+    if events:
+        background_tasks.add_task(process_events, events)
+    return "OK"

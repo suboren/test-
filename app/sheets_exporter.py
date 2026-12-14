@@ -1,0 +1,143 @@
+import logging
+import os
+import threading
+from datetime import datetime
+from typing import Dict, List, Optional
+from zoneinfo import ZoneInfo
+
+import google.auth
+import gspread
+from google.oauth2.service_account import Credentials
+
+from app.config import (
+    GOOGLE_SERVICE_ACCOUNT_FILE,
+    GOOGLE_SHEET_CONTACT_WORKSHEET,
+    GOOGLE_SHEET_ID,
+    GOOGLE_SHEET_WORKSHEET,
+    resolve_path,
+)
+from app.insurance_ai import PolicyImageExtraction, mask_policy_number
+
+logger = logging.getLogger(__name__)
+
+SCOPES = [
+    "https://www.googleapis.com/auth/spreadsheets",
+    "https://www.googleapis.com/auth/drive",
+]
+TZ = ZoneInfo("Asia/Taipei")
+
+HEADERS = [
+    "建檔時間",
+    "LINE User ID",
+    "保險公司",
+    "保單號碼",
+    "生效日期",
+    "繳別",
+    "總保費",
+    "險種名稱",
+    "主/附約",
+    "保額/計畫別",
+    "繳費年期",
+    "單項保費",
+    "辨識備註",
+]
+CONTACT_HEADERS = ["登記時間", "LINE User ID", "諮詢需求內容"]
+
+
+def _now_str() -> str:
+    return datetime.now(TZ).strftime("%Y-%m-%d %H:%M:%S")
+
+
+class PolicySheetsExporter:
+    """以 Service Account 讀寫 Google Sheets。
+
+    寫入一律使用 RAW，避免 OCR 結果中以「=」開頭的字串被當成公式執行。
+    """
+
+    def __init__(
+        self,
+        spreadsheet_id: Optional[str] = None,
+        worksheet_name: Optional[str] = None,
+        credentials_path: Optional[str] = None,
+        contact_worksheet_name: Optional[str] = None,
+    ):
+        self.spreadsheet_id = spreadsheet_id or GOOGLE_SHEET_ID
+        if not self.spreadsheet_id:
+            raise RuntimeError("未設定 GOOGLE_SHEET_ID")
+        self.worksheet_name = worksheet_name or GOOGLE_SHEET_WORKSHEET
+        self.contact_worksheet_name = contact_worksheet_name or GOOGLE_SHEET_CONTACT_WORKSHEET
+        self.credentials_path = str(resolve_path(credentials_path or GOOGLE_SERVICE_ACCOUNT_FILE))
+        self._spreadsheet = None
+        self._worksheets: Dict[str, gspread.Worksheet] = {}
+        self._lock = threading.Lock()
+
+    def _get_spreadsheet(self):
+        if self._spreadsheet is None:
+            if os.path.exists(self.credentials_path):
+                creds = Credentials.from_service_account_file(self.credentials_path, scopes=SCOPES)
+            else:
+                # Cloud Run 等環境：直接使用服務本身的身分（把試算表共用給該服務帳戶即可）
+                creds, _ = google.auth.default(scopes=SCOPES)
+            self._spreadsheet = gspread.authorize(creds).open_by_key(self.spreadsheet_id)
+        return self._spreadsheet
+
+    def _get_worksheet(self, title: str, headers: List[str]) -> gspread.Worksheet:
+        with self._lock:
+            if title in self._worksheets:
+                return self._worksheets[title]
+            spreadsheet = self._get_spreadsheet()
+            try:
+                ws = spreadsheet.worksheet(title)
+            except gspread.WorksheetNotFound:
+                ws = spreadsheet.add_worksheet(title=title, rows=1000, cols=max(20, len(headers)))
+            first_row = ws.row_values(1)
+            if not first_row:
+                ws.append_row(headers, value_input_option="RAW")
+            elif first_row[: len(headers)] != headers:
+                logger.warning("工作表「%s」的標題列與預期不同，請確認欄位順序", title)
+            self._worksheets[title] = ws
+            return ws
+
+    def append_policy_extraction(self, extraction: PolicyImageExtraction, user_id: str = "") -> int:
+        if not extraction.is_insurance_document:
+            return 0
+
+        ws = self._get_worksheet(self.worksheet_name, HEADERS)
+        common_prefix = [
+            _now_str(),
+            user_id,
+            extraction.insurer or "",
+            mask_policy_number(extraction.policy_number),
+            extraction.effective_date or "",
+            extraction.payment_frequency or "",
+            extraction.total_premium or "",
+        ]
+        note = extraction.missing_or_blurry_notes or ""
+
+        rows: List[List[str]] = []
+        for item in extraction.coverages:
+            rows.append(
+                common_prefix
+                + [
+                    item.plan_name,
+                    item.plan_type,
+                    item.sum_insured,
+                    item.payment_term,
+                    item.premium or "",
+                    note,
+                ]
+            )
+        if not rows:
+            rows.append(common_prefix + ["", "", "", "", "", note or "未偵測到險種明細表格"])
+
+        ws.append_rows(rows, value_input_option="RAW")
+        return len(rows)
+
+    def fetch_all_records(self) -> List[Dict[str, str]]:
+        ws = self._get_worksheet(self.worksheet_name, HEADERS)
+        # 保持字串，避免保單號碼、日期被轉成數字
+        return ws.get_all_records(numericise_ignore=["all"])
+
+    def append_contact_request(self, user_id: str, content: str) -> None:
+        ws = self._get_worksheet(self.contact_worksheet_name, CONTACT_HEADERS)
+        ws.append_row([_now_str(), user_id, content], value_input_option="RAW")
