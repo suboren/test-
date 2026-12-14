@@ -10,6 +10,7 @@ Flex 選單、照片辨識建檔、保單健診），並保留先前部署版的
 /webhook 路徑與 /health 健康檢查，讓既有 LINE webhook 設定不需變更。
 """
 import logging
+import re
 import threading
 import time
 from typing import Dict, List, Optional
@@ -102,6 +103,56 @@ class PendingContactStore:
 
 
 pending_contacts = PendingContactStore(CONTACT_WINDOW_SECONDS)
+
+EVENT_DEDUPE_TTL_SECONDS = 60 * 60
+QUESTION_DEDUPE_TTL_SECONDS = 30 * 60
+
+
+class DedupeStore:
+    """記住已處理的事件/問題，避免重複回覆同一內容。
+
+    - LINE webhook 重送（redelivery）會帶相同 webhook_event_id，直接略過。
+    - 同一使用者短時間內重複問同一問題，不再重傳整段回答。
+    """
+
+    def __init__(self, ttl_seconds: int, max_entries: int = 5000):
+        self.ttl = ttl_seconds
+        self.max_entries = max_entries
+        self._seen: Dict[str, float] = {}
+        self._lock = threading.Lock()
+
+    def check_and_mark(self, key: str) -> bool:
+        """第一次見到回傳 False 並記錄；TTL 內重複出現回傳 True。"""
+        now = time.time()
+        with self._lock:
+            self._prune(now)
+            if key in self._seen:
+                return True
+            self._seen[key] = now + self.ttl
+            return False
+
+    def discard(self, key: str) -> None:
+        with self._lock:
+            self._seen.pop(key, None)
+
+    def clear(self) -> None:
+        with self._lock:
+            self._seen.clear()
+
+    def _prune(self, now: float) -> None:
+        expired = [k for k, exp in self._seen.items() if exp <= now]
+        for k in expired:
+            del self._seen[k]
+        while len(self._seen) >= self.max_entries:
+            self._seen.pop(next(iter(self._seen)))
+
+
+event_dedupe = DedupeStore(EVENT_DEDUPE_TTL_SECONDS)
+question_dedupe = DedupeStore(QUESTION_DEDUPE_TTL_SECONDS)
+
+
+def _normalize_question(text: str) -> str:
+    return re.sub(r"[\s，。？！?.,、；;：:「」『』（）()]+", "", text).lower()
 
 
 # ---------------------------------------------------------------- 共用工具
@@ -276,6 +327,7 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
     if user_text in CLEAR_COMMANDS:
         memory_manager.clear(user_key)
         pending_contacts.discard(user_key)
+        question_dedupe.clear()
         _send(api, event, [TextMessage(text="已為您清除先前的對話紀錄，我們重新開始查詢吧！")])
         return
 
@@ -292,7 +344,15 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
             _send(api, event, [TextMessage(text="✅ 已收到您的諮詢需求，專人會在您方便的時段與您聯繫！")])
         return
 
-    _answer_question(api, event, user_key, user_text)
+    dedupe_key = f"{user_key}:{_normalize_question(user_text)}"
+    if question_dedupe.check_and_mark(dedupe_key):
+        _send(api, event, [TextMessage(text="這個問題剛剛回答過了，請參考上一則回覆 🙏\n想查其他保單或換個問法，直接傳給我就可以。")])
+        return
+    try:
+        _answer_question(api, event, user_key, user_text)
+    except Exception:
+        question_dedupe.discard(dedupe_key)  # 回答失敗時允許重問
+        raise
 
 
 def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
@@ -381,6 +441,10 @@ def handle_image_message(api: MessagingApi, blob_api: MessagingApiBlob, event: M
 
 
 def _dispatch(api: MessagingApi, blob_api: MessagingApiBlob, event) -> None:
+    event_id = getattr(event, "webhook_event_id", None)
+    if event_id and event_dedupe.check_and_mark(str(event_id)):
+        logger.info("略過重複 webhook 事件 %s", event_id)
+        return
     if isinstance(event, FollowEvent):
         handle_follow(api, event)
     elif isinstance(event, MessageEvent):
