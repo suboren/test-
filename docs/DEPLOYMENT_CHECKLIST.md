@@ -26,7 +26,7 @@ LINE 官方帳號與 Messaging API channel 已建立、GCP 專案已建立並啟
 
 ## 步驟 6：條款 PDF
 
-- [ ] 兩份條款 PDF 已放到 `data/pdfs/`（注意：repo 公開，勿放個人資料）
+- [ ] 條款 PDF 已放到 `data/pdfs/`（注意：repo 公開，勿放個人資料），且已在 `data/policies.json` 登記商品（policy_id、保險公司、名稱、關鍵字、pdf_path）
 - [ ] 已 commit 並 push 到 `main`
 
 ## 步驟 7：觸發部署
@@ -49,7 +49,7 @@ LINE 官方帳號與 Messaging API channel 已建立、GCP 專案已建立並啟
 - [ ] 自動回應訊息：關閉
 - [ ] Webhook URL 為 `<Cloud Run URL>/webhook`，按「驗證」成功
 - [ ] 用手機傳「幫助」給官方帳號，確認 Bot 有回覆選單
-- [ ] 傳一個條款關鍵字（例如「住院」），確認有回覆條款段落
+- [ ] 傳一個條款關鍵字（例如「手術」），確認有回覆條款段落與查詢依據
 
 ## 選用步驟 10：建立試算表
 
@@ -61,5 +61,13 @@ LINE 官方帳號與 Messaging API channel 已建立、GCP 專案已建立並啟
 
 - [ ] GitHub Actions Variables 新增 `GOOGLE_SHEET_ID=<試算表 ID>`
 - [ ] 重新觸發部署（步驟 7）
-- [ ] 傳一張照片給 Bot，確認試算表新增一列「照片建檔」
-- [ ] 完成一次「保單健診」，確認試算表新增一列「保單健診」
+- [ ] 傳一張保單照片給 Bot，確認試算表「保單明細」工作表新增險種明細列（需先完成下方 Gemini 金鑰）
+- [ ] 輸入「保單健診」，確認回覆保費／保障統計（AI 建議需 Gemini 金鑰）
+
+## 選用步驟 12：啟用 Gemini AI（條款問答、照片辨識、AI 健診建議）
+
+- [ ] 在 Cloud Shell 以隱藏輸入寫入 `GEMINI_API_KEY` 到 Secret Manager
+      （不要把金鑰貼到聊天或 repo；容器與權限由 `setup_gcp.sh` 建立）
+- [ ] 重新觸發部署（步驟 7）；workflow 偵測到金鑰版本後會自動掛載
+- [ ] 開啟 `<Cloud Run URL>/health`，確認 `"gemini": true`
+- [ ] 傳一個條款問題，確認回覆為 AI 整理答案（而非原文段落）
