@@ -8,7 +8,7 @@ from google.genai import types
 from pydantic import BaseModel, Field
 
 from app import config
-from app.config import GEMINI_ROUTER_MODEL, get_genai_client, resolve_path
+from app.config import GEMINI_ROUTER_MODEL, generate_content, resolve_path
 
 logger = logging.getLogger(__name__)
 
@@ -136,7 +136,7 @@ class PolicyRegistry:
 - 不得回傳目錄以外的 policy_id。"""
 
         try:
-            response = get_genai_client().models.generate_content(
+            response = generate_content(
                 model=GEMINI_ROUTER_MODEL,
                 contents=router_prompt,
                 config=types.GenerateContentConfig(

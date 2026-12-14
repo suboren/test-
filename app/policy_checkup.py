@@ -3,7 +3,7 @@ import logging
 
 from google.genai import types
 
-from app.config import GEMINI_MODEL, get_genai_client
+from app.config import GEMINI_MODEL, generate_content
 from app.policy_analytics import UserPolicySummary, format_user_summary_text
 
 logger = logging.getLogger(__name__)
@@ -60,7 +60,7 @@ def generate_policy_checkup_guide(summary: UserPolicySummary) -> str:
 【保單健診檢視重點】列出 3～4 個值得留意的結構或資料盲點（例如：計畫別需對照條款看實支上限、跨類別保障平衡、繳別換算提醒等）。
 【建議提問與確認方向】提供 3～4 個具體問題或補充資訊方向（例如：詢問特定保單的等待期／除外責任、補充家庭責任或預算考量）。"""
 
-    response = get_genai_client().models.generate_content(
+    response = generate_content(
         model=GEMINI_MODEL,
         contents=prompt,
         config=types.GenerateContentConfig(

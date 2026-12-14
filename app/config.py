@@ -3,7 +3,9 @@
 load_dotenv() 必須在任何模組讀取環境變數之前執行，所以所有模組都從這裡取設定。
 Gemini client 採延遲建立，讓單元測試在沒有 API key 時也能匯入模組。
 """
+import logging
 import os
+import time
 from functools import lru_cache
 from pathlib import Path
 
@@ -15,6 +17,8 @@ load_dotenv(BASE_DIR / ".env")
 # gemini-2.5-flash 已於 2026-10-16 停用；模型名稱一律可由環境變數覆寫
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 GEMINI_ROUTER_MODEL = os.getenv("GEMINI_ROUTER_MODEL") or GEMINI_MODEL
+# 主模型忙碌（503/429）時的備援模型
+GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.6-flash")
 
 POLICY_CATALOG_PATH = os.getenv("POLICY_CATALOG_PATH", "data/policies.json")
 MEMORY_MAX_TURNS = int(os.getenv("MEMORY_MAX_TURNS", "6"))
@@ -53,3 +57,37 @@ def get_genai_client():
     from google import genai
 
     return genai.Client(api_key=require_env("GEMINI_API_KEY"))
+
+
+logger = logging.getLogger(__name__)
+
+
+def generate_content(contents, config=None, model=None):
+    """呼叫 Gemini，遇到暫時性錯誤（429/503）自動重試，仍失敗改用備援模型。
+
+    2026-12-15 實測主模型尖峰時段回 503 UNAVAILABLE（high demand），
+    單次呼叫直接失敗會讓健診/問答整段掛掉，故集中在此處理。
+    """
+    primary = model or GEMINI_MODEL
+    models = [primary]
+    if GEMINI_FALLBACK_MODEL and GEMINI_FALLBACK_MODEL != primary:
+        models.append(GEMINI_FALLBACK_MODEL)
+    last_exc = None
+    for model_name in models:
+        for attempt in range(3):
+            try:
+                return get_genai_client().models.generate_content(
+                    model=model_name, contents=contents, config=config
+                )
+            except Exception as exc:
+                last_exc = exc
+                code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+                if code not in (429, 500, 503):
+                    raise
+                logger.warning(
+                    "Gemini 呼叫暫時失敗 model=%s attempt=%s code=%s",
+                    model_name, attempt + 1, code,
+                )
+                if attempt < 2:
+                    time.sleep(2 * (attempt + 1))
+    raise last_exc

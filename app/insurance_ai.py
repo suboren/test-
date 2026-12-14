@@ -7,7 +7,7 @@ from google.genai import types
 from PIL import Image
 from pydantic import BaseModel, Field
 
-from app.config import GEMINI_MODEL, get_genai_client
+from app.config import GEMINI_MODEL, generate_content
 
 logger = logging.getLogger(__name__)
 
@@ -65,7 +65,7 @@ def ask_insurance_question_with_history(
     current_parts.append(types.Part.from_text(text=prefix + question))
     contents.append(types.Content(role="user", parts=current_parts))
 
-    response = get_genai_client().models.generate_content(
+    response = generate_content(
         model=GEMINI_MODEL,
         contents=contents,
         config=types.GenerateContentConfig(
@@ -101,7 +101,7 @@ def parse_policy_image(image_bytes: bytes) -> PolicyImageExtraction:
 - 數字與單位（如萬元、元、計畫別、日額）務必與圖片一致，看不清楚的欄位請留空並在備註說明，切勿猜測。
 - 不要擷取身分證字號、出生日期、地址、電話等個人資料。"""
 
-    response = get_genai_client().models.generate_content(
+    response = generate_content(
         model=GEMINI_MODEL,
         contents=[
             types.Part.from_bytes(data=bytes(image_bytes), mime_type=_detect_mime_type(image_bytes)),
