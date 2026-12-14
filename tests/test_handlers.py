@@ -27,13 +27,23 @@ def sent(monkeypatch):
         main, "ask_insurance_question_with_history", lambda **kw: f"回答：{kw['question']}"
     )
     main.memory_manager.clear("U1")
+    main.event_dedupe.clear()
+    main.question_dedupe.clear()
     main.registry._user_active_policy.clear()
     return out
 
 
+_event_seq = [0]
+
+
+def _next_event_id():
+    _event_seq[0] += 1
+    return f"e{_event_seq[0]}"
+
+
 def text_event(text, user="U1"):
     return MessageEvent(
-        type="message", mode="active", timestamp=0, webhook_event_id="e", reply_token="t",
+        type="message", mode="active", timestamp=0, webhook_event_id=_next_event_id(), reply_token="t",
         delivery_context={"isRedelivery": False}, source=UserSource(type="user", user_id=user),
         message=TextMessageContent(type="text", id="1", text=text, quote_token="q"),
     )
@@ -41,7 +51,7 @@ def text_event(text, user="U1"):
 
 def postback_event(data, user="U1"):
     return PostbackEvent(
-        type="postback", mode="active", timestamp=0, webhook_event_id="e", reply_token="t",
+        type="postback", mode="active", timestamp=0, webhook_event_id=_next_event_id(), reply_token="t",
         delivery_context={"isRedelivery": False}, source=UserSource(type="user", user_id=user),
         postback=PostbackContent(data=data),
     )
@@ -123,3 +133,20 @@ def test_image_flow_survives_sheet_failure(sent, monkeypatch):
     assert "終身壽險" in reply and "******5678" in reply
     assert "寫入試算表失敗" in reply
     assert "AB12345678" not in reply
+
+
+def test_duplicate_question_not_answered_twice(sent):
+    run(text_event("等待期幾天？"))
+    run(text_event("等待期幾天?"))  # 標點不同視為同一問題
+    assert sent[0][0].text.startswith("📌 查詢依據")
+    assert "剛剛回答過了" in sent[1][0].text
+    # 不同使用者問同一問題不受影響
+    run(text_event("等待期幾天？", user="U2"))
+    assert sent[2][0].text.startswith("📌 查詢依據")
+
+
+def test_duplicate_webhook_event_ignored(sent):
+    event = text_event("選單")
+    run(event)
+    run(event)  # LINE 重送相同 webhook_event_id
+    assert len(sent) == 1
