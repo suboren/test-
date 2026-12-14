@@ -28,7 +28,7 @@ LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
 
 # Gemini 為選用：未設定 GEMINI_API_KEY 時，條款問答自動退回關鍵字搜尋，
 # 照片辨識與 AI 健診建議停用，其餘功能（選單、建檔紀錄、健診統計）照常。
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip().strip()
 
 
 def gemini_configured() -> bool:
