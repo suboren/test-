@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+*.key
+credentials.json
+service-account*.json
+# 本機下載的照片不進 repo（data/pdfs 的條款 PDF 依部署步驟 6 需要 commit，不要忽略）
+downloads/
+photos/
+.DS_Store

@@ -1,0 +1,10 @@
+.git
+.venv
+__pycache__
+tests
+docs
+.env
+*.key
+credentials.json
+downloads
+photos
