@@ -1,128 +1,125 @@
-import unittest
+"""以假的 LINE API 與 Gemini 跑完整事件流程，確認各 handler 串接正確。"""
+from types import SimpleNamespace
 
-from app.config import Settings
-from app.handlers import BotHandler
-from app.pdf_search import Chunk
+import pytest
+from linebot.v3.messaging import FlexMessage
+from linebot.v3.webhooks import (
+    ImageMessageContent,
+    MessageEvent,
+    PostbackContent,
+    PostbackEvent,
+    TextMessageContent,
+    UserSource,
+)
+
+import app.main as main
+from app.insurance_ai import CoverageItem, PolicyImageExtraction
 
 
-class FakeSheets:
-    def __init__(self):
-        self.rows = []
-
-    def append_row(self, values):
-        self.rows.append(values)
-        return True
-
-
-def make_handler(chunks=None, sheets=None):
-    replies = []
-    handler = BotHandler(
-        Settings(),
-        sheets=sheets,
-        reply_sender=lambda token, msgs: replies.append((token, msgs)),
-        chunks_provider=lambda: chunks or [],
+@pytest.fixture
+def sent(monkeypatch):
+    out = []
+    monkeypatch.setattr(main, "_send", lambda api, event, msgs: out.append(msgs))
+    monkeypatch.setattr(main, "_start_loading", lambda api, event: None)
+    monkeypatch.setattr(main.registry, "get_policy_file", lambda pid: None)
+    monkeypatch.setattr(main.registry, "_llm_route", lambda q, c: None)
+    monkeypatch.setattr(
+        main, "ask_insurance_question_with_history", lambda **kw: f"回答：{kw['question']}"
     )
-    return handler, replies
+    main.memory_manager.clear("U1")
+    main.registry._user_active_policy.clear()
+    return out
 
 
-def text_event(text, user="U1234567890"):
-    return {
-        "type": "message",
-        "replyToken": "reply-token",
-        "source": {"userId": user},
-        "message": {"type": "text", "text": text},
-    }
+def text_event(text, user="U1"):
+    return MessageEvent(
+        type="message", mode="active", timestamp=0, webhook_event_id="e", reply_token="t",
+        delivery_context={"isRedelivery": False}, source=UserSource(type="user", user_id=user),
+        message=TextMessageContent(type="text", id="1", text=text, quote_token="q"),
+    )
 
 
-def last_reply(replies):
-    return replies[-1][1][0]["text"]
+def postback_event(data, user="U1"):
+    return PostbackEvent(
+        type="postback", mode="active", timestamp=0, webhook_event_id="e", reply_token="t",
+        delivery_context={"isRedelivery": False}, source=UserSource(type="user", user_id=user),
+        postback=PostbackContent(data=data),
+    )
 
 
-class HandlerTest(unittest.TestCase):
-    def test_help_menu(self):
-        handler, replies = make_handler()
-        handler.handle_events([text_event("幫助")])
-        self.assertIn("條款查詢", last_reply(replies))
-        self.assertIn("保單健診", last_reply(replies))
-
-    def test_follow_sends_menu(self):
-        handler, replies = make_handler()
-        handler.handle_events(
-            [{"type": "follow", "replyToken": "t", "source": {"userId": "U1"}}]
-        )
-        self.assertIn("保險小幫手", last_reply(replies))
-
-    def test_search_without_pdfs_graceful(self):
-        handler, replies = make_handler(chunks=[])
-        handler.handle_events([text_event("查詢 住院")])
-        self.assertIn("還沒有上傳", last_reply(replies))
-
-    def test_search_with_chunks(self):
-        chunks = [Chunk("medical.pdf", 3, "住院醫療保險金給付規定如下。")]
-        handler, replies = make_handler(chunks=chunks)
-        handler.handle_events([text_event("住院")])
-        self.assertIn("medical.pdf", last_reply(replies))
-
-    def test_health_check_flow_without_sheets(self):
-        handler, replies = make_handler()
-        handler.handle_events([text_event("保單健診")])
-        self.assertIn("第 1 題", last_reply(replies))
-        for answer in ["30-39 歲", "醫療險", "住院醫療", "3000 元"]:
-            handler.handle_events([text_event(answer)])
-        summary = last_reply(replies)
-        self.assertIn("資料已收集完成", summary)
-        self.assertIn("試算表尚未設定", summary)
-
-    def test_health_check_writes_to_sheets_when_configured(self):
-        sheets = FakeSheets()
-        handler, replies = make_handler(sheets=sheets)
-        handler.handle_events([text_event("保單健診")])
-        for answer in ["40-49 歲", "無", "重大疾病", "5000 元"]:
-            handler.handle_events([text_event(answer)])
-        self.assertEqual(len(sheets.rows), 1)
-        self.assertEqual(sheets.rows[0][0], "保單健診")
-        # user ID 必須遮罩，不得寫入完整 ID
-        self.assertNotIn("U1234567890", str(sheets.rows[0]))
-        self.assertIn("已寫入", last_reply(replies))
-
-    def test_health_check_cancel(self):
-        handler, replies = make_handler()
-        handler.handle_events([text_event("保單健診")])
-        handler.handle_events([text_event("取消")])
-        self.assertIn("已取消", last_reply(replies))
-
-    def test_image_without_sheets_graceful(self):
-        handler, replies = make_handler()
-        handler.handle_events(
-            [
-                {
-                    "type": "message",
-                    "replyToken": "t",
-                    "source": {"userId": "U1234567890"},
-                    "message": {"type": "image", "id": "msg-1"},
-                }
-            ]
-        )
-        self.assertIn("已收到保單照片", last_reply(replies))
-        self.assertIn("尚未設定", last_reply(replies))
-
-    def test_image_writes_metadata_row_when_sheets_configured(self):
-        sheets = FakeSheets()
-        handler, replies = make_handler(sheets=sheets)
-        handler.handle_events(
-            [
-                {
-                    "type": "message",
-                    "replyToken": "t",
-                    "source": {"userId": "U1234567890"},
-                    "message": {"type": "image", "id": "msg-1"},
-                }
-            ]
-        )
-        self.assertEqual(sheets.rows[0][0], "照片建檔")
-        self.assertEqual(sheets.rows[0][3], "msg-1")
-        self.assertIn("已寫入", last_reply(replies))
+def run(event):
+    main._dispatch(SimpleNamespace(), SimpleNamespace(get_message_content=lambda message_id: b"img"), event)
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test_menu_and_selector(sent):
+    run(text_event("選單"))
+    run(text_event("切換保單"))
+    assert isinstance(sent[0][0], FlexMessage) and isinstance(sent[1][0], FlexMessage)
+
+
+def test_question_without_policy_defaults_to_available_pdf(sent):
+    # 只有一份條款 PDF 上架時，泛問直接以該保單回答並標示查詢依據
+    run(text_event("等待期幾天？"))
+    assert sent[0][0].text.startswith("📌 查詢依據：【新光人壽")
+
+
+def test_select_then_ask_shows_basis_and_records_memory(sent):
+    run(postback_event("action=select_policy&policy_id=cathay_med_2025"))
+    run(text_event("等待期幾天？"))
+    assert "已為您鎖定商品" in sent[0][0].text
+    assert sent[1][0].text.startswith("📌 查詢依據：【國泰人壽")
+    assert len(main.memory_manager.get_history("U1")) == 2
+
+
+def test_auto_switch_clears_memory(sent):
+    run(postback_event("action=select_policy&policy_id=cathay_med_2025"))
+    run(text_event("等待期幾天？"))
+    run(text_event("富邦愛實在的等待期呢？"))
+    assert sent[-1][0].text.startswith("🔄 已自動為您切換至：【富邦人壽")
+    assert len(main.memory_manager.get_history("U1")) == 2  # 舊保單對話已清空
+
+
+def test_clear_command(sent):
+    main.memory_manager.append_turn("U1", "q", "a")
+    run(text_event("清除記憶"))
+    assert main.memory_manager.get_history("U1") == []
+
+
+def test_contact_flow(sent, monkeypatch):
+    recorded = []
+    monkeypatch.setattr(main, "_record_contact", lambda u, c: recorded.append((u, c)))
+    run(postback_event("action=contact_advisor"))
+    run(text_event("平日晚上，想了解醫療險"))
+    assert recorded == [("U1", "平日晚上，想了解醫療險")]
+    run(text_event("等待期幾天？"))  # 之後恢復一般問答
+    assert len(recorded) == 1
+
+
+def test_checkup_without_sheets(sent):
+    run(text_event("保單健診"))
+    assert "尚未設定 Google Sheets" in sent[0][0].text
+
+
+def test_image_flow_survives_sheet_failure(sent, monkeypatch):
+    extraction = PolicyImageExtraction(
+        is_insurance_document=True, insurer="測試人壽", policy_number="AB12345678",
+        payment_frequency="年繳", total_premium="30,000元",
+        coverages=[CoverageItem(plan_name="終身壽險", plan_type="主約", sum_insured="100萬元", payment_term="20年期")],
+    )
+    monkeypatch.setattr(main, "parse_policy_image", lambda b: extraction)
+
+    class BrokenSheets:
+        def append_policy_extraction(self, **kw):
+            raise RuntimeError("quota")
+
+    monkeypatch.setattr(main, "sheets_exporter", BrokenSheets())
+    event = MessageEvent(
+        type="message", mode="active", timestamp=0, webhook_event_id="e", reply_token="t",
+        delivery_context={"isRedelivery": False}, source=UserSource(type="user", user_id="U1"),
+        message=ImageMessageContent(type="image", id="9", content_provider={"type": "line"}, quote_token="q"),
+    )
+    run(event)
+    reply = sent[0][0].text
+    assert "終身壽險" in reply and "******5678" in reply
+    assert "寫入試算表失敗" in reply
+    assert "AB12345678" not in reply

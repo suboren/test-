@@ -2,78 +2,68 @@ import base64
 import hashlib
 import hmac
 import json
-import unittest
+import os
 
-from app.config import Settings
-from app.handlers import BotHandler
-from app.main import create_app
+from fastapi.testclient import TestClient
 
-try:
-    from fastapi.testclient import TestClient
-
-    HAS_TESTCLIENT = True
-except Exception:  # noqa: BLE001 - httpx 未安裝時跳過 HTTP 層測試
-    HAS_TESTCLIENT = False
-
-SECRET = "test-channel-secret"
+import app.main as main
 
 
-def sign(body: bytes) -> str:
-    digest = hmac.new(SECRET.encode(), body, hashlib.sha256).digest()
-    return base64.b64encode(digest).decode()
+def sign(body: str) -> str:
+    secret = os.environ["LINE_CHANNEL_SECRET"].encode()
+    return base64.b64encode(hmac.new(secret, body.encode(), hashlib.sha256).digest()).decode()
 
 
-@unittest.skipUnless(HAS_TESTCLIENT, "httpx/TestClient 不可用，略過 HTTP 測試")
-class WebhookTest(unittest.TestCase):
-    def setUp(self):
-        self.replies = []
-        settings = Settings(line_channel_secret=SECRET)
-        handler = BotHandler(
-            settings,
-            reply_sender=lambda token, msgs: self.replies.append((token, msgs)),
-            chunks_provider=lambda: [],
-        )
-        self.client = TestClient(create_app(settings, handler))
+def test_missing_signature_returns_400():
+    client = TestClient(main.app)
+    assert client.post("/callback", content="{}").status_code == 400
 
-    def test_healthz(self):
-        response = self.client.get("/healthz")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"status": "ok"})
 
-    def test_root(self):
-        response = self.client.get("/")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()["service"], "insurance-line-bot")
+def test_invalid_signature_returns_400():
+    client = TestClient(main.app)
+    r = client.post("/callback", content='{"events":[]}', headers={"X-Line-Signature": "bad"})
+    assert r.status_code == 400
 
-    def test_webhook_rejects_bad_signature(self):
-        body = json.dumps({"events": []}).encode()
-        response = self.client.post(
-            "/webhook",
-            content=body,
-            headers={"X-Line-Signature": "invalid"},
-        )
-        self.assertEqual(response.status_code, 400)
 
-    def test_webhook_accepts_valid_signature_and_replies(self):
-        payload = {
+def test_valid_signature_returns_200_and_queues_events(monkeypatch):
+    processed = []
+    monkeypatch.setattr(main, "process_events", lambda events: processed.extend(events))
+
+    body = json.dumps(
+        {
+            "destination": "Uxxx",
             "events": [
                 {
                     "type": "message",
-                    "replyToken": "tok",
-                    "source": {"userId": "U123"},
-                    "message": {"type": "text", "text": "幫助"},
+                    "mode": "active",
+                    "timestamp": 1700000000000,
+                    "webhookEventId": "01H000",
+                    "deliveryContext": {"isRedelivery": False},
+                    "replyToken": "token",
+                    "source": {"type": "user", "userId": "U1"},
+                    "message": {"id": "1", "type": "text", "text": "選單", "quoteToken": "q"},
                 }
-            ]
+            ],
         }
-        body = json.dumps(payload).encode()
-        response = self.client.post(
-            "/webhook",
-            content=body,
-            headers={"X-Line-Signature": sign(body)},
-        )
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(self.replies), 1)
+    )
+    client = TestClient(main.app)
+    r = client.post("/callback", content=body, headers={"X-Line-Signature": sign(body)})
+    assert r.status_code == 200
+    assert r.text == "OK"
+    assert len(processed) == 1
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test_line_verify_request_with_no_events():
+    body = json.dumps({"destination": "Uxxx", "events": []})
+    client = TestClient(main.app)
+    r = client.post("/callback", content=body, headers={"X-Line-Signature": sign(body)})
+    assert r.status_code == 200
+
+
+def test_menus_build():
+    from app.flex_menus import build_insurance_main_menu, build_policy_selector_menu
+
+    build_insurance_main_menu()
+    build_policy_selector_menu(main.registry.policies.values())
+    many = [dict(p, policy_id=f"p{i}") for i, p in enumerate(list(main.registry.policies.values()) * 10)]
+    build_policy_selector_menu(many)  # >8 份時自動改用 carousel
