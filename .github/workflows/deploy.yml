@@ -6,7 +6,12 @@ on:
     paths-ignore:
       - "docs/**"
       - "README.md"
+  pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -17,14 +22,42 @@ env:
   AR_REPO: insurance-line-bot
 
 jobs:
-  deploy:
-    # 步驟 5 的 Variables 尚未設定前先跳過，避免首次 push 就觸發失敗的部署；
-    # 設定完成後，push（例如步驟 6 放 PDF）或手動 workflow_dispatch 即可部署（步驟 7）。
-    if: ${{ vars.GCP_PROJECT_ID != '' }}
+  test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest httpx
+
+      - name: Run tests
+        run: pytest -q
+
+  deploy:
+    needs: test
+    # 步驟 5 的 Variables 尚未設定前先跳過，避免首次 push 就觸發失敗的部署；
+    # 設定完成後，push（例如步驟 6 放 PDF）或手動 workflow_dispatch 即可部署（步驟 7）。
+    if: ${{ vars.GCP_PROJECT_ID != '' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check policy PDFs
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib
+          for p in json.load(open("data/policies.json", encoding="utf-8")):
+              if not pathlib.Path(p["pdf_path"]).exists():
+                  print(f"::warning::找不到條款 PDF：{p['pdf_path']}，這份商品的問答會回覆尚未上架")
+          EOF
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
@@ -47,30 +80,55 @@ jobs:
       - name: Deploy to Cloud Run
         env:
           GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
-          args=(
-            run deploy "${SERVICE_NAME}"
-            --image "${IMAGE}"
-            --region "${{ vars.GCP_REGION }}"
-            --project "${{ vars.GCP_PROJECT_ID }}"
-            --service-account "${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}"
-            --allow-unauthenticated
-            --set-secrets "LINE_CHANNEL_SECRET=LINE_CHANNEL_SECRET:latest,LINE_CHANNEL_ACCESS_TOKEN=LINE_CHANNEL_ACCESS_TOKEN:latest"
-            --quiet
-          )
-          if [[ -n "${GOOGLE_SHEET_ID}" ]]; then
-            args+=(--set-env-vars "GOOGLE_SHEET_ID=${GOOGLE_SHEET_ID}")
+          secrets="LINE_CHANNEL_SECRET=LINE_CHANNEL_SECRET:latest,LINE_CHANNEL_ACCESS_TOKEN=LINE_CHANNEL_ACCESS_TOKEN:latest"
+          # GEMINI_API_KEY 為選用：Secret Manager 有啟用版本時才掛載，
+          # 尚未寫入時 Bot 以關鍵字搜尋 fallback 運作，部署不會失敗。
+          if gcloud secrets versions list GEMINI_API_KEY \
+               --project "${{ vars.GCP_PROJECT_ID }}" \
+               --filter="state=ENABLED" --limit=1 \
+               --format="value(name)" 2>/dev/null | grep -q .; then
+            secrets="${secrets},GEMINI_API_KEY=GEMINI_API_KEY:latest"
+            echo "GEMINI_API_KEY 已設定，啟用 AI 問答與照片辨識"
           else
-            args+=(--remove-env-vars "GOOGLE_SHEET_ID")
+            echo "::warning::GEMINI_API_KEY 尚未寫入 Secret Manager，AI 功能停用（關鍵字搜尋 fallback）"
           fi
-          gcloud "${args[@]}"
+          env_vars="GOOGLE_SHEET_ID=${GOOGLE_SHEET_ID}"
+          if [[ -n "${GEMINI_MODEL}" ]]; then
+            env_vars="${env_vars},GEMINI_MODEL=${GEMINI_MODEL}"
+          fi
+          gcloud run deploy "${SERVICE_NAME}" \
+            --image "${IMAGE}" \
+            --region "${{ vars.GCP_REGION }}" \
+            --project "${{ vars.GCP_PROJECT_ID }}" \
+            --service-account "${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}" \
+            --allow-unauthenticated \
+            --no-cpu-throttling \
+            --min-instances 1 \
+            --max-instances 1 \
+            --memory 1Gi \
+            --timeout 120 \
+            --set-secrets "${secrets}" \
+            --set-env-vars "${env_vars}" \
+            --quiet
 
-      - name: Show service URL
+      - name: Smoke test and show service URL
         run: |
           url="$(gcloud run services describe "${SERVICE_NAME}" \
             --region "${{ vars.GCP_REGION }}" \
             --project "${{ vars.GCP_PROJECT_ID }}" \
             --format='value(status.url)')"
+          for i in $(seq 1 12); do
+            if curl -fsS "${url}/health"; then echo; break; fi
+            if [ "$i" -eq 12 ]; then echo "::error::/health 無回應"; exit 1; fi
+            sleep 5
+          done
+          code="$(curl -s -o /dev/null -w '%{http_code}' -X POST "${url}/webhook" -d '{}')"
+          if [ "${code}" != "400" ]; then
+            echo "::error::未帶簽章的 /webhook 應回 400，實際為 ${code}"
+            exit 1
+          fi
           echo "Cloud Run URL: ${url}"
           echo "LINE Webhook endpoint: ${url}/webhook"
           echo "### Deployed" >> "${GITHUB_STEP_SUMMARY}"
