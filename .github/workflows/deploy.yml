@@ -1,0 +1,78 @@
+name: Deploy to Cloud Run
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  SERVICE_NAME: insurance-line-bot
+  AR_REPO: insurance-line-bot
+
+jobs:
+  deploy:
+    # 步驟 5 的 Variables 尚未設定前先跳過，避免首次 push 就觸發失敗的部署；
+    # 設定完成後，push（例如步驟 6 放 PDF）或手動 workflow_dispatch 即可部署（步驟 7）。
+    if: ${{ vars.GCP_PROJECT_ID != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Build and push image
+        env:
+          IMAGE: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}:${{ github.sha }}
+        run: |
+          gcloud auth configure-docker "${{ vars.GCP_REGION }}-docker.pkg.dev" --quiet
+          docker build -t "${IMAGE}" .
+          docker push "${IMAGE}"
+          echo "IMAGE=${IMAGE}" >> "${GITHUB_ENV}"
+
+      - name: Deploy to Cloud Run
+        env:
+          GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
+        run: |
+          args=(
+            run deploy "${SERVICE_NAME}"
+            --image "${IMAGE}"
+            --region "${{ vars.GCP_REGION }}"
+            --project "${{ vars.GCP_PROJECT_ID }}"
+            --service-account "${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}"
+            --allow-unauthenticated
+            --set-secrets "LINE_CHANNEL_SECRET=LINE_CHANNEL_SECRET:latest,LINE_CHANNEL_ACCESS_TOKEN=LINE_CHANNEL_ACCESS_TOKEN:latest"
+            --quiet
+          )
+          if [[ -n "${GOOGLE_SHEET_ID}" ]]; then
+            args+=(--set-env-vars "GOOGLE_SHEET_ID=${GOOGLE_SHEET_ID}")
+          else
+            args+=(--remove-env-vars "GOOGLE_SHEET_ID")
+          fi
+          gcloud "${args[@]}"
+
+      - name: Show service URL
+        run: |
+          url="$(gcloud run services describe "${SERVICE_NAME}" \
+            --region "${{ vars.GCP_REGION }}" \
+            --project "${{ vars.GCP_PROJECT_ID }}" \
+            --format='value(status.url)')"
+          echo "Cloud Run URL: ${url}"
+          echo "LINE Webhook endpoint: ${url}/webhook"
+          echo "### Deployed" >> "${GITHUB_STEP_SUMMARY}"
+          echo "- Service URL: ${url}" >> "${GITHUB_STEP_SUMMARY}"
+          echo "- LINE Webhook: ${url}/webhook" >> "${GITHUB_STEP_SUMMARY}"
