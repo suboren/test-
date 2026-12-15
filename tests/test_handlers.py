@@ -150,3 +150,24 @@ def test_duplicate_webhook_event_ignored(sent):
     run(event)
     run(event)  # LINE 重送相同 webhook_event_id
     assert len(sent) == 1
+
+
+def test_preclaim_flow(sent, monkeypatch):
+    import app.preclaim as preclaim
+    monkeypatch.setattr(main.preclaim, "estimate_with_ai",
+                        lambda sc, d, s="": {"procedure": "腹腔鏡手術", "estimate": "NT$ 30,000 ～ 60,000",
+                                             "points": ["重點一"]})
+    monkeypatch.setattr(main, "_record_contact", lambda u, c: None)
+    preclaim.sessions.clear("U1")
+    run(text_event("理賠預審"))
+    assert "理賠預審" in sent[0][0].text
+    run(text_event("情境：住院＋手術"))
+    assert "治療項目" in sent[1][0].text
+    run(text_event("預計做腹腔鏡膽囊切除，住2天，自費約6萬"))
+    assert isinstance(sent[2][0], FlexMessage)
+    assert "免責聲明" in sent[2][1].text
+    run(text_event("查看診斷書重點翻譯"))
+    assert isinstance(sent[3][1], FlexMessage)
+    run(text_event("就醫與出院準備清單"))
+    assert isinstance(sent[4][0], FlexMessage)
+    preclaim.sessions.clear("U1")
