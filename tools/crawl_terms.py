@@ -81,12 +81,39 @@ def _fetch_curl(url: str) -> bytes:
     return proc.stdout
 
 
+def _fetch_scrapling(url: str) -> bytes:
+    # 第三層備援：Scrapling Fetcher 模擬瀏覽器 TLS 指紋，處理擋一般 HTTP
+    # 客戶端的官方公開下載連結。選配依賴（tools/requirements-crawler.txt），
+    # 未安裝時丟出 ImportError 由 fetch() 跳過；不解 CAPTCHA、不繞登入。
+    from scrapling.fetchers import Fetcher
+
+    resp = Fetcher.get(
+        url,
+        impersonate="chrome",
+        timeout=TIMEOUT_SEC,
+        headers={"User-Agent": USER_AGENT},
+    )
+    status = getattr(resp, "status", 200)
+    if status and status >= 400:
+        raise RuntimeError(f"scrapling HTTP {status}")
+    body = getattr(resp, "body", None) or getattr(resp, "content", None)
+    if not body:
+        raise RuntimeError("scrapling empty response")
+    return bytes(body)
+
+
+def _fetchers():
+    return (_fetch_urllib, _fetch_curl, _fetch_scrapling)
+
+
 def fetch(url: str, retries: int = MAX_RETRIES) -> bytes:
     last_exc: Exception | None = None
     for attempt in range(retries + 1):
-        for fetcher in (_fetch_urllib, _fetch_curl):
+        for fetcher in _fetchers():
             try:
                 return fetcher(url)
+            except ImportError:
+                continue  # 選配備援未安裝，跳過不視為抓取失敗
             except Exception as exc:  # noqa: BLE001
                 last_exc = exc
         if attempt < retries:

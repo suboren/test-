@@ -1,0 +1,4 @@
+# 條款爬蟲工具的選配依賴（不進 Bot 的 requirements.txt，Cloud Run 不需要）
+# 安裝：.venv/bin/pip install -r tools/requirements-crawler.txt
+# 純 Fetcher HTTP 模式即可，不需 scrapling install 的瀏覽器元件
+scrapling>=0.5
