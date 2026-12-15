@@ -18,7 +18,8 @@ from linebot.v3.webhooks import (
 import app.main as main
 from app.flex_menus import QUICK_REPLY_ITEMS, attach_quick_reply, build_insurance_main_menu, build_quick_reply
 
-EXPECTED_QR_TEXTS = ["保單健診", "理賠預審", "條款查詢", "同步保單", "找顧問", "主選單"]
+EXPECTED_QR_TEXTS = ["保單健診", "理賠預審", "條款查詢", "商品查詢", "同步保單", "找顧問", "主選單"]
+EXPECTED_RICH_MENU_TEXTS = ["保單健診", "理賠預審", "條款查詢", "同步保單", "找顧問", "主選單"]  # Rich Menu 6 格不變
 
 
 @pytest.fixture
@@ -126,6 +127,7 @@ def test_main_menu_buttons_complete():
         "action=run_policy_checkup",   # 健診
         "action=start_preclaim",       # 預審
         "action=terms_query",          # 條款
+        "action=product_categories",   # 商品查詢/比較
         "action=sync_policies",        # 同步
         "action=register_agent",       # 顧問註冊
         "action=my_referral",          # 我的推薦碼
@@ -221,7 +223,7 @@ def test_rich_menu_payload():
     assert payload["chatBarText"]
     areas = payload["areas"]
     assert len(areas) == 6
-    assert [a["action"]["text"] for a in areas] == EXPECTED_QR_TEXTS
+    assert [a["action"]["text"] for a in areas] == EXPECTED_RICH_MENU_TEXTS
     # bounds 完整覆蓋畫布、不重疊
     total = sum(a["bounds"]["width"] * a["bounds"]["height"] for a in areas)
     assert total == 2500 * 1686
