@@ -4,6 +4,7 @@ import logging
 from google.genai import types
 
 from app.checkup_benchmarks import BENCHMARK_TEXT
+from app.checkup_evidence import evidence_prompt_text
 from app.config import GEMINI_MODEL, generate_content
 from app.policy_analytics import UserPolicySummary, format_user_summary_text
 
@@ -22,6 +23,9 @@ CHECKUP_SYSTEM_INSTRUCTION = f"""
    每個結論必須是明確判斷（不足／僅達下限／相對充足／分散／偏低）。
 2. 每個結論必須引用使用者實際數字（保額、保費、張數、佔比），並對照基準：
    {BENCHMARK_TEXT}
+   指出缺口額度時必須附數據佐證並標來源，缺口金額寫算式
+   （基準下限 - 現有保額 = 還差多少）：
+   {evidence_prompt_text()}
 3. 依嚴重度列出前 3 個真正的問題，每點格式固定：
    問題 → 數字證據 → 影響 → 具體下一步（補什麼類型、約多少額度，或先查什麼）。
    可以建議保障類型與約略額度，不得推薦特定保險公司或商品名稱。

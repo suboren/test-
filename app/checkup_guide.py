@@ -21,6 +21,9 @@ from app.checkup_benchmarks import (
     ACCIDENT_BENCHMARK, BENCHMARK_TEXT, CANCER_BENCHMARK, MANY_POLICIES,
     MEDICAL_BENCHMARK, life_verdict, rank_problems, verdict)
 from app.checkup_chart import format_full, format_wan
+from app.checkup_evidence import (
+    all_evidence_text, evidence_lines, evidence_prompt_text,
+    gap_formula_line, life_years_line)
 from app.policy_analytics import UserPolicySummary, format_user_summary_text
 
 logger = logging.getLogger(__name__)
@@ -34,6 +37,7 @@ QUESTIONS: List[Tuple[str, str]] = [
     ("cancer", "癌症保障夠嗎？"),
     ("expiry", "哪些保單快到期/繳費期滿？"),
     ("accident", "意外險涵蓋什麼？"),
+    ("evidence", "為什麼需要這個額度？"),
 ]
 QUESTION_LABELS = dict(QUESTIONS)
 
@@ -148,8 +152,10 @@ def _category_answer(title: str, category: str, benchmark, summary,
     lines = [title,
              f"• 結論：{category}固定保額 {format_wan(amount)}（{format_full(amount)}），"
              f"{verdict(amount, benchmark)}",
-             f"• 影響：{impact}",
-             f"• 下一步：{next_step}"]
+             gap_formula_line(category, amount, benchmark)]
+    lines += evidence_lines(category)
+    lines += [f"• 影響：{impact}",
+              f"• 下一步：{next_step}"]
     note = _extras_note(extras)
     if note:
         lines.append(note)
@@ -179,6 +185,13 @@ def rule_answer(code: str, summary: UserPolicySummary,
                      if total > 0 and amount > 0 else "")
             lines.append(f"• {category} {format_wan(amount)}"
                          f"（{format_full(amount)}）{share}")
+            bench = {"醫療險": MEDICAL_BENCHMARK,
+                     "癌症 / 重大傷病": CANCER_BENCHMARK,
+                     "意外險": ACCIDENT_BENCHMARK}.get(category)
+            if bench:
+                lines.append(gap_formula_line(category, amount, bench))
+            if category == "壽險 / 儲蓄":
+                lines.append(life_years_line(amount))
             note = _extras_note(extras)
             if note:
                 lines.append(note)
@@ -248,6 +261,15 @@ def rule_answer(code: str, summary: UserPolicySummary,
                 lines.append(f"• 已繳費期滿/減額繳清：{'、'.join(paid_up)}，"
                              "這些不再繳費、保額通常已縮減，健診數字要分開看")
             lines.append("• 日期依生效日與繳費年期推算，實際以保險公司通知為準")
+    elif code == "evidence":
+        lines.append(all_evidence_text())
+        for category, bench in (("醫療險", MEDICAL_BENCHMARK),
+                                ("癌症 / 重大傷病", CANCER_BENCHMARK),
+                                ("意外險", ACCIDENT_BENCHMARK)):
+            amount, _ = _cat(summary, category)
+            lines.append(gap_formula_line(category, amount, bench))
+        life_amount, _ = _cat(summary, "壽險 / 儲蓄")
+        lines.append(life_years_line(life_amount))
     else:
         lines.append("這個問題我還沒準備好，請點選其他問題或直接輸入想問的條款問題。")
 
@@ -277,6 +299,7 @@ def answer_question(code: str, summary: UserPolicySummary,
         "不要模稜兩可：禁止用「需確認」「建議檢視」「可能」「視情況」作結論，"
         "每個結論必須是明確判斷（不足／僅達下限／相對充足／偏低／分散）。\n"
         f"對照基準：{BENCHMARK_TEXT}\n"
+        f"{evidence_prompt_text()}\n"
         "格式：先給結論，再依序寫數字證據（引用實際保額/保費/張數/佔比）"
         "→ 影響 → 具體下一步（補什麼類型、約多少額度，或先查什麼）。"
         "不得推薦特定公司/商品，不得捏造數據中沒有的保單或金額。"

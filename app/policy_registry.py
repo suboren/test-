@@ -112,6 +112,9 @@ class PolicyRegistry:
             self._user_active_policy.pop(user_id, None)
 
     # ---------- 路由 ----------
+    # 跨公司共用的類別詞：單獨出現不足以判定商品（例如「住院一天賠多少」）
+    _GENERIC_TERMS = {"住院醫療", "實支實付", "美金儲蓄", "美元壽險", "手術醫療", "防癌", "門診手術"}
+
     def _keyword_candidates(self, question: str) -> List[dict]:
         q = question.lower()
         hits = []
@@ -120,6 +123,45 @@ class PolicyRegistry:
             if any(t and t.lower() in q for t in terms):
                 hits.append(p)
         return hits
+
+    def _route_score(self, question: str, policy: dict) -> int:
+        """計分：公司名 +3、專屬關鍵字依長度計分、商品全名 +20。
+
+        同一家公司有多個商品時（國泰手術/住院/美金、富邦防癌/住院/美金），
+        靠「公司+類別」組合關鍵字與專屬商品名拉開分數，避免誤路由。
+        """
+        q = question.lower()
+        score = 0
+        insurer_short = policy.get("insurer", "").replace("人壽", "")
+        if insurer_short and insurer_short.lower() in q:
+            score += 3
+        if policy["name"].lower() in q:
+            score += 20
+        for kw in policy.get("keywords", []):
+            if kw and kw.lower() in q:
+                score += 1 if kw in self._GENERIC_TERMS else len(kw)
+        return score
+
+    def _deterministic_route(self, question: str) -> Optional[dict]:
+        """問題含公司名或專屬關鍵字、且最高分唯一領先時直接選定（不呼叫 LLM）。"""
+        q = question.lower()
+        scored = [(self._route_score(question, p), p) for p in self.policies.values()]
+        scored = [(s, p) for s, p in scored if s > 0]
+        if not scored:
+            return None
+        scored.sort(key=lambda item: item[0], reverse=True)
+        top_score, top = scored[0]
+        # 需有公司名或專屬（非共用類別）關鍵字命中，純類別泛問不猜測
+        insurer_short = top.get("insurer", "").replace("人壽", "")
+        has_specific = (insurer_short and insurer_short.lower() in q) or any(
+            kw and kw not in self._GENERIC_TERMS and kw.lower() in q
+            for kw in top.get("keywords", [])
+        ) or top["name"].lower() in q
+        if not has_specific:
+            return None
+        if len(scored) > 1 and scored[1][0] >= top_score:
+            return None  # 同分無法判定，交給 LLM / 請使用者選
+        return top
 
     def _llm_route(self, question: str, candidates: List[dict]) -> Optional[dict]:
         if not config.gemini_configured():
@@ -177,7 +219,17 @@ class PolicyRegistry:
         current = self.get_user_policy(user_id)
         candidates = self._keyword_candidates(question)
 
-        if len(candidates) == 1:
+        # 公司+類別/專屬商品名計分唯一領先 → 直接選定（同公司多商品防誤路由）
+        deterministic = self._deterministic_route(question)
+        if deterministic is not None:
+            chosen = deterministic
+        elif current and not any(
+            p.get("insurer", "").replace("人壽", "") in question
+            for p in self.policies.values()
+        ):
+            # 純類別泛問（未指明公司/商品）且已有鎖定保單 → 沿用鎖定
+            return current, False
+        elif len(candidates) == 1:
             chosen = candidates[0]
         elif len(candidates) > 1:
             chosen = self._llm_route(question, candidates)
