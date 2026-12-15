@@ -51,6 +51,7 @@ from app.policy_analytics import format_user_summary_text, summarize_user_polici
 from app.policy_checkup import generate_policy_checkup_guide
 from app.pdf_search import extract_chunks, format_results, search as keyword_search
 from app.policy_registry import PolicyRegistry
+from app import preclaim
 from app.sheets_exporter import PolicySheetsExporter
 from app.text_utils import to_line_text
 
@@ -312,6 +313,57 @@ def _answer_question(api: MessagingApi, event: MessageEvent, user_key: str, ques
     _send(api, event, [TextMessage(text=to_line_text(f"{header}\n\n{answer}"))])
 
 
+def _preclaim_policy_summary(user_key: str) -> str:
+    if not sheets_exporter:
+        return ""
+    try:
+        summary = summarize_user_policies(sheets_exporter.fetch_all_records(), target_user_id=user_key)
+        return format_user_summary_text(summary) if summary.matched_rows else ""
+    except Exception:
+        logger.exception("理賠預審讀取保單摘要失敗")
+        return ""
+
+
+def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str, user_text: str) -> bool:
+    """回傳 True 表示已由理賠預審流程處理。"""
+    session = preclaim.sessions.get(user_key)
+    if user_text == "查看診斷書重點翻譯":
+        _send(api, event, [
+            TextMessage(text="很多理賠卡關不是因為沒保，而是診斷證明書寫法太簡略或與保險定義有落差。\n針對您提到的治療項目，為您整理了與主治醫師溝通的診斷書重點翻譯："),
+            preclaim.build_certificate_card((session or {}).get("detail", "")),
+        ])
+        return True
+    if user_text == "就醫與出院準備清單":
+        _send(api, event, [preclaim.build_action_card()])
+        return True
+    if preclaim.is_trigger(user_text) and not session:
+        preclaim.sessions.start(user_key)
+        _send(api, event, [TextMessage(text=preclaim.INTRO), preclaim.build_scenario_card()])
+        return True
+    if not session:
+        return False
+    if session["state"] == "awaiting_scenario":
+        scenario = user_text.removeprefix("情境：").strip()
+        preclaim.sessions.update(user_key, state="awaiting_detail", scenario=scenario)
+        _send(api, event, [TextMessage(text=(
+            f"收到，情境是「{scenario}」。\n"
+            "請簡述您的預計治療項目、住院天數與預估自費金額"
+            "（例如：預計做腹腔鏡膽囊切除，住 2 天，自費約 6 萬）。"))])
+        return True
+    if session["state"] == "awaiting_detail":
+        _start_loading(api, event)
+        est = preclaim.estimate_with_ai(session.get("scenario", ""), user_text,
+                                        _preclaim_policy_summary(user_key))
+        preclaim.sessions.update(user_key, state="estimated", detail=user_text)
+        _record_contact(user_key, f"理賠預審：{session.get('scenario','')}／{user_text}")
+        _send(api, event, [
+            preclaim.build_estimate_card(session.get("scenario", ""), user_text, est),
+            TextMessage(text=preclaim.DISCLAIMER),
+        ])
+        return True
+    return False
+
+
 def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
     user_key = _user_key(event)
     user_text = event.message.text.strip()
@@ -328,12 +380,16 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
         memory_manager.clear(user_key)
         pending_contacts.discard(user_key)
         question_dedupe.clear()
+        preclaim.sessions.clear(user_key)
         _send(api, event, [TextMessage(text="已為您清除先前的對話紀錄，我們重新開始查詢吧！")])
         return
 
     if user_text in CHECKUP_COMMANDS:
         _start_loading(api, event)
         _send(api, event, _build_checkup_messages(user_key))
+        return
+
+    if _handle_preclaim_text(api, event, user_key, user_text):
         return
 
     if pending_contacts.pop_if_active(user_key):
@@ -359,6 +415,17 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
     user_key = _user_key(event)
     params = parse_qs(event.postback.data)
     action = params.get("action", [""])[0]
+
+    if action == "start_preclaim":
+        preclaim.sessions.start(user_key)
+        _send(api, event, [TextMessage(text=preclaim.INTRO), preclaim.build_scenario_card()])
+        return
+
+    if action in ("ask_agent_preclaim", "notify_agent_care"):
+        session = preclaim.sessions.get(user_key) or {}
+        _record_contact(user_key, f"理賠預審顧問協助：{session.get('scenario','')}／{session.get('detail','')}")
+        _send(api, event, [TextMessage(text="✅ 已通知專屬顧問，會盡快與您聯繫協助核對條款與文件。")])
+        return
 
     if action == "run_policy_checkup":
         _start_loading(api, event)

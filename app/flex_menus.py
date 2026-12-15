@@ -66,6 +66,18 @@ def build_insurance_main_menu() -> FlexMessage:
                 },
                 {
                     "type": "button",
+                    "style": "primary",
+                    "color": "#1F618D",
+                    "height": "sm",
+                    "action": {
+                        "type": "postback",
+                        "label": "🏥 就醫前理賠預審",
+                        "data": "action=start_preclaim",
+                        "displayText": "理賠預審",
+                    },
+                },
+                {
+                    "type": "button",
                     "style": "secondary",
                     "height": "sm",
                     "action": {
