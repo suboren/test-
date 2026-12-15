@@ -41,7 +41,7 @@ from linebot.v3.webhooks import (
 
 from app import config
 from app.conversation_memory import ConversationMemoryManager
-from app.flex_menus import build_insurance_main_menu, build_policy_selector_menu
+from app.flex_menus import attach_quick_reply, build_insurance_main_menu, build_policy_selector_menu
 from app.insurance_ai import (
     ask_insurance_question_with_history,
     format_policy_extraction_message,
@@ -80,6 +80,8 @@ SELECT_COMMANDS = {"切換保單", "選擇保單", "保單列表"}
 CLEAR_COMMANDS = {"忘記對話", "清除記憶", "重新開始"}
 CHECKUP_COMMANDS = {"保單健診", "我的保單", "保單摘要", "保費統計"}
 CANCEL_COMMANDS = {"取消", "不用了", "算了"}
+TERMS_COMMANDS = {"條款查詢", "查條款"}
+CONTACT_COMMANDS = {"找顧問", "聯絡顧問", "聯絡專人"}
 
 LOADING_SECONDS = 60  # 5 的倍數，最多 60
 CONTACT_WINDOW_SECONDS = 10 * 60
@@ -177,7 +179,11 @@ def _user_key(event) -> str:
 
 
 def _send(api: MessagingApi, event, messages: List) -> None:
-    """優先 reply；reply token 逾時（處理太久）時改用 push 推給同一個聊天室。"""
+    """優先 reply；reply token 逾時（處理太久）時改用 push 推給同一個聊天室。
+
+    主要回覆呼叫端先以 attach_quick_reply() 附 Quick Reply 快捷按鈕：
+    可點選、也可打字，雙模式並存（按鈕不攔截文字輸入）。
+    """
     try:
         api.reply_message(ReplyMessageRequest(reply_token=event.reply_token, messages=messages))
     except ApiException as e:
@@ -284,16 +290,12 @@ def _handle_checkup_question(api: MessagingApi, event, user_key: str, code: str)
 
 # ---------------------------------------------------------------- 事件處理
 def handle_follow(api: MessagingApi, event: FollowEvent) -> None:
-    _send(
-        api,
-        event,
-        [
-            TextMessage(
-                text="您好！歡迎使用智慧保險助理，我可以幫您查詢保單條款、整理保單照片，並進行保單結構健診。"
-            ),
-            build_insurance_main_menu(),
-        ],
-    )
+    _send(api, event, attach_quick_reply([
+        TextMessage(
+            text="您好！歡迎使用智慧保險助理，我可以幫您查詢保單條款、整理保單照片，並進行保單結構健診。"
+        ),
+        build_insurance_main_menu(),
+    ]))
 
 
 def _record_contact(user_id: str, content: str) -> None:
@@ -356,7 +358,7 @@ def _answer_question(api: MessagingApi, event: MessageEvent, user_key: str, ques
         header = f"🔄 已自動為您切換至：{_policy_label(policy)}"
     else:
         header = f"📌 查詢依據：{_policy_label(policy)}"
-    _send(api, event, [TextMessage(text=to_line_text(f"{header}\n\n{answer}"))])
+    _send(api, event, attach_quick_reply([TextMessage(text=to_line_text(f"{header}\n\n{answer}"))]))
 
 
 def _preclaim_policy_summary(user_key: str) -> str:
@@ -403,10 +405,10 @@ def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str,
         preclaim.sessions.update(user_key, state="estimated", detail=user_text)
         _record_contact(user_key, f"理賠預審：{session.get('scenario','')}／{user_text}")
         _run_flywheel_actions(flywheel_db.log_event(user_key, "preclaim_queried", payload={"scenario": session.get("scenario", ""), "detail": user_text}))
-        _send(api, event, [
+        _send(api, event, attach_quick_reply([
             preclaim.build_estimate_card(session.get("scenario", ""), user_text, est),
             TextMessage(text=preclaim.DISCLAIMER),
-        ])
+        ]))
         return True
     return False
 
@@ -507,12 +509,41 @@ def _handle_agent_commands(api: MessagingApi, event: MessageEvent, user_key: str
 
 
 
+def _clear_user_state(user_key: str) -> None:
+    memory_manager.clear(user_key)
+    pending_contacts.discard(user_key)
+    question_dedupe.clear()
+    preclaim.sessions.clear(user_key)
+    checkup_guide.sessions.clear(user_key)
+
+
+def _prompt_contact_advisor(api: MessagingApi, event) -> None:
+    pending_contacts.add(_user_key(event))
+    _send(api, event, [TextMessage(text=(
+        "好的！👨‍💼 請直接回覆：\n"
+        "• 您方便聯繫的時段\n"
+        "• 想優先了解哪方面的保障\n\n"
+        "（10 分鐘內回覆有效；輸入「取消」可略過）"
+    ))])
+
+
 def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
     user_key = _user_key(event)
     user_text = event.message.text.strip()
 
     if user_text.lower() in MENU_COMMANDS:
-        _send(api, event, [build_insurance_main_menu()])
+        _send(api, event, attach_quick_reply([build_insurance_main_menu()]))
+        return
+
+    if user_text in TERMS_COMMANDS:
+        _send(api, event, attach_quick_reply([
+            TextMessage(text="請先點選要查詢的保單商品，或直接打字問條款問題（註明保險公司）："),
+            build_policy_selector_menu(registry.policies.values()),
+        ]))
+        return
+
+    if user_text in CONTACT_COMMANDS:
+        _prompt_contact_advisor(api, event)
         return
 
     if user_text in SELECT_COMMANDS:
@@ -520,17 +551,14 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
         return
 
     if user_text in CLEAR_COMMANDS:
-        memory_manager.clear(user_key)
-        pending_contacts.discard(user_key)
-        question_dedupe.clear()
-        preclaim.sessions.clear(user_key)
-        checkup_guide.sessions.clear(user_key)
-        _send(api, event, [TextMessage(text="已為您清除先前的對話紀錄，我們重新開始查詢吧！")])
+        _clear_user_state(user_key)
+        _send(api, event, attach_quick_reply(
+            [TextMessage(text="已為您清除先前的對話紀錄，我們重新開始查詢吧！")]))
         return
 
     if user_text in CHECKUP_COMMANDS:
         _start_loading(api, event)
-        _send(api, event, _build_checkup_messages(user_key))
+        _send(api, event, attach_quick_reply(_build_checkup_messages(user_key)))
         return
 
     if _handle_agent_commands(api, event, user_key, user_text):
@@ -576,7 +604,26 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
 
     if action == "run_policy_checkup":
         _start_loading(api, event)
-        _send(api, event, _build_checkup_messages(user_key))
+        _send(api, event, attach_quick_reply(_build_checkup_messages(user_key)))
+        return
+
+    if action == "terms_query":
+        _send(api, event, attach_quick_reply([
+            TextMessage(text="請先點選要查詢的保單商品，或直接打字問條款問題（註明保險公司）："),
+            build_policy_selector_menu(registry.policies.values()),
+        ]))
+        return
+
+    if action in ("sync_policies", "register_agent", "my_referral"):
+        text = {"sync_policies": "同步保單", "register_agent": "顧問註冊",
+                "my_referral": "我的推薦碼"}[action]
+        _handle_agent_commands(api, event, user_key, text)
+        return
+
+    if action == "clear_memory":
+        _clear_user_state(user_key)
+        _send(api, event, attach_quick_reply(
+            [TextMessage(text="已為您清除先前的對話紀錄，我們重新開始查詢吧！")]))
         return
 
     if action == "checkup_q":
@@ -607,13 +654,8 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
             "準備好後直接傳送圖片給我即可！"
         )
     elif action == "contact_advisor":
-        pending_contacts.add(user_key)
-        reply_text = (
-            "好的！👨‍💼 請直接回覆：\n"
-            "• 您方便聯繫的時段\n"
-            "• 想優先了解哪方面的保障\n\n"
-            "（10 分鐘內回覆有效；輸入「取消」可略過）"
-        )
+        _prompt_contact_advisor(api, event)
+        return
     else:
         reply_text = "收到您的操作指令，請問有什麼我可以協助您的嗎？"
 

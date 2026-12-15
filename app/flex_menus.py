@@ -1,11 +1,50 @@
 from typing import Iterable, List
 from urllib.parse import urlencode
 
-from linebot.v3.messaging import FlexContainer, FlexMessage
+from linebot.v3.messaging import (
+    FlexContainer,
+    FlexMessage,
+    MessageAction,
+    QuickReply,
+    QuickReplyItem,
+)
 
 BUTTONS_PER_BUBBLE = 8
 MAX_BUBBLES = 12  # LINE carousel 上限
 LABEL_LIMIT = 40  # Flex 按鈕 label 上限
+QUICK_REPLY_LABEL_LIMIT = 20  # LINE Quick Reply label 上限
+
+# Quick Reply 快捷按鈕：點選等同送出對應文字指令，使用者打字照常運作（雙模式並存）
+QUICK_REPLY_ITEMS = [
+    ("📊 保單健診", "保單健診"),
+    ("🏥 理賠預審", "理賠預審"),
+    ("📄 條款查詢", "條款查詢"),
+    ("🔄 同步保單", "同步保單"),
+    ("👨‍💼 找顧問", "找顧問"),
+    ("📋 主選單", "主選單"),
+]
+
+
+def build_quick_reply() -> QuickReply:
+    """主要回覆附的快捷按鈕列（顯示在輸入框上方，不擋打字）。"""
+    return QuickReply(
+        items=[
+            QuickReplyItem(
+                action=MessageAction(label=_truncate(label, QUICK_REPLY_LABEL_LIMIT), text=text)
+            )
+            for label, text in QUICK_REPLY_ITEMS
+        ]
+    )
+
+
+def attach_quick_reply(messages: list) -> list:
+    """把 Quick Reply 附到最後一則訊息（LINE 只顯示最後一則的 quickReply）。"""
+    if messages:
+        try:
+            messages[-1].quick_reply = build_quick_reply()
+        except Exception:
+            pass  # 訊息型別不支援時略過，不擋回覆
+    return messages
 
 
 def _truncate(text: str, limit: int) -> str:
@@ -107,16 +146,72 @@ def build_insurance_main_menu() -> FlexMessage:
                         "text": "依照這份保單條款，申請理賠時需要準備哪些文件？",
                     },
                 },
+                {
+                    "type": "button",
+                    "style": "secondary",
+                    "height": "sm",
+                    "action": {
+                        "type": "postback",
+                        "label": "📄 條款查詢",
+                        "data": "action=terms_query",
+                        "displayText": "條款查詢",
+                    },
+                },
+                {
+                    "type": "button",
+                    "style": "secondary",
+                    "height": "sm",
+                    "action": {
+                        "type": "postback",
+                        "label": "🔄 同步保單",
+                        "data": "action=sync_policies",
+                        "displayText": "同步保單",
+                    },
+                },
                 {"type": "separator", "margin": "md"},
+                {"type": "text", "text": "顧問功能", "weight": "bold", "size": "sm", "color": "#555555"},
+                {
+                    "type": "button",
+                    "style": "secondary",
+                    "height": "sm",
+                    "action": {
+                        "type": "postback",
+                        "label": "🧑‍💼 顧問註冊",
+                        "data": "action=register_agent",
+                        "displayText": "顧問註冊",
+                    },
+                },
+                {
+                    "type": "button",
+                    "style": "secondary",
+                    "height": "sm",
+                    "action": {
+                        "type": "postback",
+                        "label": "🎫 我的推薦碼",
+                        "data": "action=my_referral",
+                        "displayText": "我的推薦碼",
+                    },
+                },
                 {
                     "type": "button",
                     "style": "link",
                     "height": "sm",
                     "action": {
                         "type": "postback",
-                        "label": "👨‍💼 預約保單健診 / 聯絡專人",
+                        "label": "👨‍💼 找顧問 / 預約專人健診",
                         "data": "action=contact_advisor",
                         "displayText": "我想預約專人進行保單健診",
+                    },
+                },
+                {
+                    "type": "button",
+                    "style": "link",
+                    "height": "sm",
+                    "action": {
+                        "type": "postback",
+                        "label": "🧹 清除記憶",
+                        "data": "action=clear_memory",
+                        "displayText": "清除記憶",
                     },
                 },
             ],
