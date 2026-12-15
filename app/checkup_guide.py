@@ -17,12 +17,15 @@ from typing import Dict, List, Optional, Set, Tuple
 from linebot.v3.messaging import FlexContainer, FlexMessage
 
 from app import config
+from app.checkup_benchmarks import (
+    ACCIDENT_BENCHMARK, BENCHMARK_TEXT, CANCER_BENCHMARK, MANY_POLICIES,
+    MEDICAL_BENCHMARK, life_verdict, rank_problems, verdict)
 from app.checkup_chart import format_full, format_wan
 from app.policy_analytics import UserPolicySummary, format_user_summary_text
 
 logger = logging.getLogger(__name__)
 
-DISCLAIMER = "※ 以上依建檔資料整理，僅供檢視參考，非正式保險規劃建議；實際保障以保單條款為準。"
+DISCLAIMER = "※ 以上為依建檔數字與一般基準的判斷，僅供參考、非投保建議，實際保障以保單條款為準。"
 
 QUESTIONS: List[Tuple[str, str]] = [
     ("gap", "我的保障缺口在哪？"),
@@ -120,6 +123,8 @@ def build_question_card(asked: Optional[Set[str]] = None) -> FlexMessage:
 
 
 # ---------------------------------------------------------------- 規則式解答
+# 風格：直接判斷（不足/僅達下限/相對充足），引用實際數字對照基準，
+# 禁止「需確認/建議檢視/視情況」式空泛結論。
 def _cat(summary: UserPolicySummary, category: str) -> Tuple[float, List[str]]:
     data = summary.coverage_by_category.get(category) or {}
     return float(data.get("numeric_sum") or 0), list(data.get("non_numeric_items") or [])
@@ -130,66 +135,97 @@ def _total_coverage(summary: UserPolicySummary) -> float:
                for d in summary.coverage_by_category.values())
 
 
-def _amount_line(category: str, amount: float, extras: List[str]) -> str:
-    if amount > 0:
-        line = f"• {category}保額合計 {format_wan(amount)}（{format_full(amount)}）"
-    else:
-        line = f"• {category}：查無固定保額紀錄"
-    if extras:
-        line += f"\n• 另含非固定保額項目：{'、'.join(extras)}（計畫別/日額需對照條款看給付上限）"
-    return line
+def _extras_note(extras: List[str]) -> Optional[str]:
+    if not extras:
+        return None
+    return (f"• 資料缺口：另有非固定保額項目（{'、'.join(extras)}）未換算成金額，"
+            "實際給付上限不在上述數字內；傳保障明細照片給我，我就能把計畫別換算進來再判斷")
+
+
+def _category_answer(title: str, category: str, benchmark, summary,
+                     impact: str, next_step: str) -> List[str]:
+    amount, extras = _cat(summary, category)
+    lines = [title,
+             f"• 結論：{category}固定保額 {format_wan(amount)}（{format_full(amount)}），"
+             f"{verdict(amount, benchmark)}",
+             f"• 影響：{impact}",
+             f"• 下一步：{next_step}"]
+    note = _extras_note(extras)
+    if note:
+        lines.append(note)
+    return lines
 
 
 def rule_answer(code: str, summary: UserPolicySummary,
                 db_policies: Optional[List[dict]] = None,
                 today: Optional[date] = None) -> str:
-    """無 Gemini 時的規則式解答：只引用摘要實際數字，不捏造。"""
+    """無 Gemini 時的規則式解答：直接判斷、引用實際數字對照基準。"""
     today = today or date.today()
     total = _total_coverage(summary)
     lines: List[str] = []
 
     if code == "gap":
-        lines.append("🛡️ 保障缺口檢視要點")
+        lines.append("🛡️ 真正的問題（依嚴重度）")
+        problems = rank_problems(summary.coverage_by_category,
+                                 summary.policy_count,
+                                 summary.estimated_annual_premium)[:3]
+        if not problems:
+            lines.append("• 結論：各類保額都達到一般基準上限，沒有明顯缺口")
+        for i, (_, label) in enumerate(problems, 1):
+            lines.append(f"{i}. {label}")
         for category in summary.coverage_by_category:
             amount, extras = _cat(summary, category)
-            share = f"，佔總保額 {amount / total * 100:.1f}%" if total > 0 and amount > 0 else ""
-            lines.append(_amount_line(category, amount, extras) + share)
+            share = (f"，佔總保額 {amount / total * 100:.1f}%"
+                     if total > 0 and amount > 0 else "")
+            lines.append(f"• {category} {format_wan(amount)}"
+                         f"（{format_full(amount)}）{share}")
+            note = _extras_note(extras)
+            if note:
+                lines.append(note)
         zero = [c for c in summary.coverage_by_category
                 if _cat(summary, c)[0] <= 0 and not _cat(summary, c)[1]]
         if zero:
-            lines.append(f"• ⚠️ 尚無紀錄的類別：{'、'.join(zero)}，是優先確認的缺口")
-        lines.append("• 下一步：先確認零紀錄/佔比最低的類別，是沒投保還是未建檔")
+            lines.append(f"• 結論：{'、'.join(zero)}完全沒有紀錄，是缺口不是「未確認」；"
+                         "若其實有投保，傳保單照片建檔後我再重算")
+        lines.append("• 下一步：先補上面第 1 個問題的保障類型，其餘依序處理")
     elif code == "premium":
         annual = summary.estimated_annual_premium
-        lines += [
-            "💰 保費壓力檢視要點",
-            f"• 推估總年繳保費約 {annual:,.0f} 元（平均每月約 {annual / 12:,.0f} 元）",
-            f"• 已建檔 {summary.policy_count} 張保單，平均每張年繳約 "
-            f"{annual / summary.policy_count:,.0f} 元" if summary.policy_count else
-            "• 尚無保單筆數可計算平均",
-            "• 系統沒有您的收入資料，無法直接判斷佔比；可自行對照：年繳保費 ÷ 年收入，"
-            "若明顯高於一成，建議檢視保障是否重複或保額過高",
-            "• 外幣保單以原幣換算、繳費期滿保單不計入時，推估可能與實際扣款不同",
-        ]
+        count = summary.policy_count
+        lines.append("💰 保費結論")
+        lines.append(f"• 推估總年繳 {annual:,.0f} 元，平均每月 {annual / 12:,.0f} 元")
+        if count:
+            lines.append(f"• {count} 張保單平均每張年繳 {annual / count:,.0f} 元")
+        if count >= MANY_POLICIES:
+            lines.append(f"• 結論：{count} 張保單過多、保障分散，保費花在很多小額保單上，"
+                         "單張效益低；問題不在總額，在結構")
+            lines.append("• 下一步：先盤點重複類別，停效/繳費期滿的先剔除，再談加保")
+        # 無收入資料：用具體情境算術，不用模糊話帶過
+        for income in (600_000, 1_000_000):
+            ratio = annual / income * 100
+            judge = "超過一成參考上限，保費壓力偏高" if ratio > 10 else "在一成參考上限內"
+            lines.append(f"• 以年收入 {income / 10000:.0f} 萬元計，年繳佔 {ratio:.1f}%，{judge}")
+        lines.append("• 資料缺口：我沒有您的年收入與家庭支出，告訴我年收入區間，"
+                     "我就能直接判斷保費佔比是否過高")
     elif code == "medical":
-        amount, extras = _cat(summary, "醫療險")
-        lines += ["🏥 醫療險檢視要點", _amount_line("醫療險", amount, extras),
-                  "• 醫療給付常分日額型與實支實付，固定保額合計不代表單次住院能領多少",
-                  "• 下一步：確認是否有實支實付、雜費上限與手術給付方式，可直接問我條款細節"]
+        lines = _category_answer(
+            "🏥 醫療險結論", "醫療險", MEDICAL_BENCHMARK, summary,
+            "一次住院自費雜費就可能吃掉大半額度，實支不足的部分要自己付",
+            "補實支實付型醫療，雜費限額拉到 20～30 萬元區間")
     elif code == "cancer":
-        amount, extras = _cat(summary, "癌症 / 重大傷病")
-        lines += ["🎗️ 癌症保障檢視要點", _amount_line("癌症 / 重大傷病", amount, extras),
-                  "• 癌症保障常分一次給付與療程給付，合計保額需拆看給付條件",
-                  "• 下一步：確認初次罹癌一次金、住院/手術/化放療給付與等待期"]
+        lines = _category_answer(
+            "🎗️ 癌症保障結論", "癌症 / 重大傷病", CANCER_BENCHMARK, summary,
+            "癌症治療與收入中斷同時發生，一次金不足就要動用存款",
+            "一次金補到 100～200 萬元區間，再看療程給付")
     elif code == "accident":
-        amount, extras = _cat(summary, "意外險")
-        lines += ["⚠️ 意外險檢視要點", _amount_line("意外險", amount, extras),
-                  "• 意外險通常涵蓋意外身故、失能與傷害醫療，實際範圍依各保單條款定義",
-                  "• 下一步：確認職業等級是否相符、傷害醫療實支上限與骨折給付"]
+        lines = _category_answer(
+            "⚠️ 意外險結論", "意外險", ACCIDENT_BENCHMARK, summary,
+            "意外身故/失能是低機率高衝擊，額度不足直接影響家庭現金流",
+            "意外身故/失能補到 100～200 萬元區間，傷害醫療實支另計")
     elif code == "expiry":
-        lines.append("📅 到期/繳費期滿檢視要點")
+        lines.append("📅 到期/繳費期滿結論")
         if not db_policies:
-            lines.append("• 資料庫尚無同步後的保單日期資料，請先輸入「同步保單」再查一次")
+            lines.append("• 資料缺口：資料庫沒有同步後的保單日期，我無法判斷哪張快到期；"
+                         "先輸入「同步保單」，同步完我就能直接列出到期與繳費日")
         else:
             upcoming, paid_up = [], []
             for p in db_policies:
@@ -200,16 +236,18 @@ def rule_answer(code: str, summary: UserPolicySummary,
                 if expiry:
                     days = (expiry - today).days
                     if days < 0:
-                        upcoming.append(f"• {label} 已於 {expiry.isoformat()} 到期")
+                        upcoming.append(f"• {label} 已於 {expiry.isoformat()} 到期，保障已結束")
                     elif days <= 365:
-                        upcoming.append(f"• {label} 將於 {expiry.isoformat()} 到期（約 {days} 天後）")
+                        upcoming.append(f"• {label} 將於 {expiry.isoformat()} 到期"
+                                        f"（約 {days} 天後），到期後保障歸零")
                 billing = p.get("next_billing_date")
                 if billing and 0 <= (billing - today).days <= 90:
                     upcoming.append(f"• {label} 下次繳費日約 {billing.isoformat()}")
-            lines += upcoming or ["• 未來一年內查無到期保單，90 天內查無推算繳費日"]
+            lines += upcoming or ["• 結論：未來一年內沒有保單到期，90 天內沒有推算繳費日"]
             if paid_up:
-                lines.append(f"• 已繳費期滿/減額繳清：{'、'.join(paid_up)}")
-            lines.append("• 日期為依生效日與繳費年期推算，實際以保險公司通知為準")
+                lines.append(f"• 已繳費期滿/減額繳清：{'、'.join(paid_up)}，"
+                             "這些不再繳費、保額通常已縮減，健診數字要分開看")
+            lines.append("• 日期依生效日與繳費年期推算，實際以保險公司通知為準")
     else:
         lines.append("這個問題我還沒準備好，請點選其他問題或直接輸入想問的條款問題。")
 
@@ -234,12 +272,18 @@ def answer_question(code: str, summary: UserPolicySummary,
             f" 繳費期滿 {'是' if p.get('paid_up') else '否'}"
             for p in db_policies[:30])
     prompt = (
-        "你是條理分明、客觀謹慎的保險健診助理。使用者點選了問題："
-        f"「{label}」\n請只依以下保單數據回答，要點式條列 3～5 點，"
-        "引用實際保額/保費數字，不得捏造數據中沒有的保單或金額；"
-        "資料不足就明說缺什麼。不要給確定性的投保結論。\n"
+        "你是直接講重點的保險健診助理。使用者點選了問題："
+        f"「{label}」\n"
+        "不要模稜兩可：禁止用「需確認」「建議檢視」「可能」「視情況」作結論，"
+        "每個結論必須是明確判斷（不足／僅達下限／相對充足／偏低／分散）。\n"
+        f"對照基準：{BENCHMARK_TEXT}\n"
+        "格式：先給結論，再依序寫數字證據（引用實際保額/保費/張數/佔比）"
+        "→ 影響 → 具體下一步（補什麼類型、約多少額度，或先查什麼）。"
+        "不得推薦特定公司/商品，不得捏造數據中沒有的保單或金額。"
+        "資料不足就直接說缺什麼、為什麼影響判斷、傳什麼給 Bot 能補；"
+        "沒有收入資料時用具體情境算術（如以年收入 60 萬計），不要只說無法判斷。\n"
         f"保單數據：\n{facts}\n"
-        f"最後一行原樣附上：{DISCLAIMER}"
+        f"免責聲明只放最後一行，原樣附上：{DISCLAIMER}"
     )
     try:
         resp = config.generate_content(prompt)
