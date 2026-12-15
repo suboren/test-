@@ -67,10 +67,10 @@ def test_menu_and_selector(sent):
     assert isinstance(sent[0][0], FlexMessage) and isinstance(sent[1][0], FlexMessage)
 
 
-def test_question_without_policy_defaults_to_available_pdf(sent):
-    # 只有一份條款 PDF 上架時，泛問直接以該保單回答並標示查詢依據
+def test_question_without_policy_asks_to_select(sent):
+    # 三份條款皆上架時，泛問先請使用者選保單，不猜測
     run(text_event("等待期幾天？"))
-    assert sent[0][0].text.startswith("📌 查詢依據：【新光人壽")
+    assert "查詢依據" not in sent[0][0].text
 
 
 def test_select_then_ask_shows_basis_and_records_memory(sent):
@@ -136,12 +136,12 @@ def test_image_flow_survives_sheet_failure(sent, monkeypatch):
 
 
 def test_duplicate_question_not_answered_twice(sent):
-    run(text_event("等待期幾天？"))
-    run(text_event("等待期幾天?"))  # 標點不同視為同一問題
+    run(text_event("新光等待期幾天？"))
+    run(text_event("新光等待期幾天?"))  # 標點不同視為同一問題
     assert sent[0][0].text.startswith("📌 查詢依據")
     assert "剛剛回答過了" in sent[1][0].text
     # 不同使用者問同一問題不受影響
-    run(text_event("等待期幾天？", user="U2"))
+    run(text_event("新光等待期幾天？", user="U2"))
     assert sent[2][0].text.startswith("📌 查詢依據")
 
 

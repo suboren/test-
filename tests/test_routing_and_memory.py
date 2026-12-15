@@ -41,12 +41,11 @@ def test_auto_switch_flag(monkeypatch):
     assert switched is True
 
 
-def test_unknown_question_without_lock_defaults_to_only_available_pdf(monkeypatch):
-    # 合併版行為：無法判斷且未鎖定時，若只有一份條款 PDF 實際上架
-    # （目前為新光 XDD_1_CT.pdf），直接選它，不要求使用者先選保單。
+def test_unknown_question_without_lock_asks_to_select(monkeypatch):
+    # 三份條款 PDF 皆已上架：無法判斷且未鎖定時不猜測，回 None 請使用者先選保單。
     reg, calls = make_registry(monkeypatch, llm_result=None)
     policy, _ = reg.route_question("u2", "等待期幾天？")
-    assert policy["policy_id"] == "shinkong_xdd_2025"
+    assert policy is None
     assert len(calls) == 1
 
 
