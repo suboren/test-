@@ -52,6 +52,7 @@ from app.policy_checkup import generate_policy_checkup_guide
 from app.pdf_search import extract_chunks, format_results, search as keyword_search
 from app.policy_registry import PolicyRegistry
 from app import preclaim
+from app.db import db as flywheel_db
 from app.sheets_exporter import PolicySheetsExporter
 from app.text_utils import to_line_text
 
@@ -356,6 +357,7 @@ def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str,
                                         _preclaim_policy_summary(user_key))
         preclaim.sessions.update(user_key, state="estimated", detail=user_text)
         _record_contact(user_key, f"理賠預審：{session.get('scenario','')}／{user_text}")
+        _run_flywheel_actions(flywheel_db.log_event(user_key, "preclaim_queried", payload={"scenario": session.get("scenario", ""), "detail": user_text}))
         _send(api, event, [
             preclaim.build_estimate_card(session.get("scenario", ""), user_text, est),
             TextMessage(text=preclaim.DISCLAIMER),
@@ -507,7 +509,47 @@ def handle_image_message(api: MessagingApi, blob_api: MessagingApiBlob, event: M
     _send(api, event, [TextMessage(text=to_line_text(reply_text))])
 
 
+def _log_flywheel_event(event) -> None:
+    """把事件寫入資料庫飛輪並執行事件型規則的推播動作（無 DB 時 no-op）。"""
+    if not flywheel_db.enabled:
+        return
+    user_key = _user_key(event)
+    try:
+        if isinstance(event, FollowEvent):
+            actions = flywheel_db.log_event(user_key, "follow")
+        elif isinstance(event, MessageEvent) and isinstance(event.message, ImageMessageContent):
+            actions = flywheel_db.log_event(user_key, "ocr_uploaded")
+        elif isinstance(event, MessageEvent) and isinstance(event.message, TextMessageContent):
+            text = event.message.text.strip()
+            if text in CHECKUP_COMMANDS:
+                actions = flywheel_db.log_event(user_key, "calc_completed")
+            elif "旅平" in text:
+                actions = flywheel_db.log_event(user_key, "menu_clicked", "travel_helper")
+            else:
+                actions = flywheel_db.log_event(user_key, "question_asked")
+        else:
+            actions = []
+        _run_flywheel_actions(actions)
+    except Exception:
+        logger.exception("飛輪事件處理失敗")
+
+
+def _run_flywheel_actions(actions) -> None:
+    if not actions:
+        return
+    with ApiClient(configuration) as api_client:
+        api = MessagingApi(api_client)
+        for a in actions:
+            if a.get("type") in ("notify_agent", "send_user") and a.get("to") and a.get("text"):
+                try:
+                    api.push_message(PushMessageRequest(
+                        to=a["to"], messages=[TextMessage(text=a["text"])]))
+                except Exception:
+                    logger.exception("飛輪推播失敗")
+
+
 def _dispatch(api: MessagingApi, blob_api: MessagingApiBlob, event) -> None:
+    _log_flywheel_event(event)
     event_id = getattr(event, "webhook_event_id", None)
     if event_id and event_dedupe.check_and_mark(str(event_id)):
         logger.info("略過重複 webhook 事件 %s", event_id)
@@ -543,6 +585,10 @@ def process_events(events: list) -> None:
 
 # ---------------------------------------------------------------- FastAPI
 app = FastAPI(title="Insurance LINE Bot")
+try:
+    flywheel_db.init()
+except Exception:
+    logger.exception("資料庫初始化失敗，Bot 以試算表模式運作")
 
 
 @app.get("/")
@@ -558,7 +604,18 @@ def health():
         "policies": len(registry.policies),
         "sheets": bool(sheets_exporter),
         "gemini": config.gemini_configured(),
+        "db": flywheel_db.enabled,
     }
+
+
+@app.post("/cron/automation")
+async def cron_automation(x_cron_token: Optional[str] = Header(None, alias="X-Cron-Token")):
+    """Cloud Scheduler 每日呼叫：評估 R05–R08 並推播。"""
+    if not config.CRON_TOKEN or x_cron_token != config.CRON_TOKEN:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    actions = flywheel_db.evaluate_cron_rules()
+    _run_flywheel_actions(actions)
+    return {"actions": len(actions)}
 
 
 @app.post("/callback", response_class=PlainTextResponse)

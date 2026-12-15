@@ -29,6 +29,8 @@ GOOGLE_SHEET_CONTACT_WORKSHEET = os.getenv("GOOGLE_SHEET_CONTACT_WORKSHEET", "�
 GOOGLE_SERVICE_ACCOUNT_FILE = os.getenv("GOOGLE_SERVICE_ACCOUNT_FILE", "service_account.json")
 
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+CRON_TOKEN = os.getenv("CRON_TOKEN", "").strip()
 
 # Gemini 為選用：未設定 GEMINI_API_KEY 時，條款問答自動退回關鍵字搜尋，
 # 照片辨識與 AI 健診建議停用，其餘功能（選單、建檔紀錄、健診統計）照常。
