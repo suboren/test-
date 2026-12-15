@@ -15,24 +15,26 @@
   {
     "policy_id": "cathay_med_2025",
     "insurer": "國泰人壽",
-    "name": "真康順住院醫療終身保險",
-    "category": "住院醫療險",
+    "name": "真康順手術醫療終身保險（外溢型）",
+    "category": "手術醫療險",
     "keywords": [
       "國泰",
       "國泰人壽",
-      "真康順"
+      "真康順",
+      "手術醫療"
     ],
     "pdf_path": "data/pdfs/cathay_med.pdf"
   },
   {
     "policy_id": "fubon_cancer_2025",
     "insurer": "富邦人壽",
-    "name": "愛實在防癌終身健康保險",
+    "name": "愛實在一年期防癌醫療健康保險附約",
     "category": "癌症險",
     "keywords": [
       "富邦",
       "富邦人壽",
-      "愛實在"
+      "愛實在",
+      "防癌"
     ],
     "pdf_path": "data/pdfs/fubon_cancer.pdf"
   }

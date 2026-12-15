@@ -1,0 +1,23 @@
+[
+  {
+    "policy_id": "shinkong_xdd_2025",
+    "official_name": "新光人壽Go實在門診手術暨處置醫療健康保險附約",
+    "url": "https://www.skl.com.tw/sklife_resource/leap_do/ins_download_picture/1784544954738/XDD_1_CT.pdf",
+    "target": "data/pdfs/XDD_1_CT.pdf",
+    "keywords": ["Go實在門診手術", "保險單條款"]
+  },
+  {
+    "policy_id": "cathay_med_2025",
+    "official_name": "國泰人壽真康順手術醫療終身保險(外溢型)",
+    "url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-surgery/L67.pdf",
+    "target": "data/pdfs/cathay_med.pdf",
+    "keywords": ["真康順手術醫療終身保險"]
+  },
+  {
+    "policy_id": "fubon_cancer_2025",
+    "official_name": "富邦人壽愛實在一年期防癌醫療健康保險附約",
+    "url": "https://www.fubon.com/life/api/v1/files/12613/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%84%9B%E5%AF%A6%E5%9C%A8%E4%B8%80%E5%B9%B4%E6%9C%9F%E9%98%B2%E7%99%8C%E9%86%AB%E7%99%82%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+    "target": "data/pdfs/fubon_cancer.pdf",
+    "keywords": ["愛實在一年期防癌醫療健康保險附約"]
+  }
+]
