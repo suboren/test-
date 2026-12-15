@@ -77,3 +77,52 @@ def test_process_invalid_pdf_keeps_old_file(tmp_path, monkeypatch):
     r = crawl.process_source(src, update=True, fetcher=lambda url: b"not a pdf" * 5000)
     assert r["status"] == "invalid"
     assert (tmp_path / "data/pdfs/test.pdf").read_bytes() == REAL_PDF
+
+
+def test_fetch_order_urllib_curl_scrapling(monkeypatch):
+    calls = []
+
+    def fail(name):
+        def _f(url):
+            calls.append(name)
+            raise RuntimeError(name + " down")
+        return _f
+
+    def ok(url):
+        calls.append("scrapling")
+        return REAL_PDF
+
+    monkeypatch.setattr(crawl, "_fetch_urllib", fail("urllib"))
+    monkeypatch.setattr(crawl, "_fetch_curl", fail("curl"))
+    monkeypatch.setattr(crawl, "_fetch_scrapling", ok)
+    monkeypatch.setattr(crawl.time, "sleep", lambda s: None)
+    assert crawl.fetch("https://example.com/x.pdf", retries=0) == REAL_PDF
+    assert calls == ["urllib", "curl", "scrapling"]
+
+
+def test_fetch_scrapling_missing_degrades(monkeypatch):
+    def fail(url):
+        raise RuntimeError("network down")
+
+    def missing(url):
+        raise ImportError("No module named scrapling")
+
+    monkeypatch.setattr(crawl, "_fetch_urllib", fail)
+    monkeypatch.setattr(crawl, "_fetch_curl", fail)
+    monkeypatch.setattr(crawl, "_fetch_scrapling", missing)
+    monkeypatch.setattr(crawl.time, "sleep", lambda s: None)
+    try:
+        crawl.fetch("https://example.com/x.pdf", retries=0)
+        raise AssertionError("should raise")
+    except RuntimeError as exc:
+        # 未安裝的 ImportError 不應蓋掉真正的網路錯誤
+        assert "network down" in str(exc)
+
+
+def test_fetch_first_success_short_circuits(monkeypatch):
+    calls = []
+    monkeypatch.setattr(crawl, "_fetch_urllib", lambda url: calls.append("urllib") or REAL_PDF)
+    monkeypatch.setattr(crawl, "_fetch_curl", lambda url: calls.append("curl"))
+    monkeypatch.setattr(crawl, "_fetch_scrapling", lambda url: calls.append("scrapling"))
+    assert crawl.fetch("https://example.com/x.pdf", retries=0) == REAL_PDF
+    assert calls == ["urllib"]
