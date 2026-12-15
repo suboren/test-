@@ -53,6 +53,8 @@ from app.pdf_search import extract_chunks, format_results, search as keyword_sea
 from app.policy_registry import PolicyRegistry
 from app import preclaim
 from app.db import db as flywheel_db
+from app import notifications
+from app.policy_sync import sync_policy_rows
 from app.sheets_exporter import PolicySheetsExporter
 from app.text_utils import to_line_text
 
@@ -366,6 +368,102 @@ def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str,
     return False
 
 
+REFERRAL_CODE_RE = re.compile(r"^推薦碼[\s:：]*([A-Za-z0-9]{4,10})$")
+AGENT_SHARE_LINK = "https://line.me/R/ti/p/@335gqfcn"
+
+
+def _sync_policies_from_sheets() -> Optional[dict]:
+    """Sheets 保單明細同步進 DB；任一未設定回 None，失敗拋例外由呼叫端處理。"""
+    if not flywheel_db.enabled or not sheets_exporter:
+        return None
+    return sync_policy_rows(flywheel_db, sheets_exporter.fetch_all_records())
+
+
+def _handle_agent_commands(api: MessagingApi, event: MessageEvent, user_key: str,
+                           user_text: str) -> bool:
+    """顧問註冊/推薦碼/同步保單指令。回傳 True 表示已處理。"""
+    if user_text == "同步保單":
+        if not flywheel_db.enabled:
+            _send(api, event, [TextMessage(text="資料庫尚未啟用，無法同步保單。")])
+        elif not sheets_exporter:
+            _send(api, event, [TextMessage(text="尚未設定 Google Sheets，無法同步保單。")])
+        else:
+            _start_loading(api, event)
+            try:
+                result = _sync_policies_from_sheets() or {}
+                _send(api, event, [TextMessage(text=(
+                    f"✅ 保單同步完成：新增 {result.get('created', 0)} 筆、"
+                    f"更新 {result.get('updated', 0)} 筆、略過 {result.get('skipped', 0)} 筆。\n"
+                    "繳費/續保提醒將依同步後的資料推算。"))])
+            except Exception:
+                logger.exception("同步保單失敗")
+                _send(api, event, [TextMessage(text="同步保單時發生錯誤，請稍後再試。")])
+        return True
+
+    if user_text == "顧問註冊" or user_text.startswith("顧問註冊 "):
+        name = user_text.removeprefix("顧問註冊").strip()
+        info = flywheel_db.register_agent(user_key, name)
+        if not info:
+            _send(api, event, [TextMessage(text="資料庫尚未啟用，顧問註冊暫時無法使用。")])
+        else:
+            _send(api, event, [TextMessage(text=(
+                f"✅ 顧問註冊完成{'' if info['created'] else '（已更新）'}！\n"
+                f"您的推薦碼：{info['referral_code']}\n\n"
+                f"分享連結：{AGENT_SHARE_LINK}\n"
+                f"請新朋友加好友後傳送「推薦碼 {info['referral_code']}」，"
+                "系統會自動綁定為您的客戶並通知您。"))])
+        return True
+
+    if user_text == "我的推薦碼":
+        info = flywheel_db.get_agent(user_key)
+        if not flywheel_db.enabled:
+            _send(api, event, [TextMessage(text="資料庫尚未啟用，推薦碼功能暫時無法使用。")])
+        elif not info:
+            _send(api, event, [TextMessage(text="您還不是顧問，輸入「顧問註冊」即可取得推薦碼。")])
+        else:
+            _send(api, event, [TextMessage(text=(
+                f"您的推薦碼：{info['referral_code']}\n"
+                f"分享連結：{AGENT_SHARE_LINK}\n"
+                f"目前綁定客戶：{info['client_count']} 位"))])
+        return True
+
+    if user_text == "顧問清單":
+        # 隱私：只顯示本人資料，不列出其他顧問
+        info = flywheel_db.get_agent(user_key)
+        if not flywheel_db.enabled:
+            _send(api, event, [TextMessage(text="資料庫尚未啟用，顧問功能暫時無法使用。")])
+        elif not info:
+            _send(api, event, [TextMessage(text="您還不是顧問，輸入「顧問註冊」即可開始。")])
+        else:
+            _send(api, event, [TextMessage(text=(
+                f"👨‍💼 顧問：{info['name']}\n"
+                f"推薦碼：{info['referral_code']}\n"
+                f"綁定客戶：{info['client_count']} 位"))])
+        return True
+
+    m = REFERRAL_CODE_RE.match(user_text)
+    if m:
+        result = flywheel_db.bind_referral(user_key, m.group(1))
+        status = result.get("status")
+        if status == "bound":
+            _run_flywheel_actions(result.get("actions") or [])
+            _send(api, event, [TextMessage(text=(
+                f"✅ 已綁定專屬顧問：{result.get('agent_name', '顧問')}，"
+                "之後有保障問題都可以直接在這裡詢問！"))])
+        elif status == "already_bound":
+            _send(api, event, [TextMessage(text=f"您已經綁定顧問 {result.get('agent_name', '')} 了喔！")])
+        elif status == "self":
+            _send(api, event, [TextMessage(text="這是您自己的推薦碼，請分享給朋友使用喔！")])
+        elif status == "db_disabled":
+            _send(api, event, [TextMessage(text="資料庫尚未啟用，推薦碼綁定暫時無法使用。")])
+        else:
+            _send(api, event, [TextMessage(text="找不到這個推薦碼，請確認後再輸入一次（格式：推薦碼 ABC123）。")])
+        return True
+
+    return False
+
+
+
 def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
     user_key = _user_key(event)
     user_text = event.message.text.strip()
@@ -389,6 +487,9 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
     if user_text in CHECKUP_COMMANDS:
         _start_loading(api, event)
         _send(api, event, _build_checkup_messages(user_key))
+        return
+
+    if _handle_agent_commands(api, event, user_key, user_text):
         return
 
     if _handle_preclaim_text(api, event, user_key, user_text):
@@ -535,12 +636,33 @@ def _log_flywheel_event(event) -> None:
 
 
 def _run_flywheel_actions(actions) -> None:
+    """執行飛輪推播。注意 LINE push 免費額度每月 200 則（reply 不計）。"""
     if not actions:
         return
     with ApiClient(configuration) as api_client:
         api = MessagingApi(api_client)
         for a in actions:
-            if a.get("type") in ("notify_agent", "send_user") and a.get("to") and a.get("text"):
+            if a.get("type") == "welcome_agent_card" and a.get("to"):
+                a = {**a, "type": "send_user",
+                     "text": f"歡迎加入！您的專屬顧問是 {a.get('agent_name', '顧問')}，"
+                             "有任何保障問題都可以直接在這裡詢問。"}
+            if a.get("type") not in ("notify_agent", "send_user") or not a.get("to"):
+                continue
+            # R02：只在此時呼叫 Gemini 產生開場白/缺口摘要，失敗用模板不擋通知
+            if (a.get("flex") or {}).get("kind") == "r02_agent_alert" and "icebreaker" not in a:
+                summary = _preclaim_policy_summary(a.get("user_line_id", "")) or \
+                    flywheel_db.user_policy_summary(a.get("user_line_id", ""))
+                a["icebreaker"], a["gap_summary"] = notifications.generate_icebreaker(
+                    a.get("event_type", ""), a.get("lead_score", 0), summary)
+            flex_msg = notifications.build_flex_for_action(a)
+            sent_ok = False
+            if flex_msg is not None:
+                try:
+                    api.push_message(PushMessageRequest(to=a["to"], messages=[flex_msg]))
+                    sent_ok = True
+                except Exception:
+                    logger.exception("Flex 推播失敗，改用純文字")
+            if not sent_ok and a.get("text"):
                 try:
                     api.push_message(PushMessageRequest(
                         to=a["to"], messages=[TextMessage(text=a["text"])]))
@@ -549,11 +671,11 @@ def _run_flywheel_actions(actions) -> None:
 
 
 def _dispatch(api: MessagingApi, blob_api: MessagingApiBlob, event) -> None:
-    _log_flywheel_event(event)
     event_id = getattr(event, "webhook_event_id", None)
     if event_id and event_dedupe.check_and_mark(str(event_id)):
         logger.info("略過重複 webhook 事件 %s", event_id)
         return
+    _log_flywheel_event(event)
     if isinstance(event, FollowEvent):
         handle_follow(api, event)
     elif isinstance(event, MessageEvent):
@@ -613,9 +735,14 @@ async def cron_automation(x_cron_token: Optional[str] = Header(None, alias="X-Cr
     """Cloud Scheduler 每日呼叫：評估 R05–R08 並推播。"""
     if not config.CRON_TOKEN or x_cron_token != config.CRON_TOKEN:
         raise HTTPException(status_code=403, detail="Forbidden")
+    synced = None
+    try:
+        synced = _sync_policies_from_sheets()
+    except Exception:
+        logger.exception("cron 同步保單失敗，繼續評估規則")
     actions = flywheel_db.evaluate_cron_rules()
     _run_flywheel_actions(actions)
-    return {"actions": len(actions)}
+    return {"actions": len(actions), "synced": synced}
 
 
 @app.post("/callback", response_class=PlainTextResponse)

@@ -7,6 +7,8 @@ DATABASE_URL 未設定時全部 no-op，Bot 照常運作（試算表模式）。
 import json
 import logging
 import os
+import secrets
+import string
 import uuid
 from datetime import date, datetime, timedelta, timezone
 from typing import Dict, List, Optional
@@ -267,6 +269,9 @@ class Database:
                     self._add_tag(s, user, "intent_high", "rule_engine")
                     if agent and self._cooldown_ok(s, "R02", user.id):
                         actions.append({"type": "notify_agent", "to": agent.agent_line_user_id,
+                                        "flex": {"kind": "r02_agent_alert", "title": "🔥 高意願商機警報"},
+                                        "event_type": event_type, "lead_score": user.lead_score,
+                                        "user_line_id": line_user_id,
                                         "text": f"🔥 高意願商機：客戶 lead_score={user.lead_score}，"
                                                 f"剛完成{'保單上傳' if event_type == 'ocr_uploaded' else '健診試算'}，建議主動聯繫。"})
                 # R03 理賠預審聯動
@@ -285,6 +290,7 @@ class Database:
                     if not has_travel and self._cooldown_ok(s, "R04", user.id):
                         self._add_tag(s, user, "scene_travel", "rule_engine")
                         actions.append({"type": "send_user", "to": line_user_id,
+                                        "flex": {"kind": "r04_travel"},
                                         "text": "✈️ 出國前別忘了旅平險！需要我幫您試算保障與保費嗎？回覆「旅平險試算」即可。"})
                 s.commit()
         except Exception:
@@ -314,7 +320,11 @@ class Database:
                 due_expiry = p.expiry_date and (p.expiry_date - today).days == 30
                 if (due_billing or due_expiry) and self._cooldown_ok(s, "R05", user.id):
                     what = "保費繳納" if due_billing else "保單續保"
+                    due = p.next_billing_date if due_billing else p.expiry_date
                     actions.append({"type": "send_user", "to": user.line_user_id,
+                                    "flex": {"kind": "r05_billing", "insurer": p.insurer_name,
+                                             "product": p.product_name, "what": what,
+                                             "due_date": due.isoformat() if due else ""},
                                     "text": f"⏰ 提醒：您的{p.insurer_name}「{p.product_name}」"
                                             f"{what}日將至，請留意繳費通知。"})
             # R06 人生節點（子女滿15歲前60天、滿65歲前60天）
@@ -342,6 +352,7 @@ class Database:
                     user.lifecycle_stage = "dormant"
                     self._add_tag(s, user, "dormant", "rule_engine")
                     actions.append({"type": "send_user", "to": user.line_user_id,
+                                    "flex": {"kind": "r07_reactivation"},
                                     "text": "👋 好久不見！最近有新的保障需求或想做保單健診嗎？"
                                             "輸入「保單健診」即可查看您的保障摘要。"})
             # R08 核保催補件（underwriting 超過3天）
@@ -353,6 +364,100 @@ class Database:
                                             "核保補件已等待多日，請盡快補齊文件以免影響承保。"})
             s.commit()
         return actions
+
+    # ---------------------------------------------------------------- 顧問/推薦碼
+    @staticmethod
+    def _gen_referral_code() -> str:
+        alphabet = "".join(c for c in string.ascii_uppercase + string.digits
+                           if c not in "0O1IL")
+        return "".join(secrets.choice(alphabet) for _ in range(6))
+
+    def register_agent(self, line_user_id: str, name: str = "") -> Optional[dict]:
+        """顧問註冊：建立/更新 agents 列並產生唯一 6 碼推薦碼。DB 未啟用回 None。"""
+        if not self.enabled or not line_user_id:
+            return None
+        with self.Session() as s:
+            agent = s.scalar(select(Agent).where(Agent.agent_line_user_id == line_user_id))
+            created = agent is None
+            if created:
+                code = self._gen_referral_code()
+                while s.scalar(select(Agent).where(Agent.referral_code == code)):
+                    code = self._gen_referral_code()
+                agent = Agent(name=name or "專屬顧問", agent_line_user_id=line_user_id,
+                              referral_code=code)
+                s.add(agent)
+            else:
+                agent.is_active = True
+                if name:
+                    agent.name = name
+                if not agent.referral_code:
+                    agent.referral_code = self._gen_referral_code()
+            s.commit()
+            return {"referral_code": agent.referral_code, "name": agent.name,
+                    "created": created}
+
+    def get_agent(self, line_user_id: str) -> Optional[dict]:
+        if not self.enabled or not line_user_id:
+            return None
+        with self.Session() as s:
+            agent = s.scalar(select(Agent).where(
+                Agent.agent_line_user_id == line_user_id, Agent.is_active.is_(True)))
+            if not agent:
+                return None
+            clients = len(list(s.scalars(select(User.id).where(
+                User.assigned_agent_id == agent.id))))
+            return {"referral_code": agent.referral_code, "name": agent.name,
+                    "client_count": clients}
+
+    def bind_referral(self, line_user_id: str, code: str) -> dict:
+        """使用者輸入推薦碼：綁定顧問、打 source_referral 標籤、回通知顧問 action（R01）。"""
+        if not self.enabled:
+            return {"status": "db_disabled", "actions": []}
+        code = (code or "").strip().upper()
+        with self.Session() as s:
+            agent = s.scalar(select(Agent).where(
+                Agent.referral_code == code, Agent.is_active.is_(True)))
+            if not agent:
+                return {"status": "invalid_code", "actions": []}
+            if agent.agent_line_user_id == line_user_id:
+                return {"status": "self", "agent_name": agent.name, "actions": []}
+            user = s.scalar(select(User).where(User.line_user_id == line_user_id))
+            if not user:
+                user = User(line_user_id=line_user_id)
+                s.add(user)
+                s.flush()
+            if user.assigned_agent_id == agent.id:
+                return {"status": "already_bound", "agent_name": agent.name, "actions": []}
+            user.assigned_agent_id = agent.id
+            user.last_active_at = _now()
+            self._add_tag(s, user, "source_referral", "referral_code")
+            s.add(InteractionEvent(user_id=user.id, event_type="referral_bound",
+                                   event_key="referral_code",
+                                   payload_json={"referral_code": code}, score_delta=0))
+            s.commit()
+            return {"status": "bound", "agent_name": agent.name, "actions": [
+                {"type": "notify_agent", "to": agent.agent_line_user_id,
+                 "text": "🎉 有新客戶透過您的推薦碼加入，已綁定為您的客戶，建議主動打招呼！"}]}
+
+    def user_policy_summary(self, line_user_id: str) -> str:
+        """DB 保單摘要文字（R02 開場白/缺口分析用）；無資料回空字串。"""
+        if not self.enabled or not line_user_id:
+            return ""
+        with self.Session() as s:
+            user = s.scalar(select(User).where(User.line_user_id == line_user_id))
+            if not user:
+                return ""
+            policies = list(s.scalars(select(Policy).where(
+                Policy.owner_user_id == user.id)))
+            if not policies:
+                return ""
+            lines = [f"已建檔 {len(policies)} 筆保障："]
+            for p in policies[:20]:
+                cur = (p.coverage_summary_json or {}).get("currency", "TWD")
+                lines.append(f"- {p.insurer_name}「{p.product_name}」({p.product_category})"
+                             f" 年繳約 {p.annual_premium:,.0f} {cur}")
+            return "\n".join(lines)
+
 
     def stats(self) -> dict:
         if not self.enabled:
