@@ -57,6 +57,7 @@ from app.policy_checkup import generate_policy_checkup_guide
 from app.pdf_search import extract_chunks, format_results, search as keyword_search
 from app.policy_registry import PolicyRegistry
 from app import preclaim
+from app import product_catalog
 from app import privacy
 from app.db import db as flywheel_db
 from app import notifications
@@ -825,6 +826,12 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
         ]))
         return
 
+    product_cmd = product_catalog.parse_product_command(user_text)
+    if product_cmd is not None:
+        _send(api, event, attach_quick_reply(
+            product_catalog.messages_for_command(product_cmd)))
+        return
+
     if user_text in CONTACT_COMMANDS:
         if _require_consent(api, event, user_key, "找顧問"):
             _prompt_contact_advisor(api, event)
@@ -927,6 +934,47 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
     if action == "run_policy_checkup":
         if _require_consent(api, event, user_key, "保單健診"):
             _run_checkup(api, event, user_key)
+        return
+
+    if action == "product_categories":
+        _send(api, event, attach_quick_reply([product_catalog.build_category_card()]))
+        return
+
+    if action == "product_category":
+        _send(api, event, attach_quick_reply(
+            [product_catalog.build_product_list_card(params.get("cat", [""])[0])]))
+        return
+
+    if action == "product_detail":
+        product = product_catalog.get_product(params.get("id", [""])[0])
+        if product:
+            _send(api, event, attach_quick_reply(
+                [product_catalog.build_product_detail_card(product)]))
+        else:
+            _send(api, event, [TextMessage(text="找不到該商品資料，請輸入「商品查詢」重新選擇。")])
+        return
+
+    if action == "product_compare":
+        category = params.get("cat", [""])[0]
+        if category in product_catalog.CATEGORIES:
+            _send(api, event, attach_quick_reply(
+                product_catalog.messages_for_command(
+                    {"kind": "compare", "category": category})))
+        else:
+            _send(api, event, attach_quick_reply(
+                [product_catalog.build_category_card(mode="compare")]))
+        return
+
+    if action == "product_terms":
+        product_id = params.get("id", [""])[0]
+        selected = registry.set_user_policy(user_key, product_id)
+        if selected:
+            memory_manager.sync_policy_context(user_key, product_id)
+            _send(api, event, attach_quick_reply([TextMessage(text=(
+                f"✅ 已鎖定商品：{_policy_label(selected)}\n"
+                "直接打字問條款問題即可，例如「等待期幾天？」「給付上限多少？」"))]))
+        else:
+            _send(api, event, [TextMessage(text="找不到該商品條款，請輸入「條款查詢」重新選擇。")])
         return
 
     if action == "terms_query":

@@ -19,6 +19,7 @@ QUICK_REPLY_ITEMS = [
     ("📊 保單健診", "保單健診"),
     ("🏥 理賠預審", "理賠預審"),
     ("📄 條款查詢", "條款查詢"),
+    ("🔍 商品查詢", "商品查詢"),
     ("🔄 同步保單", "同步保單"),
     ("👨‍💼 找顧問", "找顧問"),
     ("📋 主選單", "主選單"),
@@ -155,6 +156,17 @@ def build_insurance_main_menu() -> FlexMessage:
                         "label": "📄 條款查詢",
                         "data": "action=terms_query",
                         "displayText": "條款查詢",
+                    },
+                },
+                {
+                    "type": "button",
+                    "style": "secondary",
+                    "height": "sm",
+                    "action": {
+                        "type": "postback",
+                        "label": "🔍 商品查詢／比較",
+                        "data": "action=product_categories",
+                        "displayText": "商品查詢",
                     },
                 },
                 {
