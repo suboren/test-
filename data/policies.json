@@ -18,8 +18,7 @@
     "name": "真康順手術醫療終身保險（外溢型）",
     "category": "手術醫療險",
     "keywords": [
-      "國泰",
-      "國泰人壽",
+      "國泰手術",
       "真康順",
       "手術醫療"
     ],
@@ -31,11 +30,73 @@
     "name": "愛實在一年期防癌醫療健康保險附約",
     "category": "癌症險",
     "keywords": [
-      "富邦",
-      "富邦人壽",
+      "富邦防癌",
       "愛實在",
       "防癌"
     ],
     "pdf_path": "data/pdfs/fubon_cancer.pdf"
+  },
+  {
+    "policy_id": "cathay_hospital_2026",
+    "insurer": "國泰人壽",
+    "name": "新實全心意PLUS住院醫療健康保險附約（外溢型）",
+    "category": "住院醫療實支實付",
+    "keywords": [
+      "國泰醫療",
+      "國泰住院",
+      "國泰實支",
+      "新實全心意",
+      "實全心意",
+      "住院醫療",
+      "實支實付"
+    ],
+    "pdf_path": "data/pdfs/cathay_hospital.pdf"
+  },
+  {
+    "policy_id": "cathay_usd_life_2026",
+    "insurer": "國泰人壽",
+    "name": "美添增鑫利率變動型美元終身壽險",
+    "category": "美金儲蓄壽險",
+    "keywords": [
+      "國泰美金",
+      "國泰美元",
+      "國泰儲蓄",
+      "美添增鑫",
+      "美金儲蓄",
+      "美元壽險",
+      "利率變動型美元"
+    ],
+    "pdf_path": "data/pdfs/cathay_usd_life.pdf"
+  },
+  {
+    "policy_id": "fubon_hospital_2026",
+    "insurer": "富邦人壽",
+    "name": "鑫安實在住院醫療終身健康保險",
+    "category": "住院醫療實支實付",
+    "keywords": [
+      "富邦醫療",
+      "富邦住院",
+      "富邦實支",
+      "鑫安實在",
+      "住院醫療",
+      "實支實付"
+    ],
+    "pdf_path": "data/pdfs/fubon_hospital.pdf"
+  },
+  {
+    "policy_id": "fubon_usd_life_2026",
+    "insurer": "富邦人壽",
+    "name": "美利大運外幣利率變動型終身壽險",
+    "category": "美金儲蓄壽險",
+    "keywords": [
+      "富邦美金",
+      "富邦美元",
+      "富邦儲蓄",
+      "美利大運",
+      "美金儲蓄",
+      "美元壽險",
+      "外幣利率變動型"
+    ],
+    "pdf_path": "data/pdfs/fubon_usd_life.pdf"
   }
 ]

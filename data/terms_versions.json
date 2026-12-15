@@ -6,7 +6,7 @@
     "sha256": "4dc9c7960fc762c07e122bd6710016b17ad680bb7bd1e3336706e028ab68795d",
     "size": 1487730,
     "pages": 25,
-    "fetched_at": "2026-12-15T15:13:36.595636+00:00"
+    "fetched_at": "2026-12-15T19:36:25.186279+00:00"
   },
   "fubon_cancer_2025": {
     "official_name": "富邦人壽愛實在一年期防癌醫療健康保險附約",
@@ -15,6 +15,42 @@
     "sha256": "4cf93da6bf145763c58b7be2c64e5041a73b7a27f74916106c71632462c4816c",
     "size": 257782,
     "pages": 6,
-    "fetched_at": "2026-12-15T15:13:52.471748+00:00"
+    "fetched_at": "2026-12-15T19:36:40.119366+00:00"
+  },
+  "cathay_hospital_2026": {
+    "official_name": "國泰人壽新實全心意PLUS住院醫療健康保險附約(外溢型)",
+    "url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-reimbursement-benefits/CV4.pdf",
+    "target": "data/pdfs/cathay_hospital.pdf",
+    "sha256": "8da4963a034949ae5df652a9b0b417c791c198edea66a0522e915810673b2fc3",
+    "size": 351408,
+    "pages": 9,
+    "fetched_at": "2026-12-15T19:36:44.977064+00:00"
+  },
+  "cathay_usd_life_2026": {
+    "official_name": "國泰人壽美添增鑫利率變動型美元終身壽險",
+    "url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WQ6WQ7WQ8.pdf",
+    "target": "data/pdfs/cathay_usd_life.pdf",
+    "sha256": "bc08b9683e98e0c9cd3d26023a10eef2cf10b1935ab977b9878b3f86f7e52f35",
+    "size": 478495,
+    "pages": 11,
+    "fetched_at": "2026-12-15T19:36:49.978883+00:00"
+  },
+  "fubon_hospital_2026": {
+    "official_name": "富邦人壽鑫安實在住院醫療終身健康保險",
+    "url": "https://www.fubon.com/life/api/v1/files/12786/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%91%AB%E5%AE%89%E5%AF%A6%E5%9C%A8%E4%BD%8F%E9%99%A2%E9%86%AB%E7%99%82%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+    "target": "data/pdfs/fubon_hospital.pdf",
+    "sha256": "b896bb5e0f8956ccd97ef619060d083bfdfb6aef08eff81997a4c8e5b32bb20b",
+    "size": 548715,
+    "pages": 10,
+    "fetched_at": "2026-12-15T19:37:08.602551+00:00"
+  },
+  "fubon_usd_life_2026": {
+    "official_name": "富邦人壽美利大運外幣利率變動型終身壽險",
+    "url": "https://www.fubon.com/life/api/v1/files/12716/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%88%A9%E5%A4%A7%E9%81%8B%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+    "target": "data/pdfs/fubon_usd_life.pdf",
+    "sha256": "d760c77a4fbe6a03d4e38cc09884a4718f4ee255997128cf32b7ae83caa9827c",
+    "size": 783912,
+    "pages": 12,
+    "fetched_at": "2026-12-15T19:37:26.601903+00:00"
   }
 }
