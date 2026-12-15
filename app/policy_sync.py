@@ -231,3 +231,50 @@ def sync_policy_rows(database, rows: List[dict],
         s.commit()
     logger.info("Sheets 保單同步完成：%s", result)
     return result
+
+
+# payment_freq（DB）→ 繳別文字（Sheets 格式），供 DB 優先讀取時還原列格式
+_FREQ_LABELS = {
+    "annual": ("年繳", 1), "semi_annual": ("半年繳", 2),
+    "quarterly": ("季繳", 4), "monthly": ("月繳", 12), "lump_sum": ("躉繳", 0),
+}
+_CURRENCY_LABELS = {"USD": "美元", "AUD": "澳幣", "CNY": "人民幣",
+                    "JPY": "日圓", "EUR": "歐元", "HKD": "港幣"}
+
+
+def rows_from_db_policies(policies: List[dict], line_user_id: str) -> List[dict]:
+    """把 DB policies（Database.user_policies 格式）還原成 Sheets 列格式，
+    讓健診彙總沿用 summarize_user_policies 同一口徑（DB 優先、Sheets 備援）。
+
+    annual_premium 已是年化金額，還原單項保費 = 年化 / 每年期數；
+    總保費留空避免與單項重複計算（與 sync 時的取捨一致）。
+    """
+    rows = []
+    for p in policies:
+        cov = p.get("coverage_summary_json") or {}
+        freq_label, periods = _FREQ_LABELS.get(p.get("payment_freq") or "annual",
+                                               ("年繳", 1))
+        annual = p.get("annual_premium") or 0
+        if periods > 0 and annual:
+            item = annual / periods
+            item_text = f"{item:,.0f}" if float(item).is_integer() else f"{item:,.2f}"
+            currency = _CURRENCY_LABELS.get(cov.get("currency") or "TWD", "")
+            if currency:
+                item_text = f"{currency}{item_text}元"
+        else:
+            item_text = ""
+        rows.append({
+            "LINE User ID": line_user_id,
+            "保險公司": p.get("insurer_name") or "",
+            "保單號碼": p.get("policy_number_masked") or "",
+            "生效日期": cov.get("effective_date") or "",
+            "繳別": freq_label,
+            "總保費": "",
+            "險種名稱": p.get("product_name") or "",
+            "主/附約": cov.get("plan_type") or "",
+            "保額/計畫別": cov.get("sum_insured") or "",
+            "繳費年期": cov.get("payment_term") or "",
+            "單項保費": item_text,
+            "辨識備註": cov.get("note") or "",
+        })
+    return rows

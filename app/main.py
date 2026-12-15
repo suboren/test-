@@ -51,14 +51,16 @@ from app.insurance_ai import (
 )
 from app import checkup_guide
 from app.checkup_chart import build_checkup_chart_card
+from app.insurance_ai import mask_policy_number
 from app.policy_analytics import format_user_summary_text, summarize_user_policies
 from app.policy_checkup import generate_policy_checkup_guide
 from app.pdf_search import extract_chunks, format_results, search as keyword_search
 from app.policy_registry import PolicyRegistry
 from app import preclaim
+from app import privacy
 from app.db import db as flywheel_db
 from app import notifications
-from app.policy_sync import sync_policy_rows
+from app.policy_sync import rows_from_db_policies, sync_policy_rows
 from app.sheets_exporter import PolicySheetsExporter
 from app.text_utils import to_line_text
 
@@ -84,6 +86,12 @@ CHECKUP_COMMANDS = {"保單健診", "我的保單", "保單摘要", "保費統�
 CANCEL_COMMANDS = {"取消", "不用了", "算了"}
 TERMS_COMMANDS = {"條款查詢", "查條款"}
 CONTACT_COMMANDS = {"找顧問", "聯絡顧問", "聯絡專人"}
+PRIVACY_COMMANDS = {"隱私權", "隱私告知", "個資告知"}
+CONSENT_COMMANDS = {"我同意", "同意"}
+DELETE_DATA_COMMANDS = {"刪除我的資料", "刪除資料"}
+TERMS_VERSION_COMMANDS = {"條款版本", "條款更新日期"}
+QUOTA_COMMANDS = {"額度", "推播額度"}
+INVITE_COMMANDS = {"產生邀請碼", "新增顧問邀請碼", "顧問邀請碼"}
 
 LOADING_SECONDS = 60  # 5 的倍數，最多 60
 CONTACT_WINDOW_SECONDS = 10 * 60
@@ -113,6 +121,47 @@ class PendingContactStore:
 
 
 pending_contacts = PendingContactStore(CONTACT_WINDOW_SECONDS)
+
+# ---------------------------------------------------------------- 隱私同意
+# 同意狀態存 DB consents 表；記憶體集合是快取 + DB 未啟用時的暫存
+# （DB 未啟用重啟後需重新同意，正式環境 DB 已啟用不受影響）。
+_consent_memory: set = set()
+_consent_lock = threading.Lock()
+
+
+def _has_consent(user_key: str) -> bool:
+    with _consent_lock:
+        if user_key in _consent_memory:
+            return True
+    try:
+        if flywheel_db.has_consent(user_key):
+            with _consent_lock:
+                _consent_memory.add(user_key)
+            return True
+    except Exception:
+        logger.exception("查詢同意狀態失敗")
+    return False
+
+
+def _record_consent(user_key: str) -> None:
+    with _consent_lock:
+        _consent_memory.add(user_key)
+    try:
+        flywheel_db.record_consent(user_key, privacy.PRIVACY_VERSION)
+    except Exception:
+        logger.exception("記錄同意失敗（記憶體已記錄）")
+
+
+def _require_consent(api: MessagingApi, event, user_key: str, feature: str) -> bool:
+    """個資功能攔截：未同意送告知卡並回 False；已同意回 True。"""
+    if _has_consent(user_key):
+        return True
+    _send(api, event, [
+        TextMessage(text=f"「{feature}」會用到您的個人資料，請先閱讀並同意隱私告知 🙏\n"
+                         "公開條款查詢不受影響，可直接提問。"),
+        privacy.build_privacy_card(consented=False),
+    ])
+    return False
 
 EVENT_DEDUPE_TTL_SECONDS = 60 * 60
 QUESTION_DEDUPE_TTL_SECONDS = 30 * 60
@@ -193,8 +242,21 @@ def _send(api: MessagingApi, event, messages: List) -> None:
         if e.status == 400 and to:
             logger.warning("reply 失敗（%s），改用 push 傳送", e.reason)
             api.push_message(PushMessageRequest(to=to, messages=messages))
+            flywheel_db.record_push("high", "reply_fallback", to)
         else:
             raise
+
+
+def _push_message(api: MessagingApi, to: str, messages: List,
+                  priority: str = "high", kind: str = "") -> bool:
+    """push 前檢查每月額度（PUSH_MONTHLY_LIMIT，預設 200）：
+    低優先（行銷喚醒/旅平卡位）接近上限先停，保留給繳費提醒/顧問警報。
+    額度不足回 False 不送出；送出成功回 True。"""
+    if not flywheel_db.try_reserve_push(priority, kind, to, config.PUSH_MONTHLY_LIMIT):
+        logger.warning("推播額度不足，略過 kind=%s priority=%s to=%s", kind, priority, to)
+        return False
+    api.push_message(PushMessageRequest(to=to, messages=messages))
+    return True
 
 
 def _start_loading(api: MessagingApi, event) -> None:
@@ -231,23 +293,45 @@ def _invalidate_checkup_cache(user_id: Optional[str] = None) -> None:
 
 
 def _load_checkup_summary(user_id: str):
-    """回傳 (summary, 錯誤訊息)；5 分鐘內同用戶用快取，不重讀 Sheets。"""
+    """回傳 (summary, 錯誤訊息)；5 分鐘內同用戶用快取。
+
+    讀取順序：DB policies 優先（Sheets 是建檔來源與備份，cron/手動同步進 DB，
+    照片建檔也會即時同步該筆）；DB 無資料或未啟用才 fallback 讀 Sheets。
+    兩路徑都還原成 Sheets 列格式走同一彙總口徑。
+    """
     now = time.monotonic()
     with _checkup_cache_lock:
         hit = _checkup_cache.get(user_id)
         if hit and now - hit[0] < CHECKUP_CACHE_TTL:
             logger.info("健診摘要快取命中 user=%s", user_id)
             return hit[1], None
-    if not sheets_exporter:
-        return None, "系統尚未設定 Google Sheets 試算表連線，暫時無法讀取您的保單紀錄。"
-    t0 = time.perf_counter()
-    try:
-        all_rows = sheets_exporter.fetch_all_records()
-    except Exception:
-        logger.exception("讀取 Google Sheets 失敗")
-        return None, "讀取保單試算表時發生錯誤，請稍後再試。"
-    summary = summarize_user_policies(all_rows, target_user_id=user_id)
-    logger.info("健診 Sheets 讀取耗時 %.2fs rows=%s", time.perf_counter() - t0, len(all_rows))
+    summary = None
+    if flywheel_db.enabled:
+        t0 = time.perf_counter()
+        try:
+            db_rows = rows_from_db_policies(flywheel_db.user_policies(user_id), user_id)
+        except Exception:
+            logger.exception("讀取 DB 保單失敗，健診改讀 Sheets")
+            db_rows = []
+        if db_rows:
+            summary = summarize_user_policies(db_rows, target_user_id=user_id)
+            logger.info("健診 DB 讀取耗時 %.2fs rows=%s", time.perf_counter() - t0, len(db_rows))
+    if summary is None:
+        if not sheets_exporter:
+            if flywheel_db.enabled:
+                summary = summarize_user_policies([], target_user_id=user_id)
+            else:
+                return None, "系統尚未設定 Google Sheets 試算表連線，暫時無法讀取您的保單紀錄。"
+        else:
+            t0 = time.perf_counter()
+            try:
+                all_rows = sheets_exporter.fetch_all_records()
+            except Exception:
+                logger.exception("讀取 Google Sheets 失敗")
+                return None, "讀取保單試算表時發生錯誤，請稍後再試。"
+            summary = summarize_user_policies(all_rows, target_user_id=user_id)
+            logger.info("健診 Sheets 讀取耗時 %.2fs rows=%s",
+                        time.perf_counter() - t0, len(all_rows))
     with _checkup_cache_lock:
         _checkup_cache[user_id] = (now, summary)
     return summary, None
@@ -274,10 +358,11 @@ def _push_checkup_guide(api: MessagingApi, chat_id: Optional[str], summary) -> N
         return
     t0 = time.perf_counter()
     try:
-        api.push_message(PushMessageRequest(
-            to=chat_id,
-            messages=attach_quick_reply([TextMessage(text=to_line_text(text))])))
-        logger.info("健診 AI 建議 push 耗時 %.2fs", time.perf_counter() - t0)
+        sent = _push_message(
+            api, chat_id,
+            attach_quick_reply([TextMessage(text=to_line_text(text))]),
+            priority="high", kind="checkup_guide")
+        logger.info("健診 AI 建議 push 耗時 %.2fs sent=%s", time.perf_counter() - t0, sent)
     except Exception:
         logger.exception("健診 AI 建議 push 失敗")
 
@@ -361,14 +446,82 @@ def _handle_checkup_question(api: MessagingApi, event, user_key: str, code: str)
     ])
 
 
+# ---------------------------------------------------------------- 隱私/刪除/版本/額度
+def _delete_my_data(user_key: str) -> dict:
+    """刪除用戶全部資料：Sheets 列、DB 列、快取/session/記憶。回傳各類筆數。"""
+    result = {"sheet_policy_rows": 0, "sheet_contact_rows": 0}
+    if sheets_exporter:
+        try:
+            deleted = sheets_exporter.delete_user_rows(user_key)
+            result["sheet_policy_rows"] = deleted.get("policy_rows", 0)
+            result["sheet_contact_rows"] = deleted.get("contact_rows", 0)
+        except Exception:
+            logger.exception("刪除 Sheets 用戶列失敗")
+            result["sheets_error"] = True
+    try:
+        result.update(flywheel_db.delete_user_data(user_key))
+    except Exception:
+        logger.exception("刪除 DB 用戶資料失敗")
+        result["db_error"] = True
+    _clear_user_state(user_key)
+    _invalidate_checkup_cache(user_key)
+    registry.clear_user(user_key)
+    with _consent_lock:
+        _consent_memory.discard(user_key)
+    return result
+
+
+def _terms_version_text() -> str:
+    """三商品條款版本日期（讀 data/terms_versions.json，crawler 每月更新）。"""
+    import json
+    versions = {}
+    try:
+        path = config.resolve_path("data/terms_versions.json")
+        if path.exists():
+            versions = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        logger.exception("讀取條款版本檔失敗")
+    lines = ["📄 目前條款版本（官方來源抓取日期）："]
+    for policy_id, policy in registry.policies.items():
+        info = versions.get(policy_id) or {}
+        fetched = str(info.get("fetched_at") or "")[:10]
+        pages = info.get("pages")
+        label = f"【{policy['insurer']} - {policy['name']}】"
+        if fetched:
+            lines.append(f"• {label}：{fetched} 更新"
+                         + (f"（{pages} 頁）" if pages else ""))
+        else:
+            lines.append(f"• {label}：版本日期未記錄（官方來源暫無法自動抓取，"
+                         "沿用既有條款檔，實際條款以保險公司公告為準）")
+    lines.append("\n條款每月自動檢查官方來源更新；查詢時回答會標示查詢依據商品。")
+    return "\n".join(lines)
+
+
+def _quota_text() -> str:
+    usage = flywheel_db.push_usage()
+    limit = config.PUSH_MONTHLY_LIMIT
+    if usage["total"] is None:
+        return "資料庫尚未啟用，推播額度無法統計。"
+    remaining = max(limit - usage["total"], 0)
+    low_stopped = usage["total"] >= limit * 0.8
+    return (
+        f"📨 推播額度（{usage['month']}）\n"
+        f"• 已用：{usage['total']} / {limit} 則（高優先 {usage['high']}、低優先 {usage['low']}）\n"
+        f"• 剩餘：{remaining} 則\n"
+        + ("• 低優先推播（行銷喚醒/旅平卡位）已暫停，保留額度給繳費提醒與顧問警報。"
+           if low_stopped else "• 低優先推播正常運作中（用量達 80% 後自動暫停）。")
+    )
+
+
 # ---------------------------------------------------------------- 事件處理
 def handle_follow(api: MessagingApi, event: FollowEvent) -> None:
-    _send(api, event, attach_quick_reply([
-        TextMessage(
-            text="您好！歡迎使用智慧保險助理，我可以幫您查詢保單條款、整理保單照片，並進行保單結構健診。"
-        ),
-        build_insurance_main_menu(),
-    ]))
+    user_key = _user_key(event)
+    messages = [TextMessage(
+        text="您好！歡迎使用智慧保險助理，我可以幫您查詢保單條款、整理保單照片，並進行保單結構健診。")]
+    if not _has_consent(user_key):
+        messages.append(privacy.build_privacy_card(consented=False))
+    messages.append(build_insurance_main_menu())
+    _send(api, event, attach_quick_reply(messages))
 
 
 def _record_contact(user_id: str, content: str) -> None:
@@ -435,11 +588,12 @@ def _answer_question(api: MessagingApi, event: MessageEvent, user_key: str, ques
 
 
 def _preclaim_policy_summary(user_key: str) -> str:
-    if not sheets_exporter:
-        return ""
+    """保單摘要文字（預審/R02 用）：與健診同路徑，DB 優先、Sheets 備援。"""
     try:
-        summary = summarize_user_policies(sheets_exporter.fetch_all_records(), target_user_id=user_key)
-        return format_user_summary_text(summary) if summary.matched_rows else ""
+        summary, error = _load_checkup_summary(user_key)
+        if error or not summary or not summary.matched_rows:
+            return ""
+        return format_user_summary_text(summary)
     except Exception:
         logger.exception("理賠預審讀取保單摘要失敗")
         return ""
@@ -519,11 +673,42 @@ def _handle_agent_commands(api: MessagingApi, event: MessageEvent, user_key: str
                 _send(api, event, [TextMessage(text="同步保單時發生錯誤，請稍後再試。")])
         return True
 
+    if user_text in INVITE_COMMANDS:
+        info = flywheel_db.create_agent_invite(user_key)
+        if not flywheel_db.enabled:
+            _send(api, event, [TextMessage(text="資料庫尚未啟用，邀請碼功能暫時無法使用。")])
+        elif not info:
+            _send(api, event, [TextMessage(text="僅現有顧問可產生邀請碼。")])
+        else:
+            _send(api, event, [TextMessage(text=(
+                f"🎫 一次性顧問邀請碼：{info['code']}\n"
+                f"有效期限 {info['valid_days']} 天，用過即失效。\n"
+                f"請新顧問傳送「顧問註冊 姓名 {info['code']}」完成註冊。"))])
+        return True
+
+    if user_text in QUOTA_COMMANDS:
+        if not flywheel_db.get_agent(user_key):
+            _send(api, event, [TextMessage(text="推播額度僅供顧問查詢。")])
+        else:
+            _send(api, event, [TextMessage(text=_quota_text())])
+        return True
+
     if user_text == "顧問註冊" or user_text.startswith("顧問註冊 "):
-        name = user_text.removeprefix("顧問註冊").strip()
-        info = flywheel_db.register_agent(user_key, name)
+        # 格式：顧問註冊 [姓名] [邀請碼]；INV-XXXX 或白名單共用碼視為邀請碼
+        tokens = user_text.removeprefix("顧問註冊").split()
+        invite_code = ""
+        if tokens and (tokens[-1].upper().startswith("INV-")
+                       or tokens[-1].upper() in
+                       {w.upper() for w in flywheel_db.agent_whitelist()}):
+            invite_code = tokens.pop()
+        name = " ".join(tokens)
+        info = flywheel_db.register_agent(user_key, name, invite_code=invite_code)
         if not info:
             _send(api, event, [TextMessage(text="資料庫尚未啟用，顧問註冊暫時無法使用。")])
+        elif info.get("status") == "not_whitelisted":
+            _send(api, event, [TextMessage(text=(
+                "顧問註冊採邀請制，請向管理員或現有顧問索取邀請碼，"
+                "再傳送「顧問註冊 姓名 邀請碼」完成註冊。"))])
         else:
             _send(api, event, [TextMessage(text=(
                 f"✅ 顧問註冊完成{'' if info['created'] else '（已更新）'}！\n"
@@ -562,6 +747,8 @@ def _handle_agent_commands(api: MessagingApi, event: MessageEvent, user_key: str
 
     m = REFERRAL_CODE_RE.match(user_text)
     if m:
+        if not _require_consent(api, event, user_key, "推薦碼綁定"):
+            return True
         result = flywheel_db.bind_referral(user_key, m.group(1))
         status = result.get("status")
         if status == "bound":
@@ -609,6 +796,28 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
         _send(api, event, attach_quick_reply([build_insurance_main_menu()]))
         return
 
+    if user_text in PRIVACY_COMMANDS:
+        _send(api, event, [privacy.build_privacy_card(consented=_has_consent(user_key))])
+        return
+
+    if user_text in CONSENT_COMMANDS and not _has_consent(user_key):
+        _record_consent(user_key)
+        _run_flywheel_actions(flywheel_db.log_event(user_key, "follow"))
+        _send(api, event, attach_quick_reply([
+            TextMessage(text="✅ 感謝您的同意！現在可以使用保單健診、照片建檔、理賠預審等全部功能。"),
+            build_insurance_main_menu(),
+        ]))
+        return
+
+    if user_text in DELETE_DATA_COMMANDS:
+        is_agent = bool(flywheel_db.get_agent(user_key))
+        _send(api, event, [privacy.build_delete_confirm_card(is_agent=is_agent)])
+        return
+
+    if user_text in TERMS_VERSION_COMMANDS:
+        _send(api, event, attach_quick_reply([TextMessage(text=_terms_version_text())]))
+        return
+
     if user_text in TERMS_COMMANDS:
         _send(api, event, attach_quick_reply([
             TextMessage(text="請先點選要查詢的保單商品，或直接打字問條款問題（註明保險公司）："),
@@ -617,7 +826,8 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
         return
 
     if user_text in CONTACT_COMMANDS:
-        _prompt_contact_advisor(api, event)
+        if _require_consent(api, event, user_key, "找顧問"):
+            _prompt_contact_advisor(api, event)
         return
 
     if user_text in SELECT_COMMANDS:
@@ -631,10 +841,15 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
         return
 
     if user_text in CHECKUP_COMMANDS:
-        _run_checkup(api, event, user_key)
+        if _require_consent(api, event, user_key, "保單健診"):
+            _run_checkup(api, event, user_key)
         return
 
     if _handle_agent_commands(api, event, user_key, user_text):
+        return
+
+    if (preclaim.is_trigger(user_text) or preclaim.sessions.get(user_key)) \
+            and not _require_consent(api, event, user_key, "理賠預審"):
         return
 
     if _handle_preclaim_text(api, event, user_key, user_text):
@@ -664,19 +879,54 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
     params = parse_qs(event.postback.data)
     action = params.get("action", [""])[0]
 
+    if action == "privacy_consent":
+        _record_consent(user_key)
+        _run_flywheel_actions(flywheel_db.log_event(user_key, "follow"))
+        _send(api, event, attach_quick_reply([
+            TextMessage(text="✅ 感謝您的同意！現在可以使用保單健診、照片建檔、理賠預審等全部功能。"),
+            build_insurance_main_menu(),
+        ]))
+        return
+
+    if action == "delete_my_data_confirm":
+        result = _delete_my_data(user_key)
+        lines = [
+            "🗑️ 已刪除您的資料：",
+            f"• 保單明細 {result['sheet_policy_rows']} 筆、諮詢需求 {result['sheet_contact_rows']} 筆（試算表）",
+            f"• 保單 {result.get('policies', 0)} 筆、互動紀錄 {result.get('events', 0)} 筆、"
+            f"標籤 {result.get('tags', 0)} 筆、理賠預審紀錄 {result.get('claims', 0)} 筆（資料庫）",
+        ]
+        if result.get("agent_removed"):
+            lines.append(f"• 顧問身分與推薦碼已解除，{result.get('clients_unbound', 0)} 位綁定客戶已解除綁定")
+        if result.get("sheets_error") or result.get("db_error"):
+            lines.append("⚠️ 部分刪除發生錯誤，請輸入「找顧問」聯繫管理員協助確認。")
+        lines.append("之後使用健診等功能需重新同意並重新建檔；公開條款查詢可直接使用。")
+        _send(api, event, attach_quick_reply([TextMessage(text="\n".join(lines))]))
+        return
+
+    if action == "delete_my_data_cancel":
+        _send(api, event, attach_quick_reply(
+            [TextMessage(text="好的，已取消刪除，您的資料完整保留。")]))
+        return
+
     if action == "start_preclaim":
+        if not _require_consent(api, event, user_key, "理賠預審"):
+            return
         preclaim.sessions.start(user_key)
         _send(api, event, [TextMessage(text=preclaim.INTRO), preclaim.build_scenario_card()])
         return
 
     if action in ("ask_agent_preclaim", "notify_agent_care"):
+        if not _require_consent(api, event, user_key, "理賠預審"):
+            return
         session = preclaim.sessions.get(user_key) or {}
         _record_contact(user_key, f"理賠預審顧問協助：{session.get('scenario','')}／{session.get('detail','')}")
         _send(api, event, [TextMessage(text="✅ 已通知專屬顧問，會盡快與您聯繫協助核對條款與文件。")])
         return
 
     if action == "run_policy_checkup":
-        _run_checkup(api, event, user_key)
+        if _require_consent(api, event, user_key, "保單健診"):
+            _run_checkup(api, event, user_key)
         return
 
     if action == "terms_query":
@@ -699,7 +949,8 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
         return
 
     if action == "checkup_q":
-        _handle_checkup_question(api, event, user_key, params.get("q", [""])[0])
+        if _require_consent(api, event, user_key, "保單健診"):
+            _handle_checkup_question(api, event, user_key, params.get("q", [""])[0])
         return
 
     if action == "show_policy_selector":
@@ -726,7 +977,8 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
             "準備好後直接傳送圖片給我即可！"
         )
     elif action == "contact_advisor":
-        _prompt_contact_advisor(api, event)
+        if _require_consent(api, event, user_key, "找顧問"):
+            _prompt_contact_advisor(api, event)
         return
     else:
         reply_text = "收到您的操作指令，請問有什麼我可以協助您的嗎？"
@@ -734,9 +986,35 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
     _send(api, event, [TextMessage(text=reply_text)])
 
 
+def _sync_extraction_to_db(extraction, user_key: str) -> None:
+    """照片建檔成功後即時把該筆同步進 DB，讓健診（DB 優先）立刻看得到。"""
+    if not flywheel_db.enabled or not extraction.is_insurance_document:
+        return
+    rows = []
+    for item in extraction.coverages:
+        rows.append({
+            "LINE User ID": user_key,
+            "保險公司": extraction.insurer or "",
+            "保單號碼": mask_policy_number(extraction.policy_number),
+            "生效日期": extraction.effective_date or "",
+            "繳別": extraction.payment_frequency or "",
+            "總保費": extraction.total_premium or "",
+            "險種名稱": item.plan_name,
+            "主/附約": item.plan_type,
+            "保額/計畫別": item.sum_insured,
+            "繳費年期": item.payment_term,
+            "單項保費": item.premium or "",
+            "辨識備註": extraction.missing_or_blurry_notes or "",
+        })
+    if rows:
+        sync_policy_rows(flywheel_db, rows)
+
+
 def handle_image_message(api: MessagingApi, blob_api: MessagingApiBlob, event: MessageEvent) -> None:
-    _start_loading(api, event)
     user_key = _user_key(event)
+    if not _require_consent(api, event, user_key, "保單照片建檔"):
+        return
+    _start_loading(api, event)
 
     if not config.gemini_configured():
         _send(api, event, [TextMessage(text=(
@@ -765,6 +1043,10 @@ def handle_image_message(api: MessagingApi, blob_api: MessagingApiBlob, event: M
 
     if saved_rows > 0:
         _invalidate_checkup_cache(user_key)
+        try:
+            _sync_extraction_to_db(extraction, user_key)
+        except Exception:
+            logger.exception("照片建檔同步 DB 失敗（Sheets 已建檔，cron 會再同步）")
     reply_text = format_policy_extraction_message(extraction, saved_rows=saved_rows)
     if saved_rows > 0:
         reply_text += "\n\n💡 輸入「保單健診」即可查看您目前的總保費與保障結構分析。"
@@ -775,10 +1057,16 @@ def handle_image_message(api: MessagingApi, blob_api: MessagingApiBlob, event: M
 
 
 def _log_flywheel_event(event) -> None:
-    """把事件寫入資料庫飛輪並執行事件型規則的推播動作（無 DB 時 no-op）。"""
+    """把事件寫入資料庫飛輪並執行事件型規則的推播動作（無 DB 時 no-op）。
+
+    未同意隱私告知前不記錄事件（不建用戶列、不累計分數、不通知顧問）；
+    同意當下會補記 follow 事件。顧問本人操作（註冊/額度）不經此路徑計分。
+    """
     if not flywheel_db.enabled:
         return
     user_key = _user_key(event)
+    if not _has_consent(user_key):
+        return
     try:
         if isinstance(event, FollowEvent):
             actions = flywheel_db.log_event(user_key, "follow")
@@ -799,19 +1087,32 @@ def _log_flywheel_event(event) -> None:
         logger.exception("飛輪事件處理失敗")
 
 
+def _action_push_priority(action: dict) -> str:
+    """推播優先序：繳費提醒/顧問警報/核保催件=高；行銷喚醒/旅平卡位/歡迎=低。"""
+    kind = (action.get("flex") or {}).get("kind", "")
+    if kind in ("r07_reactivation", "r04_travel"):
+        return "low"
+    if action.get("type") == "notify_agent" or kind in ("r02_agent_alert", "r05_billing"):
+        return "high"
+    return "high"  # R08 核保催補件等服務型通知
+
+
 def _run_flywheel_actions(actions) -> None:
-    """執行飛輪推播。注意 LINE push 免費額度每月 200 則（reply 不計）。"""
+    """執行飛輪推播。LINE push 免費額度每月 200 則（reply 不計）：
+    低優先接近上限先停，保留額度給繳費提醒與顧問警報（見 _push_message）。"""
     if not actions:
         return
     with ApiClient(configuration) as api_client:
         api = MessagingApi(api_client)
         for a in actions:
             if a.get("type") == "welcome_agent_card" and a.get("to"):
-                a = {**a, "type": "send_user",
+                a = {**a, "type": "send_user", "priority": "low",
                      "text": f"歡迎加入！您的專屬顧問是 {a.get('agent_name', '顧問')}，"
                              "有任何保障問題都可以直接在這裡詢問。"}
             if a.get("type") not in ("notify_agent", "send_user") or not a.get("to"):
                 continue
+            priority = a.get("priority") or _action_push_priority(a)
+            kind = (a.get("flex") or {}).get("kind") or a.get("type", "")
             # R02：只在此時呼叫 Gemini 產生開場白/缺口摘要，失敗用模板不擋通知
             if (a.get("flex") or {}).get("kind") == "r02_agent_alert" and "icebreaker" not in a:
                 summary = _preclaim_policy_summary(a.get("user_line_id", "")) or \
@@ -822,14 +1123,16 @@ def _run_flywheel_actions(actions) -> None:
             sent_ok = False
             if flex_msg is not None:
                 try:
-                    api.push_message(PushMessageRequest(to=a["to"], messages=[flex_msg]))
-                    sent_ok = True
+                    sent_ok = _push_message(api, a["to"], [flex_msg],
+                                            priority=priority, kind=kind)
+                    if not sent_ok:
+                        continue  # 額度不足：Flex 與文字都不送，避免重複計數
                 except Exception:
                     logger.exception("Flex 推播失敗，改用純文字")
             if not sent_ok and a.get("text"):
                 try:
-                    api.push_message(PushMessageRequest(
-                        to=a["to"], messages=[TextMessage(text=a["text"])]))
+                    _push_message(api, a["to"], [TextMessage(text=a["text"])],
+                                  priority=priority, kind=kind)
                 except Exception:
                     logger.exception("飛輪推播失敗")
 

@@ -151,6 +151,38 @@ class RuleExecution(Base):
     executed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
+class Consent(Base):
+    """隱私告知同意紀錄（個資法）。以 line_user_id 為鍵，同意前不建 users 列也存得下。"""
+    __tablename__ = "consents"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    line_user_id: Mapped[str] = mapped_column(String(64), unique=True)
+    version: Mapped[str] = mapped_column(String(20))
+    consented_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class AgentInvite(Base):
+    """顧問一次性邀請碼：現有顧問產生、7 天有效、用過即失效。"""
+    __tablename__ = "agent_invites"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    code: Mapped[str] = mapped_column(String(32), unique=True)
+    created_by: Mapped[str] = mapped_column(String(64))  # 產生者的 LINE user id
+    used_by: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    used_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class PushLog(Base):
+    """LINE push 計數（免費方案每月 200 則）：依月份+優先序統計，超額停低優先。"""
+    __tablename__ = "push_log"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    month: Mapped[str] = mapped_column(String(7))  # Asia/Taipei 的 YYYY-MM
+    priority: Mapped[str] = mapped_column(String(10))  # high / low
+    kind: Mapped[str] = mapped_column(String(50), default="")
+    to_line_user_id: Mapped[str] = mapped_column(String(64), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
 RULE_SEED = [
     ("R01", "歸戶與首迎", "event", 0), ("R02", "高意願商機警報", "event", 24),
     ("R03", "就醫前理賠預審聯動", "event", 12), ("R04", "碎片化旅平險卡位", "event", 72),
@@ -372,14 +404,41 @@ class Database:
                            if c not in "0O1IL")
         return "".join(secrets.choice(alphabet) for _ in range(6))
 
-    def register_agent(self, line_user_id: str, name: str = "") -> Optional[dict]:
-        """顧問註冊：建立/更新 agents 列並產生唯一 6 碼推薦碼。DB 未啟用回 None。"""
+    @staticmethod
+    def agent_whitelist() -> List[str]:
+        """AGENT_WHITELIST 環境變數（逗號分隔）：LINE user id 或共用邀請碼。"""
+        raw = os.getenv("AGENT_WHITELIST", "")
+        return [x.strip() for x in raw.split(",") if x.strip()]
+
+    def register_agent(self, line_user_id: str, name: str = "",
+                       invite_code: str = "") -> Optional[dict]:
+        """顧問註冊：建立/更新 agents 列並產生唯一 6 碼推薦碼。DB 未啟用回 None。
+
+        白名單：AGENT_WHITELIST 有設定時，新顧問需 user id 在名單內、
+        附名單內的共用邀請碼、或附現有顧問產生的一次性邀請碼（INV-XXXX，
+        用過即失效）；不符合回 {"status": "not_whitelisted"}。
+        未設定白名單時維持開放註冊但 log 警告。現有顧問更新不受影響。
+        """
         if not self.enabled or not line_user_id:
             return None
+        whitelist = self.agent_whitelist()
+        invite_code = (invite_code or "").strip().upper()
         with self.Session() as s:
             agent = s.scalar(select(Agent).where(Agent.agent_line_user_id == line_user_id))
             created = agent is None
             if created:
+                if not whitelist:
+                    logger.warning("AGENT_WHITELIST 未設定，顧問註冊開放中 user=%s", line_user_id)
+                elif line_user_id not in whitelist and \
+                        invite_code not in {w.upper() for w in whitelist}:
+                    invite = s.scalar(select(AgentInvite).where(
+                        AgentInvite.code == invite_code)) if invite_code else None
+                    now = _now()
+                    if (not invite or invite.used_by
+                            or invite.expires_at.replace(tzinfo=timezone.utc) < now):
+                        return {"status": "not_whitelisted"}
+                    invite.used_by = line_user_id
+                    invite.used_at = now
                 code = self._gen_referral_code()
                 while s.scalar(select(Agent).where(Agent.referral_code == code)):
                     code = self._gen_referral_code()
@@ -470,13 +529,168 @@ class Database:
             return [{
                 "insurer_name": p.insurer_name,
                 "product_name": p.product_name,
+                "product_category": p.product_category,
+                "policy_number_masked": p.policy_number_masked,
                 "policy_status": p.policy_status,
                 "annual_premium": p.annual_premium,
+                "payment_freq": p.payment_freq,
                 "next_billing_date": p.next_billing_date,
                 "expiry_date": p.expiry_date,
+                "coverage_summary_json": p.coverage_summary_json or {},
                 "paid_up": bool((p.coverage_summary_json or {}).get("paid_up")),
             } for p in s.scalars(select(Policy).where(
                 Policy.owner_user_id == user.id))]
+
+    # ---------------------------------------------------------------- 顧問邀請碼
+    def create_agent_invite(self, line_user_id: str, valid_days: int = 7) -> Optional[dict]:
+        """現有顧問產生一次性邀請碼；非顧問或 DB 未啟用回 None。"""
+        if not self.enabled or not line_user_id:
+            return None
+        with self.Session() as s:
+            agent = s.scalar(select(Agent).where(
+                Agent.agent_line_user_id == line_user_id, Agent.is_active.is_(True)))
+            if not agent:
+                return None
+            code = "INV-" + "".join(secrets.choice(
+                "".join(c for c in string.ascii_uppercase + string.digits
+                        if c not in "0O1IL")) for _ in range(8))
+            while s.scalar(select(AgentInvite).where(AgentInvite.code == code)):
+                code = "INV-" + self._gen_referral_code() + self._gen_referral_code()[:2]
+            expires = _now() + timedelta(days=valid_days)
+            s.add(AgentInvite(code=code, created_by=line_user_id, expires_at=expires))
+            s.commit()
+            return {"code": code, "expires_at": expires, "valid_days": valid_days}
+
+    # ---------------------------------------------------------------- 隱私同意
+    def has_consent(self, line_user_id: str) -> bool:
+        if not self.enabled or not line_user_id:
+            return False
+        with self.Session() as s:
+            return s.scalar(select(Consent.id).where(
+                Consent.line_user_id == line_user_id)) is not None
+
+    def record_consent(self, line_user_id: str, version: str) -> bool:
+        """記錄同意（已同意則更新版本/時間）。DB 未啟用回 False。"""
+        if not self.enabled or not line_user_id:
+            return False
+        with self.Session() as s:
+            row = s.scalar(select(Consent).where(Consent.line_user_id == line_user_id))
+            if row:
+                row.version = version
+                row.consented_at = _now()
+            else:
+                s.add(Consent(line_user_id=line_user_id, version=version))
+            s.commit()
+            return True
+
+    # ---------------------------------------------------------------- 刪除我的資料
+    def delete_user_data(self, line_user_id: str) -> dict:
+        """刪除該用戶全部 DB 資料（含顧問身分解除、客戶解綁）。回傳各類筆數。"""
+        counts = {"policies": 0, "events": 0, "tags": 0, "claims": 0,
+                  "household_members": 0, "consents": 0, "users": 0,
+                  "agent_removed": False, "clients_unbound": 0, "invites": 0}
+        if not self.enabled or not line_user_id:
+            return counts
+        with self.Session() as s:
+            user = s.scalar(select(User).where(User.line_user_id == line_user_id))
+            if user:
+                # 先刪 claims（FK→policies），再 policies（FK→household_members）
+                for model, key, fk in ((ClaimRequest, "claims", "user_id"),
+                                       (Policy, "policies", "owner_user_id"),
+                                       (HouseholdMember, "household_members", "owner_user_id"),
+                                       (UserTag, "tags", "user_id"),
+                                       (InteractionEvent, "events", "user_id")):
+                    rows = list(s.scalars(select(model).where(
+                        getattr(model, fk) == user.id)))
+                    counts[key] = len(rows)
+                    for r in rows:
+                        s.delete(r)
+                for r in s.scalars(select(RuleExecution).where(
+                        RuleExecution.user_id == user.id)):
+                    s.delete(r)
+                s.delete(user)
+                counts["users"] = 1
+            for r in s.scalars(select(Consent).where(
+                    Consent.line_user_id == line_user_id)):
+                s.delete(r)
+                counts["consents"] += 1
+            agent = s.scalar(select(Agent).where(
+                Agent.agent_line_user_id == line_user_id))
+            if agent:
+                clients = list(s.scalars(select(User).where(
+                    User.assigned_agent_id == agent.id)))
+                for c in clients:
+                    c.assigned_agent_id = None
+                counts["clients_unbound"] = len(clients)
+                s.delete(agent)
+                counts["agent_removed"] = True
+            invites = list(s.scalars(select(AgentInvite).where(
+                (AgentInvite.created_by == line_user_id)
+                | (AgentInvite.used_by == line_user_id))))
+            counts["invites"] = len(invites)
+            for r in invites:
+                s.delete(r)
+            for r in s.scalars(select(PushLog).where(
+                    PushLog.to_line_user_id == line_user_id)):
+                s.delete(r)
+            s.commit()
+        logger.info("已刪除用戶資料 user=%s counts=%s", line_user_id, counts)
+        return counts
+
+    # ---------------------------------------------------------------- 推播額度
+    @staticmethod
+    def current_push_month(now: Optional[datetime] = None) -> str:
+        """LINE 額度以 Asia/Taipei 月份計。"""
+        from zoneinfo import ZoneInfo
+        now = now or datetime.now(ZoneInfo("Asia/Taipei"))
+        if now.tzinfo is None:
+            now = now.replace(tzinfo=timezone.utc)
+        return now.astimezone(ZoneInfo("Asia/Taipei")).strftime("%Y-%m")
+
+    def push_usage(self, month: Optional[str] = None) -> dict:
+        """本月 push 用量 {month, total, high, low}；DB 未啟用 total=None。"""
+        month = month or self.current_push_month()
+        if not self.enabled:
+            return {"month": month, "total": None, "high": 0, "low": 0}
+        with self.Session() as s:
+            rows = list(s.scalars(select(PushLog.priority).where(
+                PushLog.month == month)))
+        return {"month": month, "total": len(rows),
+                "high": rows.count("high"), "low": rows.count("low")}
+
+    def try_reserve_push(self, priority: str, kind: str, to_line_user_id: str,
+                         limit: int, low_reserve_ratio: float = 0.2) -> bool:
+        """推播前檢查額度並計數。低優先（行銷喚醒）在用量達 limit*(1-保留比)
+        時先停，保留額度給高優先（繳費提醒/顧問警報）；高優先達 limit 硬停。
+        DB 未啟用時放行（無法計數，log 警告）。"""
+        if not self.enabled:
+            logger.warning("推播額度未計數（DB 未啟用）kind=%s", kind)
+            return True
+        month = self.current_push_month()
+        with self.Session() as s:
+            used = len(list(s.scalars(select(PushLog.id).where(
+                PushLog.month == month))))
+            if priority == "low" and used >= limit * (1 - low_reserve_ratio):
+                logger.warning("推播額度保留：低優先停發 kind=%s used=%s limit=%s",
+                               kind, used, limit)
+                return False
+            if used >= limit:
+                logger.warning("推播額度已滿：停發 kind=%s priority=%s used=%s limit=%s",
+                               kind, priority, used, limit)
+                return False
+            s.add(PushLog(month=month, priority=priority, kind=kind,
+                          to_line_user_id=to_line_user_id or ""))
+            s.commit()
+            return True
+
+    def record_push(self, priority: str, kind: str, to_line_user_id: str) -> None:
+        """事後計數（reply 逾時改 push 等無法預檢的路徑）。"""
+        if not self.enabled:
+            return
+        with self.Session() as s:
+            s.add(PushLog(month=self.current_push_month(), priority=priority,
+                          kind=kind, to_line_user_id=to_line_user_id or ""))
+            s.commit()
 
     def stats(self) -> dict:
         if not self.enabled:

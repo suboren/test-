@@ -214,6 +214,26 @@ def build_insurance_main_menu() -> FlexMessage:
                         "displayText": "清除記憶",
                     },
                 },
+                {"type": "separator", "margin": "md"},
+                {"type": "text", "text": "隱私與資料", "weight": "bold", "size": "sm", "color": "#555555"},
+                {
+                    "type": "button",
+                    "style": "link",
+                    "height": "sm",
+                    "action": {"type": "message", "label": "🔒 隱私權告知", "text": "隱私權"},
+                },
+                {
+                    "type": "button",
+                    "style": "link",
+                    "height": "sm",
+                    "action": {"type": "message", "label": "📄 條款版本日期", "text": "條款版本"},
+                },
+                {
+                    "type": "button",
+                    "style": "link",
+                    "height": "sm",
+                    "action": {"type": "message", "label": "🗑️ 刪除我的資料", "text": "刪除我的資料"},
+                },
             ],
         },
         "footer": {

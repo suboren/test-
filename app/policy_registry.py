@@ -106,6 +106,11 @@ class PolicyRegistry:
             pid = self._user_active_policy.get(user_id)
         return self.policies.get(pid) if pid else None
 
+    def clear_user(self, user_id: str) -> None:
+        """刪除我的資料時清除鎖定保單狀態。"""
+        with self._state_lock:
+            self._user_active_policy.pop(user_id, None)
+
     # ---------- 路由 ----------
     def _keyword_candidates(self, question: str) -> List[dict]:
         q = question.lower()

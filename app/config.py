@@ -32,6 +32,11 @@ LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 CRON_TOKEN = os.getenv("CRON_TOKEN", "").strip()
 
+# 顧問白名單（逗號分隔 LINE user id 或共用邀請碼）；未設定時顧問註冊開放（log 警告）
+AGENT_WHITELIST = os.getenv("AGENT_WHITELIST", "").strip()
+# LINE push 每月免費額度（輕用量方案 200 則）；接近上限先停低優先推播
+PUSH_MONTHLY_LIMIT = int(os.getenv("PUSH_MONTHLY_LIMIT", "200"))
+
 # Gemini 為選用：未設定 GEMINI_API_KEY 時，條款問答自動退回關鍵字搜尋，
 # 照片辨識與 AI 健診建議停用，其餘功能（選單、建檔紀錄、健診統計）照常。
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip().strip()

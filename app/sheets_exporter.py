@@ -141,3 +141,35 @@ class PolicySheetsExporter:
     def append_contact_request(self, user_id: str, content: str) -> None:
         ws = self._get_worksheet(self.contact_worksheet_name, CONTACT_HEADERS)
         ws.append_row([_now_str(), user_id, content], value_input_option="RAW")
+
+    def _delete_user_rows_in(self, ws, user_id: str) -> int:
+        """刪工作表中 LINE User ID（第 2 欄）符合的列；由下往上刪連續區間。"""
+        values = ws.get_all_values()
+        targets = [i + 1 for i, row in enumerate(values)
+                   if i > 0 and len(row) > 1 and str(row[1]).strip() == user_id]
+        if not targets:
+            return 0
+        # 合併連續列成區間，由下往上刪，避免列號位移
+        ranges = []
+        start = prev = targets[0]
+        for n in targets[1:]:
+            if n == prev + 1:
+                prev = n
+            else:
+                ranges.append((start, prev))
+                start = prev = n
+        ranges.append((start, prev))
+        for start, end in reversed(ranges):
+            ws.delete_rows(start, end)
+        return len(targets)
+
+    def delete_user_rows(self, user_id: str) -> Dict[str, int]:
+        """「刪除我的資料」：刪保單明細與諮詢需求中該用戶的列，回傳筆數。"""
+        policy_ws = self._get_worksheet(self.worksheet_name, HEADERS)
+        contact_ws = self._get_worksheet(self.contact_worksheet_name, CONTACT_HEADERS)
+        result = {
+            "policy_rows": self._delete_user_rows_in(policy_ws, user_id),
+            "contact_rows": self._delete_user_rows_in(contact_ws, user_id),
+        }
+        logger.info("Sheets 已刪除用戶列 user=%s %s", user_id, result)
+        return result
