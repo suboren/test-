@@ -109,18 +109,31 @@ def build_scenario_card() -> FlexMessage:
     })
 
 
-def estimate_with_ai(scenario: str, detail: str, policy_summary: str = "") -> dict:
-    """回傳 {procedure, estimate, points[]}；AI 不可用時回通用版。"""
-    fallback = {"procedure": detail[:40], "estimate": "需核對保單額度後估算", "points": GENERIC_POINTS}
+def estimate_with_ai(scenario: str, detail: str, policy_summary: str = "",
+                     coverage_text: str = "", rule_estimate: str = "",
+                     rule_points: Optional[list] = None) -> dict:
+    """回傳 {procedure, estimate, points[]}；AI 不可用時回規則試算版。
+
+    estimate 一律以依保戶實際額度的規則試算（rule_estimate）為準，
+    Gemini 只補重點提示且必須引用實際額度數字，不得自行捏造金額。
+    """
+    fallback = {"procedure": detail[:40],
+                "estimate": rule_estimate or "需核對保單額度後估算",
+                "points": rule_points or GENERIC_POINTS}
     if not config.gemini_configured():
         return fallback
     prompt = (
-        "你是保險理賠預審助理。依使用者就醫情境與保單摘要，做初步試算與條款重點提示。\n"
-        "只輸出 JSON：{\"procedure\":\"治療項目\",\"estimate\":\"NT$ X ～ Y 或需核對保單額度後估算\","
+        "你是保險理賠預審助理。依使用者就醫情境與保戶實際保單額度，做初步試算與條款重點提示。\n"
+        "只輸出 JSON：{\"procedure\":\"治療項目\",\"estimate\":\"照抄下方規則試算金額\","
         "\"points\":[\"重點1\",\"重點2\",\"重點3\"]}\n"
-        "規則：不得捏造保單不存在的額度；資訊不足時 estimate 寫「需核對保單額度後估算」；"
+        "規則：estimate 必須照抄規則試算結果，不得改數字；points 必須引用保戶實際額度數字"
+        "（實支限額/日額/手術定額/癌症或意外定額），不得捏造保單不存在的額度；"
+        "無建檔額度時明說缺資料、引導上傳保單照片建檔，不得用條款段落猜金額；"
         "points 每點 60 字內，提醒等待期、手術認定、實支限額、收據正副本等實際相關事項。\n"
-        f"情境：{scenario}\n治療計畫：{detail}\n保單摘要：{policy_summary or '（無建檔資料）'}"
+        f"情境：{scenario}\n治療計畫：{detail}\n"
+        f"保戶實際額度與規則試算：\n{coverage_text or '（無建檔資料）'}\n"
+        f"規則試算金額：{rule_estimate or '需核對保單額度後估算'}\n"
+        f"保單摘要：{policy_summary or '（無建檔資料）'}"
     )
     try:
         from google.genai import types
@@ -130,7 +143,8 @@ def estimate_with_ai(scenario: str, detail: str, policy_summary: str = "") -> di
         data = json.loads(resp.text)
         points = [str(p)[:120] for p in data.get("points", [])][:4] or GENERIC_POINTS
         return {"procedure": str(data.get("procedure") or detail[:40])[:60],
-                "estimate": str(data.get("estimate") or fallback["estimate"])[:60],
+                # 金額以規則試算為準，AI 不得改數字
+                "estimate": (rule_estimate or str(data.get("estimate") or fallback["estimate"]))[:60],
                 "points": points}
     except Exception:
         logger.exception("理賠預審 AI 試算失敗，改用通用版")

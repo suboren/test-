@@ -57,6 +57,7 @@ from app.policy_checkup import generate_policy_checkup_guide
 from app.pdf_search import extract_chunks, format_results, search as keyword_search
 from app.policy_registry import PolicyRegistry
 from app import preclaim
+from app import preclaim_calc
 from app import product_catalog
 from app import privacy
 from app.db import db as flywheel_db
@@ -536,6 +537,15 @@ def _record_contact(user_id: str, content: str) -> None:
 
 
 def _answer_question(api: MessagingApi, event: MessageEvent, user_key: str, question: str) -> None:
+    # 防呆：泛問試算/理賠多少且未指明商品時，依保戶額度回答，不引用
+    # 先前鎖定商品（如美元壽險）的條款段落充數。
+    if preclaim_calc.is_amount_question(question) \
+            and not _explicit_product_mentioned(question):
+        session = preclaim.sessions.get(user_key) or {}
+        _send_preclaim_calc(api, event, user_key,
+                            session.get("scenario") or _infer_scenario(question),
+                            session.get("detail") or question)
+        return
     _start_loading(api, event)
 
     policy, auto_switched = registry.route_question(user_key, question)
@@ -600,6 +610,55 @@ def _preclaim_policy_summary(user_key: str) -> str:
         return ""
 
 
+def _load_user_policy_rows(user_key: str) -> List[dict]:
+    """保戶建檔列（Sheets 格式）：DB policies 優先、Sheets 備援，與健診同口徑。"""
+    if flywheel_db.enabled:
+        try:
+            db_rows = rows_from_db_policies(flywheel_db.user_policies(user_key), user_key)
+            if db_rows:
+                return db_rows
+        except Exception:
+            logger.exception("理賠預審讀取 DB 保單失敗，改讀 Sheets")
+    if sheets_exporter:
+        try:
+            return [r for r in sheets_exporter.fetch_all_records()
+                    if str(r.get("LINE User ID", "")).strip() == user_key]
+        except Exception:
+            logger.exception("理賠預審讀取 Sheets 失敗")
+    return []
+
+
+def _preclaim_calc(user_key: str, scenario: str, detail: str) -> preclaim_calc.PreclaimCalc:
+    return preclaim_calc.calculate(_load_user_policy_rows(user_key), scenario, detail)
+
+
+def _send_preclaim_calc(api: MessagingApi, event: MessageEvent, user_key: str,
+                        scenario: str, detail: str) -> preclaim_calc.PreclaimCalc:
+    """依保戶實際額度試算並回覆（預審追問用），附免責聲明。"""
+    calc = _preclaim_calc(user_key, scenario, detail)
+    _send(api, event, attach_quick_reply([
+        TextMessage(text=to_line_text(preclaim_calc.format_calc_text(calc))),
+        TextMessage(text=preclaim.DISCLAIMER),
+    ]))
+    return calc
+
+
+def _explicit_product_mentioned(question: str) -> bool:
+    """問題有明確指明公司/商品（可走條款問答）；泛問試算則否。"""
+    q = question.lower()
+    for p in registry.policies.values():
+        insurer_short = p.get("insurer", "").replace("人壽", "")
+        if insurer_short and insurer_short.lower() in q:
+            # 只提公司但同公司多商品時仍需商品/類別線索，否則視為未指明
+            if p["name"].lower() in q or any(
+                    kw and kw not in registry._GENERIC_TERMS and kw.lower() in q
+                    for kw in p.get("keywords", [])):
+                return True
+        elif p["name"].lower() in q:
+            return True
+    return False
+
+
 def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str, user_text: str) -> bool:
     """回傳 True 表示已由理賠預審流程處理。"""
     session = preclaim.sessions.get(user_key)
@@ -617,8 +676,26 @@ def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str,
         _send(api, event, [TextMessage(text=preclaim.INTRO), preclaim.build_scenario_card()])
         return True
     if not session:
+        # 流程外泛問試算/理賠多少且未指明商品：依保戶額度回答並引導預審，
+        # 不得落入條款問答隨機引用單一商品段落（截圖回報的錯誤）。
+        if preclaim_calc.is_amount_question(user_text) \
+                and not _explicit_product_mentioned(user_text):
+            scenario = _infer_scenario(user_text)
+            detail = user_text
+            preclaim.sessions.start(user_key)
+            preclaim.sessions.update(user_key, state="estimated",
+                                     scenario=scenario, detail=detail)
+            _send_preclaim_calc(api, event, user_key, scenario, detail)
+            return True
         return False
     if session["state"] == "awaiting_scenario":
+        if preclaim_calc.is_amount_question(user_text) \
+                and not user_text.startswith("情境："):
+            _send(api, event, [TextMessage(text=(
+                "試算會依你實際的保單額度計算。請先點選就醫情境，"
+                "我再依該情境對應的實支限額/日額/定額幫你算。")),
+                preclaim.build_scenario_card()])
+            return True
         scenario = user_text.removeprefix("情境：").strip()
         preclaim.sessions.update(user_key, state="awaiting_detail", scenario=scenario)
         _send(api, event, [TextMessage(text=(
@@ -627,18 +704,60 @@ def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str,
             "（例如：預計做腹腔鏡膽囊切除，住 2 天，自費約 6 萬）。"))])
         return True
     if session["state"] == "awaiting_detail":
+        # 還沒給治療細節就追問額度：先依現有保額列上限，再請補自費/天數
+        if preclaim_calc.is_amount_question(user_text) \
+                and preclaim_calc.extract_self_pay(user_text) is None \
+                and preclaim_calc.extract_hospital_days(user_text) is None:
+            _send_preclaim_calc(api, event, user_key,
+                                session.get("scenario", ""), user_text)
+            _send(api, event, [TextMessage(text=(
+                "再告訴我預計治療項目、住院天數與預估自費金額，"
+                "我就能算出估可申請金額與自付缺口。"))])
+            return True
         _start_loading(api, event)
-        est = preclaim.estimate_with_ai(session.get("scenario", ""), user_text,
-                                        _preclaim_policy_summary(user_key))
+        scenario = session.get("scenario", "")
+        calc = _preclaim_calc(user_key, scenario, user_text)
+        est = preclaim.estimate_with_ai(
+            scenario, user_text, _preclaim_policy_summary(user_key),
+            coverage_text=preclaim_calc.coverage_prompt_text(calc),
+            rule_estimate=calc.estimate_text,
+            rule_points=(calc.lines + preclaim_calc.NOTES)[:4] if calc.items else None)
         preclaim.sessions.update(user_key, state="estimated", detail=user_text)
-        _record_contact(user_key, f"理賠預審：{session.get('scenario','')}／{user_text}")
-        _run_flywheel_actions(flywheel_db.log_event(user_key, "preclaim_queried", payload={"scenario": session.get("scenario", ""), "detail": user_text}))
+        _record_contact(user_key, f"理賠預審：{scenario}／{user_text}")
+        _run_flywheel_actions(flywheel_db.log_event(user_key, "preclaim_queried", payload={"scenario": scenario, "detail": user_text}))
         _send(api, event, attach_quick_reply([
-            preclaim.build_estimate_card(session.get("scenario", ""), user_text, est),
+            preclaim.build_estimate_card(scenario, user_text, est),
+            TextMessage(text=to_line_text(preclaim_calc.format_calc_text(calc))),
             TextMessage(text=preclaim.DISCLAIMER),
         ]))
         return True
+    if session["state"] == "estimated":
+        # 預審完成後追問試算額度：留在預審流程依保戶額度回答（截圖情境），
+        # 不得掉出流程去引用先前鎖定商品的條款段落。
+        if preclaim_calc.is_amount_question(user_text) \
+                and not _explicit_product_mentioned(user_text):
+            detail = session.get("detail", "")
+            # 追問帶新自費/天數時併入細節重算
+            if preclaim_calc.extract_self_pay(user_text) is not None \
+                    or preclaim_calc.extract_hospital_days(user_text) is not None:
+                detail = f"{detail} {user_text}".strip()
+                preclaim.sessions.update(user_key, detail=detail)
+            _send_preclaim_calc(api, event, user_key,
+                                session.get("scenario", ""), detail)
+            return True
     return False
+
+
+def _infer_scenario(text: str) -> str:
+    if any(w in text for w in ("癌", "重大傷病")):
+        return "其他疾病/意外"
+    if any(w in text for w in ("意外", "骨折", "車禍")):
+        return "其他疾病/意外"
+    if "門診" in text:
+        return "門診手術/處置"
+    if any(w in text for w in ("自費醫材", "新式療法", "標靶", "免疫")):
+        return "自費醫材/新式療法"
+    return "住院＋手術"
 
 
 REFERRAL_CODE_RE = re.compile(r"^推薦碼[\s:：]*([A-Za-z0-9]{4,10})$")
@@ -855,7 +974,9 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
     if _handle_agent_commands(api, event, user_key, user_text):
         return
 
-    if (preclaim.is_trigger(user_text) or preclaim.sessions.get(user_key)) \
+    if (preclaim.is_trigger(user_text) or preclaim.sessions.get(user_key)
+            or (preclaim_calc.is_amount_question(user_text)
+                and not _explicit_product_mentioned(user_text))) \
             and not _require_consent(api, event, user_key, "理賠預審"):
         return
 
