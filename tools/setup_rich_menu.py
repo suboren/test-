@@ -48,9 +48,32 @@ CELLS = [
     ("找顧問", "找顧問"),
     ("主選單", "主選單"),
 ]
-CELL_COLORS = ["#1B4F72", "#117864", "#2E4053", "#2E4053", "#117864", "#1B4F72"]
+# 設計：奶油底 + 粉彩圓角卡片 + 簡筆圖示 + 粉圓圓體字
+BG_COLOR = "#FFF6EA"
+TITLE_COLOR = "#4A3F35"
+SUBTITLE_COLOR = "#9A8B7A"
+# (卡片底色, 圖示圓底色, 圖示線色)
+CELL_STYLES = [
+    ("#FFE3EC", "#FFB3C6", "#C2436B"),  # 保單健診 粉
+    ("#DFF3E4", "#A7DDB5", "#2E7D52"),  # 理賠預審 綠
+    ("#E1ECFF", "#AFCBFF", "#3D63A8"),  # 條款查詢 藍
+    ("#FFF0D6", "#FFD9A0", "#B57708"),  # 同步保單 橘
+    ("#EFE4FF", "#CDB2FF", "#6D4BA8"),  # 找顧問 紫
+    ("#DFF6F3", "#9FE3DA", "#1F7A6D"),  # 主選單 青
+]
+SUBTITLES = [
+    "保障缺口一次看",
+    "就醫前先估算",
+    "想問的直接點",
+    "最新資料馬上更新",
+    "真人協助你",
+    "所有功能在這裡",
+]
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_CANDIDATES = [
+    os.path.join(_HERE, "fonts", "jf-openhuninn-subset.ttf"),  # jf open 粉圓（OFL）
+    os.path.join(_HERE, "fonts", "jf-openhuninn-2.1.ttf"),
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
     "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
     "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
@@ -101,30 +124,91 @@ def _load_font(size: int):
     return ImageFont.load_default()
 
 
-def generate_image() -> bytes:
-    """用 Pillow 產生 2500x1686 PNG：深藍格線 + 置中文字標籤。"""
-    from PIL import Image, ImageDraw
+def _draw_icon(draw, kind: str, cx: float, cy: float, r: float, color: str) -> None:
+    """簡筆圖示（線條風）：心電圖/盾牌/文件/同步箭頭/對話框/格子。"""
+    w = max(10, int(r * 0.16))
+    if kind == 0:  # 心電圖
+        pts = [(cx - r * 0.75, cy), (cx - r * 0.35, cy), (cx - r * 0.15, cy - r * 0.55),
+               (cx + r * 0.15, cy + r * 0.55), (cx + r * 0.35, cy), (cx + r * 0.75, cy)]
+        draw.line(pts, fill=color, width=w, joint="curve")
+    elif kind == 1:  # 盾牌 + 勾
+        draw.polygon([(cx, cy - r * 0.8), (cx + r * 0.65, cy - r * 0.5),
+                      (cx + r * 0.65, cy + r * 0.15), (cx, cy + r * 0.85),
+                      (cx - r * 0.65, cy + r * 0.15), (cx - r * 0.65, cy - r * 0.5)],
+                     outline=color, width=w)
+        draw.line([(cx - r * 0.32, cy), (cx - r * 0.05, cy + r * 0.3),
+                   (cx + r * 0.38, cy - r * 0.3)], fill=color, width=w, joint="curve")
+    elif kind == 2:  # 文件
+        x0, y0, x1, y1 = cx - r * 0.55, cy - r * 0.8, cx + r * 0.55, cy + r * 0.8
+        draw.rounded_rectangle([x0, y0, x1, y1], radius=r * 0.18, outline=color, width=w)
+        for i, frac in enumerate((-0.35, 0.0, 0.35)):
+            draw.line([(x0 + r * 0.25, cy + r * frac),
+                       (x1 - r * (0.25 if i < 2 else 0.5), cy + r * frac)],
+                      fill=color, width=w)
+    elif kind == 3:  # 同步箭頭（兩段弧 + 箭頭）
+        for start_a, end_a in ((30, 160), (210, 340)):
+            draw.arc([cx - r * 0.7, cy - r * 0.7, cx + r * 0.7, cy + r * 0.7],
+                     start=start_a, end=end_a, fill=color, width=w)
+        import math
+        for ang in (160, 340):
+            rad = math.radians(ang)
+            tx, ty = cx + r * 0.7 * math.cos(rad), cy + r * 0.7 * math.sin(rad)
+            draw.polygon([(tx, ty),
+                          (tx - r * 0.38 * math.cos(rad - 0.5), ty - r * 0.38 * math.sin(rad - 0.5)),
+                          (tx - r * 0.38 * math.cos(rad + 0.5), ty - r * 0.38 * math.sin(rad + 0.5))],
+                         fill=color)
+    elif kind == 4:  # 對話框
+        x0, y0, x1, y1 = cx - r * 0.8, cy - r * 0.6, cx + r * 0.8, cy + r * 0.45
+        draw.rounded_rectangle([x0, y0, x1, y1], radius=r * 0.3, outline=color, width=w)
+        draw.polygon([(cx - r * 0.35, y1 - 2), (cx - r * 0.35, cy + r * 0.85),
+                      (cx + r * 0.15, y1 - 2)], fill=color)
+        for dx in (-0.4, 0.0, 0.4):
+            draw.ellipse([cx + r * dx - r * 0.09, cy - r * 0.16,
+                          cx + r * dx + r * 0.09, cy + r * 0.02], fill=color)
+    else:  # 格子選單
+        s_ = r * 0.62
+        for dx in (-s_, 0.12 * r):
+            for dy in (-s_, 0.12 * r):
+                draw.rounded_rectangle([cx + dx, cy + dy, cx + dx + s_ - 0.12 * r,
+                                        cy + dy + s_ - 0.12 * r],
+                                       radius=r * 0.16, fill=color)
 
-    img = Image.new("RGB", (WIDTH, HEIGHT), "#FFFFFF")
-    draw = ImageDraw.Draw(img)
-    font = _load_font(150)
-    for i, (label, _text) in enumerate(CELLS):
+
+def generate_image() -> bytes:
+    """用 Pillow 產生 2500x1686 PNG：奶油底、粉彩圓角卡片、圖示、粉圓字。"""
+    from PIL import Image, ImageDraw, ImageFilter
+
+    img = Image.new("RGB", (WIDTH, HEIGHT), BG_COLOR)
+    # 柔和陰影層
+    shadow = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shadow)
+    margin, gap, radius = 46, 36, 72
+    cards = []
+    for i in range(len(CELLS)):
         b = cell_bounds(i)
-        draw.rectangle(
-            [b["x"], b["y"], b["x"] + b["width"] - 1, b["y"] + b["height"] - 1],
-            fill=CELL_COLORS[i % len(CELL_COLORS)],
-            outline="#FFFFFF",
-            width=6,
-        )
-        draw.text(
-            (b["x"] + b["width"] / 2, b["y"] + b["height"] / 2),
-            label,
-            font=font,
-            fill="#FFFFFF",
-            anchor="mm",
-        )
+        x0, y0 = b["x"] + margin, b["y"] + margin
+        x1, y1 = b["x"] + b["width"] - margin, b["y"] + b["height"] - margin
+        cards.append((x0, y0, x1, y1))
+        sd.rounded_rectangle([x0, y0 + 16, x1, y1 + 16], radius=radius, fill=(180, 150, 120, 90))
+    img.paste(Image.alpha_composite(img.convert("RGBA"),
+                                    shadow.filter(ImageFilter.GaussianBlur(18))).convert("RGB"), (0, 0))
+    draw = ImageDraw.Draw(img)
+    title_font = _load_font(148)
+    sub_font = _load_font(64)
+    for i, (label, _text) in enumerate(CELLS):
+        x0, y0, x1, y1 = cards[i]
+        card_bg, icon_bg, icon_color = CELL_STYLES[i % len(CELL_STYLES)]
+        draw.rounded_rectangle([x0, y0, x1, y1], radius=radius, fill=card_bg)
+        cx, cy = (x0 + x1) / 2, y0 + (y1 - y0) * 0.34
+        ir = 128
+        draw.ellipse([cx - ir, cy - ir, cx + ir, cy + ir], fill=icon_bg)
+        _draw_icon(draw, i, cx, cy, 92, icon_color)
+        draw.text((cx, y0 + (y1 - y0) * 0.66), label, font=title_font,
+                  fill=TITLE_COLOR, anchor="mm")
+        draw.text((cx, y0 + (y1 - y0) * 0.83), SUBTITLES[i], font=sub_font,
+                  fill=SUBTITLE_COLOR, anchor="mm")
     buf = io.BytesIO()
-    img.save(buf, format="PNG")
+    img.save(buf, format="PNG", optimize=True)
     return buf.getvalue()
 
 
