@@ -10,9 +10,11 @@ Flex 選單、照片辨識建檔、保單健診），並保留先前部署版的
 /webhook 路徑與 /health 健康檢查，讓既有 LINE webhook 設定不需變更。
 """
 import logging
+import os
 import re
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from typing import Dict, List, Optional
 from urllib.parse import parse_qs
 
@@ -212,61 +214,137 @@ def _policy_label(policy: dict) -> str:
 
 
 # ---------------------------------------------------------------- 保單健診
+# 速度優化：圖表先送、AI 建議背景 push；摘要 5 分鐘快取；Gemini 逾時用規則模板。
+CHECKUP_CACHE_TTL = int(os.getenv("CHECKUP_CACHE_TTL", "300"))
+CHECKUP_GEMINI_TIMEOUT = float(os.getenv("CHECKUP_GEMINI_TIMEOUT", "25"))
+_checkup_cache: Dict[str, tuple] = {}
+_checkup_cache_lock = threading.Lock()
+_bg_executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="checkup-bg")
+
+
+def _invalidate_checkup_cache(user_id: Optional[str] = None) -> None:
+    with _checkup_cache_lock:
+        if user_id is None:
+            _checkup_cache.clear()
+        else:
+            _checkup_cache.pop(user_id, None)
+
+
 def _load_checkup_summary(user_id: str):
-    """回傳 (summary, 錯誤訊息)；成功時錯誤訊息為 None。"""
+    """回傳 (summary, 錯誤訊息)；5 分鐘內同用戶用快取，不重讀 Sheets。"""
+    now = time.monotonic()
+    with _checkup_cache_lock:
+        hit = _checkup_cache.get(user_id)
+        if hit and now - hit[0] < CHECKUP_CACHE_TTL:
+            logger.info("健診摘要快取命中 user=%s", user_id)
+            return hit[1], None
     if not sheets_exporter:
         return None, "系統尚未設定 Google Sheets 試算表連線，暫時無法讀取您的保單紀錄。"
+    t0 = time.perf_counter()
     try:
         all_rows = sheets_exporter.fetch_all_records()
     except Exception:
         logger.exception("讀取 Google Sheets 失敗")
         return None, "讀取保單試算表時發生錯誤，請稍後再試。"
-    return summarize_user_policies(all_rows, target_user_id=user_id), None
+    summary = summarize_user_policies(all_rows, target_user_id=user_id)
+    logger.info("健診 Sheets 讀取耗時 %.2fs rows=%s", time.perf_counter() - t0, len(all_rows))
+    with _checkup_cache_lock:
+        _checkup_cache[user_id] = (now, summary)
+    return summary, None
 
 
-def _build_checkup_messages(user_id: str) -> List:
+def _checkup_guide_with_timeout(summary) -> str:
+    """Gemini 產生建議，逾時/失敗直接用規則式直接判斷模板，不拖住使用者。"""
+    t0 = time.perf_counter()
+    try:
+        future = _bg_executor.submit(generate_policy_checkup_guide, summary)
+        text = future.result(timeout=CHECKUP_GEMINI_TIMEOUT)
+        logger.info("健診 Gemini 耗時 %.2fs", time.perf_counter() - t0)
+        return text
+    except FutureTimeout:
+        logger.warning("健診 Gemini 逾時 %.0fs，改用規則模板", CHECKUP_GEMINI_TIMEOUT)
+    except Exception:
+        logger.exception("產生健診建議失敗，改用規則模板")
+    return checkup_guide.rule_answer("gap", summary)
+
+
+def _push_checkup_guide(api: MessagingApi, chat_id: Optional[str], summary) -> None:
+    text = _checkup_guide_with_timeout(summary)
+    if not chat_id:
+        return
+    t0 = time.perf_counter()
+    try:
+        api.push_message(PushMessageRequest(
+            to=chat_id,
+            messages=attach_quick_reply([TextMessage(text=to_line_text(text))])))
+        logger.info("健診 AI 建議 push 耗時 %.2fs", time.perf_counter() - t0)
+    except Exception:
+        logger.exception("健診 AI 建議 push 失敗")
+
+
+def _submit_background(fn, *args) -> None:
+    _bg_executor.submit(fn, *args)
+
+
+def _run_checkup(api: MessagingApi, event, user_id: str) -> None:
+    """圖表卡片+問題卡先 reply，AI 建議背景產生後 push，不等 Gemini。"""
+    _start_loading(api, event)
+    t0 = time.perf_counter()
     summary, error = _load_checkup_summary(user_id)
     if error:
-        return [TextMessage(text=error)]
+        _send(api, event, [TextMessage(text=error)])
+        return
     if summary.matched_rows == 0:
-        return [
-            TextMessage(
-                text=(
-                    "目前在系統中還找不到您的保單建檔紀錄喔！📋\n\n"
-                    "您可以先傳送清晰的「保單首頁」或「保障明細表」照片給我，"
-                    "我會自動幫您整理險種、保額並建檔，之後隨時輸入「保單健診」就能查看分析。"
-                )
-            )
-        ]
-
-    # 先送 Flex 圖表卡片（KPI + 險種保額橫條圖）；建立失敗 fallback 純文字摘要
+        _send(api, event, [TextMessage(text=(
+            "目前在系統中還找不到您的保單建檔紀錄喔！📋\n\n"
+            "您可以先傳送清晰的「保單首頁」或「保障明細表」照片給我，"
+            "我會自動幫您整理險種、保額並建檔，之後隨時輸入「保單健診」就能查看分析。"))])
+        return
     try:
         summary_message = build_checkup_chart_card(summary)
     except Exception:
         logger.exception("健診圖表卡片建立失敗，改用純文字摘要")
-        summary_message = None
-    if summary_message is None:
         summary_message = TextMessage(text=to_line_text(format_user_summary_text(summary)))
-
-    try:
-        checkup_text = generate_policy_checkup_guide(summary)
-    except Exception:
-        logger.exception("產生健診建議失敗")
-        checkup_text = "AI 健診建議暫時無法產生，請稍後再輸入「保單健診」重試。"
-
-    # 引導式問答：重置已問紀錄，附問題點選卡一步步看要點
     checkup_guide.sessions.reset(user_id)
-    return [
+    _send(api, event, attach_quick_reply([
         summary_message,
-        TextMessage(text=to_line_text(checkup_text)),
         checkup_guide.build_question_card(),
-    ]
+    ]))
+    logger.info("健診圖表先送總耗時 %.2fs", time.perf_counter() - t0)
+    _submit_background(_push_checkup_guide, api, _chat_id(event), summary)
+
+
+def _build_checkup_messages(user_id: str) -> List:
+    """相容舊呼叫：同步組裝（圖表、AI 建議、問題卡）。"""
+    summary, error = _load_checkup_summary(user_id)
+    if error:
+        return [TextMessage(text=error)]
+    if summary.matched_rows == 0:
+        return [TextMessage(text="目前在系統中還找不到您的保單建檔紀錄喔！📋")]
+    try:
+        summary_message = build_checkup_chart_card(summary)
+    except Exception:
+        summary_message = TextMessage(text=to_line_text(format_user_summary_text(summary)))
+    checkup_guide.sessions.reset(user_id)
+    return [summary_message,
+            TextMessage(text=to_line_text(_checkup_guide_with_timeout(summary))),
+            checkup_guide.build_question_card()]
 
 
 def _handle_checkup_question(api: MessagingApi, event, user_key: str, code: str) -> None:
-    """點選健診問題（postback，不進文字 dedupe）：解答 + 下一題按鈕。"""
+    """點選健診問題（postback，不進文字 dedupe）：Sheets/DB 並行讀取。"""
     _start_loading(api, event)
-    summary, error = _load_checkup_summary(user_key)
+    t0 = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_summary = pool.submit(_load_checkup_summary, user_key)
+        f_db = pool.submit(flywheel_db.user_policies, user_key)
+        summary, error = f_summary.result()
+        try:
+            db_policies = f_db.result()
+        except Exception:
+            logger.exception("讀取 DB 保單失敗，健診問答改用 Sheets 摘要")
+            db_policies = []
+    logger.info("健診問答資料讀取（並行）耗時 %.2fs", time.perf_counter() - t0)
     if error:
         _send(api, event, [TextMessage(text=error)])
         return
@@ -275,11 +353,6 @@ def _handle_checkup_question(api: MessagingApi, event, user_key: str, code: str)
             "目前還找不到您的保單建檔紀錄，先傳保單照片建檔，"
             "再輸入「保單健診」就能點選問題看要點喔！📋"))])
         return
-    try:
-        db_policies = flywheel_db.user_policies(user_key)
-    except Exception:
-        logger.exception("讀取 DB 保單失敗，健診問答改用 Sheets 摘要")
-        db_policies = []
     answer = checkup_guide.answer_question(code, summary, db_policies)
     asked = checkup_guide.sessions.mark_asked(user_key, code)
     _send(api, event, [
@@ -436,6 +509,7 @@ def _handle_agent_commands(api: MessagingApi, event: MessageEvent, user_key: str
             _start_loading(api, event)
             try:
                 result = _sync_policies_from_sheets() or {}
+                _invalidate_checkup_cache()
                 _send(api, event, [TextMessage(text=(
                     f"✅ 保單同步完成：新增 {result.get('created', 0)} 筆、"
                     f"更新 {result.get('updated', 0)} 筆、略過 {result.get('skipped', 0)} 筆。\n"
@@ -557,8 +631,7 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
         return
 
     if user_text in CHECKUP_COMMANDS:
-        _start_loading(api, event)
-        _send(api, event, attach_quick_reply(_build_checkup_messages(user_key)))
+        _run_checkup(api, event, user_key)
         return
 
     if _handle_agent_commands(api, event, user_key, user_text):
@@ -603,8 +676,7 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
         return
 
     if action == "run_policy_checkup":
-        _start_loading(api, event)
-        _send(api, event, attach_quick_reply(_build_checkup_messages(user_key)))
+        _run_checkup(api, event, user_key)
         return
 
     if action == "terms_query":
@@ -691,6 +763,8 @@ def handle_image_message(api: MessagingApi, blob_api: MessagingApiBlob, event: M
             logger.exception("Google Sheets 寫入失敗")
             sheet_failed = True
 
+    if saved_rows > 0:
+        _invalidate_checkup_cache(user_key)
     reply_text = format_policy_extraction_message(extraction, saved_rows=saved_rows)
     if saved_rows > 0:
         reply_text += "\n\n💡 輸入「保單健診」即可查看您目前的總保費與保障結構分析。"
@@ -828,6 +902,7 @@ async def cron_automation(x_cron_token: Optional[str] = Header(None, alias="X-Cr
     synced = None
     try:
         synced = _sync_policies_from_sheets()
+        _invalidate_checkup_cache()
     except Exception:
         logger.exception("cron 同步保單失敗，繼續評估規則")
     actions = flywheel_db.evaluate_cron_rules()
