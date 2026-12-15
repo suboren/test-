@@ -1,0 +1,176 @@
+"""保單健診 Flex 圖表卡片：KPI + 各類險種保額橫條圖。
+
+資料來源沿用 policy_analytics.summarize_user_policies 的彙總結果，
+不改變任何計算口徑，只把純文字摘要改成圖表化呈現。
+配色沿用理賠預審/通知卡片（深藍 #1B4F72、綠 #117864、深灰藍 #2E4053）。
+"""
+import logging
+from typing import Dict, List, Optional, Tuple
+
+from linebot.v3.messaging import FlexContainer, FlexMessage
+
+from app.policy_analytics import UserPolicySummary
+
+logger = logging.getLogger(__name__)
+
+# 險種配色（未知類別依序取備用色）
+CATEGORY_COLORS: Dict[str, str] = {
+    "癌症 / 重大傷病": "#C0392B",
+    "意外險": "#E67E22",
+    "醫療險": "#117864",
+    "壽險 / 儲蓄": "#1B4F72",
+    "其他 / 附約": "#7D8A99",
+}
+_FALLBACK_COLORS = ["#2E86C1", "#8E44AD", "#B7950B", "#148F77"]
+_TRACK_COLOR = "#EAEDED"
+_MIN_BAR_PERCENT = 2.0  # 極小保額仍看得見一小段 bar
+
+
+def format_wan(value: float) -> str:
+    """金額格式化：萬元一位小數（千分位）；未滿一萬顯示元。"""
+    if abs(value) >= 10_000:
+        return f"{value / 10_000:,.1f} 萬元"
+    return f"{value:,.0f} 元"
+
+
+def format_full(value: float) -> str:
+    return f"{value:,.0f} 元"
+
+
+def bar_percent(value: float, maximum: float) -> float:
+    """bar 寬度百分比（依最大值比例）；0 或無最大值回 0，正值至少 _MIN_BAR_PERCENT。"""
+    if value <= 0 or maximum <= 0:
+        return 0.0
+    return round(max(_MIN_BAR_PERCENT, min(100.0, value / maximum * 100)), 1)
+
+
+def _text(t: str, **kw) -> dict:
+    d = {"type": "text", "text": str(t)[:2000], "wrap": True}
+    d.update(kw)
+    return d
+
+
+def _sorted_categories(summary: UserPolicySummary) -> List[Tuple[str, float, List[str]]]:
+    """(類別, 數值保額, 非固定保額項目) 依保額由大到小；全空類別略過。"""
+    rows = []
+    for category, data in summary.coverage_by_category.items():
+        num_sum = float(data.get("numeric_sum") or 0)
+        extras = list(data.get("non_numeric_items") or [])
+        if num_sum > 0 or extras:
+            rows.append((category, num_sum, extras))
+    rows.sort(key=lambda r: r[1], reverse=True)
+    return rows
+
+
+def _kpi_box(label: str, value: str, sub: str = "") -> dict:
+    contents = [
+        _text(label, size="xs", color="#5D6D7E"),
+        _text(value, size="lg", weight="bold", color="#1B4F72"),
+    ]
+    if sub:
+        contents.append(_text(sub, size="xs", color="#5D6D7E"))
+    return {"type": "box", "layout": "vertical", "flex": 1,
+            "backgroundColor": "#F4F8FB", "cornerRadius": "8px",
+            "paddingAll": "12px", "contents": contents}
+
+
+def _bar_row(category: str, amount: float, maximum: float, total: float,
+             color: str) -> dict:
+    share = f" · 佔 {amount / total * 100:.1f}%" if total > 0 else ""
+    return {
+        "type": "box", "layout": "vertical", "spacing": "xs", "margin": "md",
+        "contents": [
+            {"type": "box", "layout": "horizontal", "contents": [
+                _text(category, size="sm", weight="bold", color="#2C3E50", flex=3),
+                _text(f"{format_wan(amount)}{share}", size="sm", color="#1B4F72",
+                      align="end", flex=4),
+            ]},
+            {"type": "box", "layout": "horizontal", "height": "10px",
+             "backgroundColor": _TRACK_COLOR, "cornerRadius": "5px",
+             "contents": [
+                 {"type": "box", "layout": "vertical", "height": "10px",
+                  "width": f"{bar_percent(amount, maximum):g}%",
+                  "backgroundColor": color, "cornerRadius": "5px",
+                  "contents": []},
+             ]},
+            _text(format_full(amount), size="xs", color="#808B96", align="end"),
+        ],
+    }
+
+
+def build_checkup_chart_bubble(summary: UserPolicySummary) -> Optional[dict]:
+    """組 Flex bubble dict；無建檔資料回 None（呼叫端維持引導文字）。"""
+    if summary.matched_rows == 0:
+        return None
+
+    categories = _sorted_categories(summary)
+    numeric = [(c, v) for c, v, _ in categories if v > 0]
+    maximum = max((v for _, v in numeric), default=0.0)
+    total = sum(v for _, v in numeric)
+
+    body: List[dict] = [
+        {"type": "box", "layout": "horizontal", "spacing": "sm", "contents": [
+            _kpi_box("已建檔保單", f"{summary.policy_count} 張",
+                     f"{summary.matched_rows} 筆明細"),
+            _kpi_box("推估總年繳保費",
+                     f"約 {summary.estimated_annual_premium:,.0f} 元"),
+        ]},
+        {"type": "separator", "margin": "lg"},
+        _text("🛡️ 各類險種保額", weight="bold", size="md",
+              color="#1B4F72", margin="lg"),
+    ]
+
+    if numeric:
+        for i, (category, amount) in enumerate(numeric):
+            color = CATEGORY_COLORS.get(
+                category, _FALLBACK_COLORS[i % len(_FALLBACK_COLORS)])
+            body.append(_bar_row(category, amount, maximum, total, color))
+    else:
+        body.append(_text("尚無可辨識的固定保額（計畫別/日額型保障見下方）",
+                          size="sm", color="#5D6D7E", margin="md"))
+
+    extras = [f"{cat}：{'、'.join(items)}"
+              for cat, _, items in categories if items]
+    if extras:
+        body.append(_text("另含非固定保額項目", weight="bold", size="sm",
+                          color="#2E4053", margin="lg"))
+        for line in extras[:5]:
+            body.append(_text(f"• {line}", size="xs", color="#5D6D7E"))
+
+    notes = list(dict.fromkeys(summary.premium_notes))
+    if notes:
+        body.append(_text("⚠️ 換算備註", weight="bold", size="sm",
+                          color="#2E4053", margin="lg"))
+        for note in notes[:4]:
+            body.append(_text(f"• {note}", size="xs", color="#5D6D7E"))
+
+    return {
+        "type": "bubble", "size": "mega",
+        "header": {"type": "box", "layout": "vertical",
+                   "backgroundColor": "#1B4F72", "paddingAll": "16px",
+                   "contents": [
+                       _text("📊 保單健診", color="#FFFFFF",
+                             weight="bold", size="lg"),
+                       _text("個人保單保費與保障摘要", color="#D6EAF8",
+                             size="sm"),
+                   ]},
+        "body": {"type": "box", "layout": "vertical", "spacing": "sm",
+                 "paddingAll": "16px", "contents": body},
+        "footer": {"type": "box", "layout": "vertical", "paddingAll": "12px",
+                   "contents": [
+                       _text("※ 保費依繳別換算為年繳；實際保障與保費以正式保單為準。",
+                             size="xs", color="#808B96"),
+                   ]},
+    }
+
+
+def build_checkup_chart_card(summary: UserPolicySummary) -> Optional[FlexMessage]:
+    """健診圖表卡片；無資料回 None，建立失敗拋出例外由呼叫端 fallback 純文字。"""
+    bubble = build_checkup_chart_bubble(summary)
+    if bubble is None:
+        return None
+    alt = (f"📊 保單健診：已建檔 {summary.policy_count} 張保單"
+           f"（{summary.matched_rows} 筆明細），"
+           f"推估總年繳保費約 {summary.estimated_annual_premium:,.0f} 元")
+    return FlexMessage(alt_text=alt[:400],
+                       contents=FlexContainer.from_dict(bubble))

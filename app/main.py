@@ -47,6 +47,8 @@ from app.insurance_ai import (
     format_policy_extraction_message,
     parse_policy_image,
 )
+from app import checkup_guide
+from app.checkup_chart import build_checkup_chart_card
 from app.policy_analytics import format_user_summary_text, summarize_user_policies
 from app.policy_checkup import generate_policy_checkup_guide
 from app.pdf_search import extract_chunks, format_results, search as keyword_search
@@ -204,17 +206,22 @@ def _policy_label(policy: dict) -> str:
 
 
 # ---------------------------------------------------------------- 保單健診
-def _build_checkup_messages(user_id: str) -> List[TextMessage]:
+def _load_checkup_summary(user_id: str):
+    """回傳 (summary, 錯誤訊息)；成功時錯誤訊息為 None。"""
     if not sheets_exporter:
-        return [TextMessage(text="系統尚未設定 Google Sheets 試算表連線，暫時無法讀取您的保單紀錄。")]
-
+        return None, "系統尚未設定 Google Sheets 試算表連線，暫時無法讀取您的保單紀錄。"
     try:
         all_rows = sheets_exporter.fetch_all_records()
     except Exception:
         logger.exception("讀取 Google Sheets 失敗")
-        return [TextMessage(text="讀取保單試算表時發生錯誤，請稍後再試。")]
+        return None, "讀取保單試算表時發生錯誤，請稍後再試。"
+    return summarize_user_policies(all_rows, target_user_id=user_id), None
 
-    summary = summarize_user_policies(all_rows, target_user_id=user_id)
+
+def _build_checkup_messages(user_id: str) -> List:
+    summary, error = _load_checkup_summary(user_id)
+    if error:
+        return [TextMessage(text=error)]
     if summary.matched_rows == 0:
         return [
             TextMessage(
@@ -226,17 +233,53 @@ def _build_checkup_messages(user_id: str) -> List[TextMessage]:
             )
         ]
 
-    summary_text = format_user_summary_text(summary)
+    # 先送 Flex 圖表卡片（KPI + 險種保額橫條圖）；建立失敗 fallback 純文字摘要
+    try:
+        summary_message = build_checkup_chart_card(summary)
+    except Exception:
+        logger.exception("健診圖表卡片建立失敗，改用純文字摘要")
+        summary_message = None
+    if summary_message is None:
+        summary_message = TextMessage(text=to_line_text(format_user_summary_text(summary)))
+
     try:
         checkup_text = generate_policy_checkup_guide(summary)
     except Exception:
         logger.exception("產生健診建議失敗")
         checkup_text = "AI 健診建議暫時無法產生，請稍後再輸入「保單健診」重試。"
 
+    # 引導式問答：重置已問紀錄，附問題點選卡一步步看要點
+    checkup_guide.sessions.reset(user_id)
     return [
-        TextMessage(text=to_line_text(summary_text)),
+        summary_message,
         TextMessage(text=to_line_text(checkup_text)),
+        checkup_guide.build_question_card(),
     ]
+
+
+def _handle_checkup_question(api: MessagingApi, event, user_key: str, code: str) -> None:
+    """點選健診問題（postback，不進文字 dedupe）：解答 + 下一題按鈕。"""
+    _start_loading(api, event)
+    summary, error = _load_checkup_summary(user_key)
+    if error:
+        _send(api, event, [TextMessage(text=error)])
+        return
+    if summary.matched_rows == 0:
+        _send(api, event, [TextMessage(text=(
+            "目前還找不到您的保單建檔紀錄，先傳保單照片建檔，"
+            "再輸入「保單健診」就能點選問題看要點喔！📋"))])
+        return
+    try:
+        db_policies = flywheel_db.user_policies(user_key)
+    except Exception:
+        logger.exception("讀取 DB 保單失敗，健診問答改用 Sheets 摘要")
+        db_policies = []
+    answer = checkup_guide.answer_question(code, summary, db_policies)
+    asked = checkup_guide.sessions.mark_asked(user_key, code)
+    _send(api, event, [
+        TextMessage(text=to_line_text(answer)),
+        checkup_guide.build_question_card(asked),
+    ])
 
 
 # ---------------------------------------------------------------- 事件處理
@@ -481,6 +524,7 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
         pending_contacts.discard(user_key)
         question_dedupe.clear()
         preclaim.sessions.clear(user_key)
+        checkup_guide.sessions.clear(user_key)
         _send(api, event, [TextMessage(text="已為您清除先前的對話紀錄，我們重新開始查詢吧！")])
         return
 
@@ -533,6 +577,10 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
     if action == "run_policy_checkup":
         _start_loading(api, event)
         _send(api, event, _build_checkup_messages(user_key))
+        return
+
+    if action == "checkup_q":
+        _handle_checkup_question(api, event, user_key, params.get("q", [""])[0])
         return
 
     if action == "show_policy_selector":

@@ -459,6 +459,25 @@ class Database:
             return "\n".join(lines)
 
 
+    def user_policies(self, line_user_id: str) -> List[dict]:
+        """使用者 DB 保單清單（健診到期/繳費問答用）；未啟用/無資料回空清單。"""
+        if not self.enabled or not line_user_id:
+            return []
+        with self.Session() as s:
+            user = s.scalar(select(User).where(User.line_user_id == line_user_id))
+            if not user:
+                return []
+            return [{
+                "insurer_name": p.insurer_name,
+                "product_name": p.product_name,
+                "policy_status": p.policy_status,
+                "annual_premium": p.annual_premium,
+                "next_billing_date": p.next_billing_date,
+                "expiry_date": p.expiry_date,
+                "paid_up": bool((p.coverage_summary_json or {}).get("paid_up")),
+            } for p in s.scalars(select(Policy).where(
+                Policy.owner_user_id == user.id))]
+
     def stats(self) -> dict:
         if not self.enabled:
             return {"db": False}
