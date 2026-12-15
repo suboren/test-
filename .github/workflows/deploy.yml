@@ -81,6 +81,8 @@ jobs:
         env:
           GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          AGENT_WHITELIST: ${{ vars.AGENT_WHITELIST }}
+          PUSH_MONTHLY_LIMIT: ${{ vars.PUSH_MONTHLY_LIMIT }}
         run: |
           secrets="LINE_CHANNEL_SECRET=LINE_CHANNEL_SECRET:latest,LINE_CHANNEL_ACCESS_TOKEN=LINE_CHANNEL_ACCESS_TOKEN:latest"
           # GEMINI_API_KEY 為選用：Secret Manager 有啟用版本時才掛載，
@@ -107,9 +109,16 @@ jobs:
           if [[ -n "${{ vars.CLOUDSQL_INSTANCE }}" ]]; then
             cloudsql_flag="--add-cloudsql-instances ${{ vars.CLOUDSQL_INSTANCE }}"
           fi
-          env_vars="GOOGLE_SHEET_ID=${GOOGLE_SHEET_ID}"
+          # AGENT_WHITELIST 本身含逗號，改用 ^|^ 自訂分隔符避免被拆開
+          env_vars="^|^GOOGLE_SHEET_ID=${GOOGLE_SHEET_ID}"
           if [[ -n "${GEMINI_MODEL}" ]]; then
-            env_vars="${env_vars},GEMINI_MODEL=${GEMINI_MODEL}"
+            env_vars="${env_vars}|GEMINI_MODEL=${GEMINI_MODEL}"
+          fi
+          if [[ -n "${AGENT_WHITELIST}" ]]; then
+            env_vars="${env_vars}|AGENT_WHITELIST=${AGENT_WHITELIST}"
+          fi
+          if [[ -n "${PUSH_MONTHLY_LIMIT}" ]]; then
+            env_vars="${env_vars}|PUSH_MONTHLY_LIMIT=${PUSH_MONTHLY_LIMIT}"
           fi
           gcloud run deploy "${SERVICE_NAME}" \
             --image "${IMAGE}" \
