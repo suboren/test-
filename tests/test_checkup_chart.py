@@ -228,16 +228,20 @@ ROWS = [
 
 
 def test_checkup_sends_chart_ai_and_question_card(sent, monkeypatch):
+    # 速度優化後：圖表+問題卡先 reply，AI 建議背景 push（不擋圖表）
     monkeypatch.setattr(main, "sheets_exporter",
                         SimpleNamespace(fetch_all_records=lambda: ROWS))
+    pushed = []
+    monkeypatch.setattr(main, "_submit_background",
+                        lambda fn, *a: pushed.append((fn, a)))
+    main._invalidate_checkup_cache()
     run(text_event("保單健診"))
     msgs = sent[0]
-    assert isinstance(msgs[0], FlexMessage)          # 圖表卡片
-    assert isinstance(msgs[1], TextMessage)          # AI 建議
-    assert "AI 健診建議內容" in msgs[1].text
-    assert isinstance(msgs[2], FlexMessage)          # 問題點選卡
+    assert isinstance(msgs[0], FlexMessage)          # 圖表卡片先送
+    assert isinstance(msgs[1], FlexMessage)          # 問題點選卡
+    assert pushed and pushed[0][0] is main._push_checkup_guide  # AI 背景 push
     labels = [c["action"]["label"]
-              for c in msgs[2].contents.to_dict()["footer"]["contents"]]
+              for c in msgs[1].contents.to_dict()["footer"]["contents"]]
     assert "我的保障缺口在哪？" in labels
 
 
@@ -247,15 +251,18 @@ def test_checkup_chart_failure_falls_back_to_text(sent, monkeypatch):
     def boom(summary):
         raise RuntimeError("flex invalid")
     monkeypatch.setattr(main, "build_checkup_chart_card", boom)
+    monkeypatch.setattr(main, "_submit_background", lambda fn, *a: None)
+    main._invalidate_checkup_cache()
     run(text_event("保單健診"))
     assert isinstance(sent[0][0], TextMessage)
     assert "個人保單保費與保障摘要" in sent[0][0].text
-    assert isinstance(sent[0][2], FlexMessage)  # 問題卡照常
+    assert isinstance(sent[0][1], FlexMessage)  # 問題卡照常
 
 
 def test_checkup_empty_keeps_guidance(sent, monkeypatch):
     monkeypatch.setattr(main, "sheets_exporter",
                         SimpleNamespace(fetch_all_records=lambda: []))
+    main._invalidate_checkup_cache()
     run(text_event("保單健診"))
     assert len(sent[0]) == 1
     assert "還找不到您的保單建檔紀錄" in sent[0][0].text
@@ -264,6 +271,8 @@ def test_checkup_empty_keeps_guidance(sent, monkeypatch):
 def test_guided_question_flow_no_repeat_recommendation(sent, monkeypatch):
     monkeypatch.setattr(main, "sheets_exporter",
                         SimpleNamespace(fetch_all_records=lambda: ROWS))
+    monkeypatch.setattr(main, "_submit_background", lambda fn, *a: None)
+    main._invalidate_checkup_cache()
     run(text_event("保單健診"))
     run(postback_event("action=checkup_q&q=cancer"))
     answer, card = sent[1]

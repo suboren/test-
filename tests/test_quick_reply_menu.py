@@ -183,8 +183,11 @@ def test_terms_answer_has_quick_reply_and_typing_still_works(sent):
 
 
 def test_checkup_reply_has_quick_reply(sent, monkeypatch):
-    monkeypatch.setattr(main, "_build_checkup_messages",
-                        lambda uid: [TextMessage(text="健診結果")])
+    summary = SimpleNamespace(matched_rows=1)
+    monkeypatch.setattr(main, "_load_checkup_summary", lambda uid: (summary, None))
+    monkeypatch.setattr(main, "build_checkup_chart_card",
+                        lambda s: TextMessage(text="圖表"))
+    monkeypatch.setattr(main, "_submit_background", lambda fn, *a: None)
     run(sent, text_event("保單健診"))
     assert qr_texts(sent[0][-1]) == EXPECTED_QR_TEXTS
 
