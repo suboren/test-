@@ -64,6 +64,7 @@ from app import insurance_education
 from app import premium_checkup
 from app import family_policies
 from app import claim_pack
+from app import deidentify
 from app import privacy
 from app.db import db as flywheel_db
 from app import notifications
@@ -94,6 +95,7 @@ CANCEL_COMMANDS = {"取消", "不用了", "算了"}
 TERMS_COMMANDS = {"條款查詢", "查條款"}
 CONTACT_COMMANDS = {"找顧問", "聯絡顧問", "聯絡專人"}
 PRIVACY_COMMANDS = {"隱私權", "隱私告知", "個資告知"}
+DISCLAIMER_COMMANDS = {"免責聲明", "法律聲明", "法律免責聲明"}
 CONSENT_COMMANDS = {"我同意", "同意"}
 DELETE_DATA_COMMANDS = {"刪除我的資料", "刪除資料"}
 TERMS_VERSION_COMMANDS = {"條款版本", "條款更新日期"}
@@ -538,7 +540,7 @@ def _record_contact(user_id: str, content: str) -> None:
             return
         except Exception:
             logger.exception("寫入諮詢需求失敗")
-    logger.info("專人諮詢需求 user=%s content=%s", user_id, content)
+    logger.info("專人諮詢需求 user=%s content=%s", user_id, deidentify.mask_text(content))
 
 
 def _answer_question(api: MessagingApi, event: MessageEvent, user_key: str, question: str) -> None:
@@ -1083,6 +1085,7 @@ def _start_family_assign(api: MessagingApi, event, user_key: str) -> None:
 
 def _send_claim_pack(api: MessagingApi, event, user_key: str,
                      diagnosis_text: str) -> None:
+    diagnosis_text = deidentify.mask_text(diagnosis_text)
     pack = claim_pack.build_pack(_load_user_policy_rows(user_key), diagnosis_text)
     claim_pack.sessions.clear(user_key)
     _record_contact(user_key, f"理賠懶人包：{diagnosis_text[:80]}")
@@ -1139,6 +1142,10 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
 
     if user_text in PRIVACY_COMMANDS:
         _send(api, event, [privacy.build_privacy_card(consented=_has_consent(user_key))])
+        return
+
+    if user_text in DISCLAIMER_COMMANDS:
+        _send(api, event, attach_quick_reply([privacy.build_disclaimer_card()]))
         return
 
     if user_text in CONSENT_COMMANDS and not _has_consent(user_key):
@@ -1513,13 +1520,7 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
         else:
             reply_text = "找不到該保單資料，請重新選擇。"
     elif action == "guide_upload_policy":
-        reply_text = (
-            "📸 保單拍照上傳小提醒：\n"
-            "1. 請拍攝或選擇「保單首頁／保障明細表」。\n"
-            "2. 盡量保持光線充足、文字清晰，避免反光遮擋保額數字。\n"
-            "3. 建議上傳前先將「身分證字號」與「聯絡地址」遮蔽。\n\n"
-            "準備好後直接傳送圖片給我即可！"
-        )
+        reply_text = deidentify.UPLOAD_GUIDE_TEXT
     elif action == "contact_advisor":
         if _require_consent(api, event, user_key, "找顧問"):
             _prompt_contact_advisor(api, event)
@@ -1589,6 +1590,7 @@ def handle_image_message(api: MessagingApi, blob_api: MessagingApiBlob, event: M
                 "這張看起來不是診斷證明書。請傳診斷書照片，"
                 "或打字輸入診斷字眼。"))])
             return
+        image_bytes = b""  # 閱後即焚，不保存診斷書照片
         _send_claim_pack(api, event, user_key, diagnosis_text)
         return
 
@@ -1597,6 +1599,16 @@ def handle_image_message(api: MessagingApi, blob_api: MessagingApiBlob, event: M
     except Exception:
         logger.exception("保單圖片解析失敗")
         _send(api, event, [TextMessage(text="保單圖片解析時發生錯誤，請確認圖片清晰後再試一次。")])
+        return
+    finally:
+        # 閱後即焚：圖片僅在記憶體緩衝辨識，處理完立即釋放、不存檔
+        image_bytes = b""
+
+    # 醫療敏感文件阻擋（理賠懶人包 session 已在上方例外處理）
+    if getattr(extraction, "is_sensitive_medical_document", False) or \
+            deidentify.looks_like_sensitive_medical(extraction.missing_or_blurry_notes):
+        _send(api, event, attach_quick_reply(
+            [TextMessage(text=deidentify.SENSITIVE_DOC_REPLY)]))
         return
 
     saved_rows = 0

@@ -31,6 +31,7 @@ class PolicyImageExtraction(BaseModel):
     total_premium: Optional[str] = Field(default=None, description="每期總保費金額")
     coverages: List[CoverageItem] = Field(default_factory=list, description="險種與保額明細列表")
     missing_or_blurry_notes: Optional[str] = Field(default=None, description="若圖片模糊、反光或資訊不全的提醒說明")
+    is_sensitive_medical_document: bool = Field(default=False, description="是否為診斷證明書、病歷摘要等醫療敏感文件（非保單文件）")
 
 
 SYSTEM_INSTRUCTION = f"""
@@ -72,6 +73,7 @@ def ask_insurance_question_with_history(
             system_instruction=SYSTEM_INSTRUCTION,
             temperature=0.1,
         ),
+        deidentify=False,  # 條款問答：公開條款內容，不遮罩
     )
     answer = (response.text or "").strip()
     if not answer:
@@ -95,7 +97,10 @@ def _detect_mime_type(image_bytes: bytes) -> str:
 
 
 def parse_policy_image(image_bytes: bytes) -> PolicyImageExtraction:
+    # 圖片僅在記憶體緩衝中辨識、不存檔（閱後即焚）；本地 OCR 去識別化
+    # 尚未導入，現況與未來路徑見 README 法遵章節。
     prompt = """請仔細檢視這張圖片，判斷是否為保單首頁、投保明細表或保險單據。
+若圖片是診斷證明書、病歷摘要等醫療敏感文件，請將 is_sensitive_medical_document 設為 true、is_insurance_document 設為 false，且不要擷取任何欄位內容。
 若是，請精準擷取保險公司、保單號碼、生效日、繳別、每期總保費，以及表格中每一項「主約/附約險種名稱、保額/計畫別、繳費年期、單項保費」。
 注意：
 - 數字與單位（如萬元、元、計畫別、日額）務必與圖片一致，看不清楚的欄位請留空並在備註說明，切勿猜測。
@@ -166,7 +171,9 @@ def format_policy_extraction_message(result: PolicyImageExtraction, saved_rows: 
             lines.append(f"   └ {' ｜ '.join(detail_parts)}")
 
     if result.missing_or_blurry_notes:
-        lines.append(f"\n⚠️ 辨識提醒：{result.missing_or_blurry_notes}")
+        from app.deidentify import mask_text
+
+        lines.append(f"\n⚠️ 辨識提醒：{mask_text(result.missing_or_blurry_notes)}")
 
     if saved_rows > 0:
         lines.append(f"\n✅ 已同步寫入 Google Sheets（共 {saved_rows} 筆險種紀錄）")

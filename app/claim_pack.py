@@ -208,7 +208,10 @@ sessions = ClaimPackSessionStore()
 
 # ---------------------------------------------------------------- 診斷書拍照辨識
 def parse_certificate_image(image_bytes: bytes) -> str:
-    """Gemini 辨識診斷書關鍵字 → 組成診斷字眼文字（不擷取個資）。"""
+    """Gemini 辨識診斷書關鍵字 → 組成診斷字眼文字（不擷取個資、結果再遮罩）。
+
+    圖片僅在記憶體緩衝辨識、不存檔；本地 OCR 未導入（見 README 法遵章節）。
+    """
     from google.genai import types
     from pydantic import BaseModel, Field
 
@@ -253,7 +256,9 @@ def parse_certificate_image(image_bytes: bytes) -> str:
         parts.append(ext.icd_code)
     if ext.self_pay:
         parts.append(f"自費 {ext.self_pay}")
-    return "、".join(parts)
+    from app.deidentify import mask_text
+
+    return mask_text("、".join(parts))
 
 
 # ---------------------------------------------------------------- Flex 卡片

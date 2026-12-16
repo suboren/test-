@@ -69,12 +69,19 @@ def get_genai_client():
 logger = logging.getLogger(__name__)
 
 
-def generate_content(contents, config=None, model=None):
+def generate_content(contents, config=None, model=None, deidentify=True):
     """呼叫 Gemini，遇到暫時性錯誤（429/503）自動重試，仍失敗改用備援模型。
+
+    deidentify=True（預設）：送出前先遮罩文字中的個資（app/deidentify.py）。
+    條款問答（公開條款內容）可傳 False；圖片 Part 不受文字遮罩影響。
 
     2026-12-15 實測主模型尖峰時段回 503 UNAVAILABLE（high demand），
     單次呼叫直接失敗會讓健診/問答整段掛掉，故集中在此處理。
     """
+    if deidentify:
+        from app.deidentify import mask_contents
+
+        contents = mask_contents(contents)
     primary = model or GEMINI_MODEL
     models = [primary]
     if GEMINI_FALLBACK_MODEL and GEMINI_FALLBACK_MODEL != primary:
