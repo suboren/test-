@@ -6,7 +6,7 @@
 健診優先以給付類別（身故/意外/醫療實支/癌症/重大傷病/長照/住院日額）
 呈現與判斷；無彙總時才用保額加總，並明確標示口徑。
 金額一律存元（float）；區間以 amount_min/amount_max 表示，
-unit: lump（一次給付/限額）| daily（日額）| monthly（月給付）。
+unit: lump（一次給付/限額）| daily（日額）| monthly（月給付）| yearly（年給付）。
 個人數字只存在使用者自己的紀錄，不寫死在程式碼。
 """
 import re
@@ -150,6 +150,8 @@ def format_amount(item: BenefitItem) -> str:
         text += "/天"
     elif item.unit == "monthly":
         text += "/月"
+    elif item.unit == "yearly":
+        text += "/年"
     return text
 
 
@@ -215,9 +217,10 @@ def benefit_summary_from_extracted(user_id: str, raw_items,
         if hi is not None and hi < lo:
             lo, hi = hi, lo
         unit = str(get("unit") or "lump").strip().lower()
-        if unit not in ("lump", "daily", "monthly"):
+        if unit not in ("lump", "daily", "monthly", "yearly"):
             unit = "daily" if ("日額" in label or "每日" in label) else \
-                "monthly" if "每月" in label else "lump"
+                "monthly" if "每月" in label else \
+                "yearly" if "每年" in label else "lump"
         items[label] = BenefitItem(category=classify_label(label), label=label,
                                    amount_min=lo, amount_max=hi, unit=unit)
     return BenefitSummary(user_id=user_id, items=list(items.values()),
@@ -254,6 +257,8 @@ def parse_benefit_summary_text(text: str, user_id: str,
             unit = "daily"
         elif "/月" in line or "／月" in line or "每月" in label:
             unit = "monthly"
+        elif "/年" in line or "／年" in line or "每年" in label:
+            unit = "yearly"
         # 「6,500元~1.15萬」下限已明示元，不可繼承上限的萬
         lo_fallback = None if "元" in match.group(0).split("~")[0] \
             else match.group(4)

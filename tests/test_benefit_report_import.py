@@ -112,3 +112,33 @@ def test_chart_kpi_prefers_report_premium():
     walk(bubble)
     assert any("13,200" in t for t in texts)
     assert not any("10,100" in t for t in texts)
+
+
+def test_supplement_from_analysis_total_and_yearly_unit():
+    md = SYNTHETIC_MD + """
+## 第 8 頁｜保障分析表
+| 保障項目 | 保單 01 | 新光小計 | 合計 |
+| --- | --- | --- | --- |
+### 長期照護
+| 保障項目 | 保單 01 | 新光小計 | 合計 |
+| --- | --- | --- | --- |
+| 完全失能扶助金(每年) | 12萬 | 12萬 | 12萬 |
+### 意外保障
+| 保障項目 | 保單 01 | 新光小計 | 合計 |
+| --- | --- | --- | --- |
+| 意外脫臼 | 1～3萬 | 1～3萬 | 1～3萬 |
+| 一般身故終身保障 | 900萬 | 900萬 | 900萬 |
+"""
+    summary, _ = tool.parse_report(md)
+    by_label = {i.label: i for i in summary.items}
+    yearly = by_label["長期照護完全失能扶助金(每年)"]
+    assert yearly.unit == "yearly" and yearly.amount == 120_000
+    assert yearly.category == "長期照護"
+    assert by_label["意外脫臼"].amount_max == 30_000
+    # 不同口徑的終身保障不補，headline 仍為一般身故
+    assert summary.headline("身故保障").amount == 5_000_000
+    rt = bs_mod.parse_benefit_summary_text(
+        tool.filing_text(summary).split("\n", 1)[1], "U1")
+    assert len(rt.items) == len(summary.items)
+    assert {i.label: i.unit for i in rt.items}[
+        "長期照護完全失能扶助金(每年)"] == "yearly"

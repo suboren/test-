@@ -96,6 +96,42 @@ def parse_report(md: str):
             unit = "monthly"
         items[label] = BenefitItem(category=classify_label(label), label=label,
                                    amount_min=lo, amount_max=hi, unit=unit)
+    # 補齊第 1 頁未列、但保障分析表「合計」欄有的給付（稽核發現漏項）；
+    # 只補非重疊項目：一般身故終身保障（不同口徑）、意外加護/燒燙傷
+    # （與加護病房/燒燙傷病房重疊）不補，避免重複計算與 headline 誤判。
+    supplement = {
+        ("長期照護", "完全失能扶助金(每年)"): "長期照護完全失能扶助金(每年)",
+        ("重大疾病", "特定傷病扶助金(每月)"): "特定傷病扶助金(每月)",
+        ("終身醫療", "緊急轉送保險金"): "終身醫療緊急轉送保險金",
+        ("意外保障", "意外住院手術"): "意外住院手術",
+        ("意外保障", "意外門診手術"): "意外門診手術",
+        ("意外保障", "意外內臟或腦損傷手術"): "意外內臟或腦損傷手術",
+        ("意外保障", "意外脫臼"): "意外脫臼",
+    }
+    sec, cols = "", None
+    for line in md.splitlines():
+        h = re.match(r"###\s+(.+)", line)
+        if h:
+            sec = h.group(1).strip()
+            continue
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells[0] == "保障項目":
+            cols = cells[1:]
+            continue
+        label = supplement.get((sec, cells[0]))
+        if not label or label in items or not cols or "合計" not in cols:
+            continue
+        amount_text = cells[1 + cols.index("合計")]
+        lo, hi = parse_amount(amount_text)
+        if lo is None or lo <= 0:
+            continue
+        unit = "monthly" if "每月" in label else \
+            "yearly" if "每年" in label else "lump"
+        items[label] = BenefitItem(category=classify_label(label),
+                                   label=label, amount_min=lo,
+                                   amount_max=hi, unit=unit)
     policies = re.findall(r"^### 保單 (\d+)｜(.+)$", md, re.M)
     totals = {}
     m = re.search(r"新台幣年繳總保費：([\d,]+)元 \| 美元年繳總保費：([\d,]+)元"
@@ -126,7 +162,8 @@ def filing_text(summary: BenefitSummary) -> str:
         lines.append(f"年繳保費 {summary.annual_premium_twd:,.0f}元")
     for item in summary.items:
         suffix = "/天" if item.unit == "daily" else \
-            "/月" if item.unit == "monthly" else ""
+            "/月" if item.unit == "monthly" else \
+            "/年" if item.unit == "yearly" else ""
         if item.amount_max is not None and item.amount_max != item.amount_min:
             amount = f"{item.amount_min:,.0f}~{item.amount_max:,.0f}元"
         else:
