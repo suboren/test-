@@ -148,7 +148,10 @@ def test_main_menu_buttons_complete():
 # ---------------------------------------------------------------- 雙模式：點選與打字
 def test_menu_reply_has_quick_reply(sent):
     run(sent, text_event("主選單"))
-    assert isinstance(sent[0][-1], FlexMessage)
+    # 主選單 Flex + 網頁選單連結文字（平板/電腦用），QR 附在最後一則
+    assert any(isinstance(m, FlexMessage) for m in sent[0])
+    assert isinstance(sent[0][-1], TextMessage)
+    assert main.WEB_MENU_URL in sent[0][-1].text
     assert qr_texts(sent[0][-1]) == EXPECTED_QR_TEXTS
 
 
