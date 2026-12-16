@@ -501,7 +501,7 @@ def _handle_benefit_summary_text(api, event, user_key: str, user_text: str) -> N
     if user_text == "保障彙總":
         bs = flywheel_db.get_benefit_summary(user_key)
         text = (benefit_summary_mod.format_benefit_summary_text(bs) if bs else
-                "尚未建檔保障彙總。輸入「保障彙總建檔」後換行逐項輸入，例如：\n"
+                "尚未建檔保障彙總。直接傳「保障彙總」截圖即可自動建檔（請遮住姓名、身分證字號、保單號碼），或輸入「保障彙總建檔」後換行逐項輸入，例如：\n"
                 "一般身故 500萬\n意外身故 800萬\n醫療實支雜費限額 20萬\n"
                 "疾病住院日額 3000~5000/天\n建檔後健診改依實際給付判斷，不再用保額加總。")
         _send(api, event, attach_quick_reply([TextMessage(text=text)]))
@@ -1855,6 +1855,31 @@ def handle_image_message(api: MessagingApi, blob_api: MessagingApiBlob, event: M
             deidentify.looks_like_sensitive_medical(extraction.missing_or_blurry_notes):
         _send(api, event, attach_quick_reply(
             [TextMessage(text=deidentify.SENSITIVE_DOC_REPLY)]))
+        return
+
+    # 保障彙總截圖：辨識給付項目存 DB（source=photo），不走保單明細建檔。
+    # 同意已在上方攔截；存檔前去識別化（不存身分證/完整保單號，見
+    # benefit_summary_from_extracted），照片本身不保存。
+    if getattr(extraction, "is_benefit_summary", False):
+        bs = benefit_summary_mod.benefit_summary_from_extracted(
+            user_key, getattr(extraction, "benefit_items", []), source="photo")
+        if not bs:
+            _send(api, event, attach_quick_reply([TextMessage(text=(
+                "這張看起來是保障彙總，但給付項目辨識不清楚，本次未建檔。\n"
+                "請傳清晰完整的保障彙總截圖（遮住姓名、身分證字號、保單號碼），"
+                "或輸入「保障彙總建檔」逐項輸入。"))]))
+            return
+        if not flywheel_db.save_benefit_summary(user_key, bs):
+            _send(api, event, attach_quick_reply([TextMessage(text=(
+                "已辨識保障彙總，但目前資料庫未啟用、無法儲存，本次未建檔，"
+                "請稍後再傳一次。"))]))
+            return
+        _invalidate_checkup_cache(user_key)
+        _send(api, event, attach_quick_reply([TextMessage(text=to_line_text(
+            f"✅ 已依截圖建檔保障彙總 {len(bs.items)} 項，請核對金額是否正確：\n"
+            + benefit_summary_mod.format_benefit_summary_text(bs)
+            + "\n若有誤，請重傳清晰截圖，或輸入「保障彙總建檔」逐項修正；"
+              "核對無誤後輸入「保單健診」，健診改依實際給付判斷。"))]))
         return
 
     saved_rows = 0

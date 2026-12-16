@@ -156,6 +156,57 @@ def _to_yuan(number: str, unit: Optional[str], fallback_unit: Optional[str]) -> 
     return float(number) * _UNIT_MULT.get(unit or fallback_unit or "", 1)
 
 
+_PII_LABEL_KEYWORDS = ("身分證", "身份證", "保單號", "姓名", "要保人", "被保險人",
+                       "地址", "電話", "手機", "出生", "生日", "受益人")
+_MAX_AMOUNT_YUAN = 1_000_000_000  # 合理上限，擋辨識多打位數
+
+
+def benefit_summary_from_extracted(user_id: str, raw_items,
+                                   source: str = "photo") -> BenefitSummary:
+    """把 Gemini 截圖辨識的給付項目轉成模型並去識別化。
+
+    raw_items 每項可為 dict 或物件，欄位 label / amount_min / amount_max /
+    unit（金額元）。標籤先遮罩個資，含身分證/保單號/姓名等欄位或遮罩痕跡
+    的項目整項丟棄，確保 DB 不存身分證與完整保單號碼；金額非正數或
+    超出合理上限者丟棄；同 label 後者覆蓋前者。
+    """
+    from app.deidentify import MASKED, mask_text
+
+    items: Dict[str, BenefitItem] = {}
+    for raw in raw_items or []:
+        get = (raw.get if isinstance(raw, dict)
+               else lambda k, d=None: getattr(raw, k, d))
+        label = mask_text(str(get("label") or "")).strip(" ：:，,、•·-")
+        if not label or MASKED in label:
+            continue
+        if any(kw in label for kw in _PII_LABEL_KEYWORDS):
+            continue
+        if re.search(r"[A-Za-z][12]\d{8}", label):  # 身分證字號型態
+            continue
+        if re.search(r"\d{8,}", re.sub(r"[\s-]", "", label)):  # 完整保單號型態
+            continue
+        try:
+            lo = float(get("amount_min") or 0)
+            hi_raw = get("amount_max")
+            hi = float(hi_raw) if hi_raw is not None else None
+        except (TypeError, ValueError):
+            continue
+        if lo <= 0 or lo > _MAX_AMOUNT_YUAN:
+            continue
+        if hi is not None and (hi <= 0 or hi > _MAX_AMOUNT_YUAN):
+            hi = None
+        if hi is not None and hi < lo:
+            lo, hi = hi, lo
+        unit = str(get("unit") or "lump").strip().lower()
+        if unit not in ("lump", "daily", "monthly"):
+            unit = "daily" if ("日額" in label or "每日" in label) else \
+                "monthly" if "每月" in label else "lump"
+        items[label] = BenefitItem(category=classify_label(label), label=label,
+                                   amount_min=lo, amount_max=hi, unit=unit)
+    return BenefitSummary(user_id=user_id, items=list(items.values()),
+                          source=source)
+
+
 def parse_benefit_summary_text(text: str, user_id: str,
                                source: str = "manual") -> BenefitSummary:
     """解析使用者文字建檔，每行「項目 金額」，例：一般身故 723.83萬、

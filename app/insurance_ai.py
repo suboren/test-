@@ -22,6 +22,13 @@ class CoverageItem(BaseModel):
     premium: Optional[str] = Field(default=None, description="該險種保費金額（若有顯示）")
 
 
+class BenefitItemExtraction(BaseModel):
+    label: str = Field(description="給付項目名稱（例：一般身故、意外身故、醫療實支雜費限額、疾病住院日額合計）")
+    amount_min: float = Field(description="給付金額下限，單位元（例：723.83萬填 7238300；區間 40.5~360萬填 405000）")
+    amount_max: Optional[float] = Field(default=None, description="給付金額上限，單位元；單一金額留空")
+    unit: str = Field(default="lump", description="lump=一次給付/限額，daily=日額，monthly=月給付")
+
+
 class PolicyImageExtraction(BaseModel):
     is_insurance_document: bool = Field(description="這張圖片是否為保單首頁、保障明細或保險相關文件")
     insurer: Optional[str] = Field(default=None, description="保險公司名稱")
@@ -32,6 +39,8 @@ class PolicyImageExtraction(BaseModel):
     coverages: List[CoverageItem] = Field(default_factory=list, description="險種與保額明細列表")
     missing_or_blurry_notes: Optional[str] = Field(default=None, description="若圖片模糊、反光或資訊不全的提醒說明")
     is_sensitive_medical_document: bool = Field(default=False, description="是否為診斷證明書、病歷摘要等醫療敏感文件（非保單文件）")
+    is_benefit_summary: bool = Field(default=False, description="是否為保障彙總/保障一覽截圖（列出各給付項目與實際給付金額，而非單張保單明細）")
+    benefit_items: List[BenefitItemExtraction] = Field(default_factory=list, description="保障彙總的給付項目與金額（元）；非保障彙總留空")
 
 
 SYSTEM_INSTRUCTION = f"""
@@ -101,10 +110,11 @@ def parse_policy_image(image_bytes: bytes) -> PolicyImageExtraction:
     # 尚未導入，現況與未來路徑見 README 法遵章節。
     prompt = """請仔細檢視這張圖片，判斷是否為保單首頁、投保明細表或保險單據。
 若圖片是診斷證明書、病歷摘要等醫療敏感文件，請將 is_sensitive_medical_document 設為 true、is_insurance_document 設為 false，且不要擷取任何欄位內容。
-若是，請精準擷取保險公司、保單號碼、生效日、繳別、每期總保費，以及表格中每一項「主約/附約險種名稱、保額/計畫別、繳費年期、單項保費」。
+若圖片是「保障彙總／保障一覽」截圖（彙總列出一般身故、意外身故、醫療實支雜費限額、癌症給付、住院日額合計等實際給付項目與金額，而非單張保單的險種明細），請將 is_benefit_summary 設為 true，並把每一項給付填入 benefit_items：label 為項目名稱，amount_min/amount_max 換算為元（例：723.83萬→7238300；40.5~360萬→amount_min 405000、amount_max 3600000；日額 6500~11500/天→unit=daily；每月 1.5~3萬→unit=monthly；其餘 unit=lump）。此時不要擷取保單號碼與險種明細。
+若是一般保單明細，請精準擷取保險公司、保單號碼、生效日、繳別、每期總保費，以及表格中每一項「主約/附約險種名稱、保額/計畫別、繳費年期、單項保費」，is_benefit_summary 設為 false、benefit_items 留空。
 注意：
 - 數字與單位（如萬元、元、計畫別、日額）務必與圖片一致，看不清楚的欄位請留空並在備註說明，切勿猜測。
-- 不要擷取身分證字號、出生日期、地址、電話等個人資料。"""
+- 不要擷取姓名、身分證字號、出生日期、地址、電話等個人資料；保障彙總截圖也不要擷取完整保單號碼。"""
 
     response = generate_content(
         model=GEMINI_MODEL,
