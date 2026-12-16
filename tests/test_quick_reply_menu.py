@@ -18,7 +18,7 @@ from linebot.v3.webhooks import (
 import app.main as main
 from app.flex_menus import QUICK_REPLY_ITEMS, attach_quick_reply, build_insurance_main_menu, build_quick_reply
 
-EXPECTED_QR_TEXTS = ["保單健診", "理賠預審", "條款查詢", "商品查詢", "保單規劃", "為什麼需要保險", "保費體檢", "家庭保單", "理賠懶人包", "同步保單", "找顧問", "主選單"]
+EXPECTED_QR_TEXTS = ["保單健診", "理賠協助", "保單規劃", "主選單"]
 EXPECTED_RICH_MENU_TEXTS = ["保單健診", "理賠預審", "條款查詢", "同步保單", "找顧問", "主選單"]  # Rich Menu 6 格不變
 
 
@@ -125,7 +125,7 @@ def test_main_menu_buttons_complete():
     postback_data = {a["data"] for a in actions if a["type"] == "postback"}
     expected = {
         "action=run_policy_checkup",   # 健診
-        "action=start_preclaim",       # 預審
+        "action=start_claim_assist",   # 理賠協助
         "action=terms_query",          # 條款
         "action=product_categories",   # 商品查詢/比較
         "action=start_planning",       # 保單規劃

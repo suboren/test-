@@ -110,10 +110,10 @@ def test_comparison_card_and_summary():
         msgs = pc.messages_for_command({"kind": "compare", "category": cat})
         assert isinstance(msgs[0], FlexMessage)
         assert isinstance(msgs[1], TextMessage)
-        assert "優劣總結" in msgs[1].text and "結論：" in msgs[1].text
-        assert "不構成投保建議" in msgs[1].text
+        assert "先看結論" in msgs[1].text and len(msgs[1].text) <= 320
+        assert "不是叫你買哪一款" in pc.comparison_detail_text(cat)
         texts = " ".join(_flex_text(msgs[0].to_dict(), []))
-        for row in ("給付", "等待期", "續保", "優勢", "弱點"):
+        for row in ("賠什麼", "要等多久", "能續保嗎", "優點", "弱點"):
             assert row in texts
 
 
@@ -183,10 +183,10 @@ def test_text_flow_browse_detail_compare(sent):
     assert "新實全心意" in texts
     run(sent, text_event("比較醫療險"))
     assert isinstance(sent[2][0], FlexMessage)
-    assert "優劣總結" in sent[2][1].text
-    # Quick Reply 含商品查詢
+    assert "先看結論" in sent[2][1].text
+    # Quick Reply 精簡 4 顆
     qr = sent[2][-1].quick_reply
-    assert "商品查詢" in [i.action.text for i in qr.items]
+    assert [i.action.text for i in qr.items] == ["保單健診", "理賠協助", "保單規劃", "主選單"]
 
 
 def test_postback_flow_and_terms_lock(sent):
@@ -195,7 +195,7 @@ def test_postback_flow_and_terms_lock(sent):
     run(sent, postback_event("action=product_detail&id=cathay_usd_life_2026"))
     run(sent, postback_event("action=product_compare&cat=usd_life"))
     assert all(isinstance(m[0], FlexMessage) for m in sent)
-    assert "優劣總結" in sent[3][1].text
+    assert "先看結論" in sent[3][1].text
     # 特色卡「問這款條款」鎖定商品供條款問答
     run(sent, postback_event("action=product_terms&id=cathay_usd_life_2026"))
     assert "已鎖定商品" in sent[4][0].text

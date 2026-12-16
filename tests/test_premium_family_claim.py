@@ -110,7 +110,7 @@ def test_opportunity_cost_math():
     assert 125000 < fv < 126000  # 年金終值
     report = premium_checkup.analyze(SAMPLE_ROWS)
     text = premium_checkup.format_report_text(report)
-    assert "機會成本" in text and "非保證" in text
+    assert "省下來的錢" in text and "非保證" in text
     assert "不推薦特定投資商品" in text
 
 
@@ -133,22 +133,22 @@ def test_health_check_clear_gives_steps():
 
 def test_premium_flow_and_health_toggle(sent):
     run(text_event("保費體檢"))
-    assert "保費體檢結果" in all_text(sent)
+    assert "先看結論" in all_text(sent)
     run(postback_event("action=premium_health_check"))
     assert "健康告知檢核" in all_text(sent)
     run(postback_event("action=health_toggle&item=chronic"))
     run(postback_event("action=health_done"))
-    assert "切勿先解約" in all_text(sent)
+    assert "先不要解舊單" in all_text(sent)
     # 全否路徑
     run(postback_event("action=premium_health_check"))
     run(postback_event("action=health_none"))
-    assert "換約安全步驟" in all_text(sent)
+    assert "健康檢核" in all_text(sent)
 
 
 def test_premium_requires_consent(sent):
     run(text_event("保費體檢", user="U_NEW_PREMIUM"))
     assert "同意" in all_text(sent)
-    assert "保費體檢結果" not in all_text(sent)
+    assert "先看結論" not in all_text(sent)
 
 
 # ---------------------------------------------------------------- 家庭保單
@@ -195,7 +195,7 @@ def test_family_overview_gaps():
                         product="意外傷害保險", category="accident",
                         amount="50萬元")]
     text = family_policies.format_overview_text(members, policies)
-    assert "全家保障總覽" in text
+    assert "全家保障" in text
     assert "配偶 小美" in text and "主要收入者" in text
     assert "缺口" in text and "壽險" in text
 
@@ -232,7 +232,7 @@ def test_family_flow_add_and_overview(sent, monkeypatch):
     run(text_event("新增家人 子女 小明 2018-03-02"))
     assert "已新增家人" in all_text(sent)
     run(text_event("家庭保單"))
-    assert "全家保障總覽" in all_text(sent)
+    assert "先看結論" in all_text(sent)
 
 
 # ---------------------------------------------------------------- 理賠懶人包
@@ -259,10 +259,10 @@ def test_claim_pack_accident_keywords():
 
 def test_claim_pack_flow_text(sent):
     run(text_event("理賠懶人包"))
-    assert "診斷證明書上的字眼" in all_text(sent)
+    assert "理賠協助" in all_text(sent)
     run(text_event("膽囊切除手術、住院 3 天、自費約 6 萬"))
     text = all_text(sent)
-    assert "理賠申請懶人包" in text and "每家需備文件" in text
+    assert "大概可申請" in text and "先準備" in text
 
 
 def test_claim_pack_requires_consent(sent):
@@ -273,4 +273,4 @@ def test_claim_pack_requires_consent(sent):
 def test_menu_contains_new_entries(sent):
     run(text_event("主選單"))
     text = all_text(sent)
-    assert "保費體檢" in text and "家庭保單" in text and "理賠懶人包" in text
+    assert "保費體檢" in text and "家庭保單" in text and "理賠協助" in text

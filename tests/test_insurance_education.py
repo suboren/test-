@@ -70,14 +70,16 @@ def test_trigger_text_opens_topic_card(sent):
 
 
 def test_topic_content_with_evidence_sources():
-    without = edu.messages_for_topic("without")[0].text
-    # 數字引用 evidence 並標來源，不恐嚇、不保證理賠
+    without_short = edu.messages_for_topic("without")[0].text
+    assert len(without_short) <= 320 and "看詳細說明" in without_short
+    without = edu.topic_detail_text("without")
+    # 數字引用 evidence 並標來源，不恐嚇、不保證理賠（詳細層）
     assert "衛福部公告" in without
     assert "台灣癌症基金會" in without
     assert "主計總處" in without
     assert "一般市場經驗區間" in without
     assert "不保證理賠" in without
-    why = edu.messages_for_topic("why")[0].text
+    why = edu.topic_detail_text("why")
     assert "風險" in why and "不是投資" in why
     start = edu.messages_for_topic("start")[0].text
     assert "先醫療" in start and "保單規劃" in start
@@ -98,7 +100,8 @@ def test_postback_topic_and_concerns(sent):
     run(postback_event("action=edu_topic&topic=concerns"))
     assert "action=edu_concern" in card_text(sent[1][0])
     run(postback_event("action=edu_concern&code=nhi"))
-    assert "健保" in sent[2][0].text and "衛福部公告" in sent[2][0].text
+    assert "健保" in sent[2][0].text and "看詳細說明" in sent[2][0].text
+    assert "衛福部公告" in edu.concern_text("nhi")
 
 
 # ---------------------------------------------------------------- 疑慮對應
@@ -145,7 +148,8 @@ def test_gemini_fallback_to_rule(monkeypatch):
 
     monkeypatch.setattr(edu.config, "generate_content", boom)
     text = edu.respond_to_concern("有健保就夠了")
-    assert "換位想" in text and "衛福部公告" in text  # 規則模板
+    assert "換位想" in text and "看詳細說明" in text  # 規則短版
+    assert "衛福部公告" in edu.concern_text("nhi")
 
 
 def test_gemini_prompt_constrained(monkeypatch):
@@ -158,7 +162,8 @@ def test_gemini_prompt_constrained(monkeypatch):
 
     monkeypatch.setattr(edu.config, "generate_content", fake)
     text = edu.respond_to_concern("我覺得保險沒用")
-    assert "同理回應內容" in text and "不保證理賠" in text
+    assert "同理回應內容" in text and len(text) <= 320
+    assert "不保證理賠" in edu.concern_text("scam")
     # prompt 限制：同理、數字引用 evidence、不得捏造保費/給付、不恐嚇
     assert "換位思考" in captured["prompt"]
     assert "嚴禁捏造保費" in captured["prompt"]

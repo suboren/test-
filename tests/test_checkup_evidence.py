@@ -30,7 +30,7 @@ def test_gap_formula_shows_arithmetic():
     line = gap_formula_line("醫療險", 167301, (200000, 300000))
     assert "200,000" in line and "167,301" in line and "32,699" in line
     assert "還差" in line
-    assert "無缺口" in gap_formula_line("癌症 / 重大傷病", 2500000, (1000000, 2000000))
+    assert "不缺" in gap_formula_line("癌症 / 重大傷病", 2500000, (1000000, 2000000))
 
 
 def test_life_years_conversion():
@@ -40,14 +40,14 @@ def test_life_years_conversion():
 
 def test_medical_answer_cites_evidence_and_formula():
     text = checkup_guide.rule_answer("medical", make_summary())
-    assert "缺口算式" in text and "32,699" in text
+    assert "還差多少（算法）" in text and "32,699" in text
     assert "依據：" in text and "衛福部" in text
     assert "一般市場經驗區間" in text
 
 
 def test_gap_and_evidence_answers():
     gap = checkup_guide.rule_answer("gap", make_summary())
-    assert "缺口算式" in gap and "能支撐家庭支出" in gap
+    assert "還差多少（算法）" in gap and "能支撐家庭支出" in gap
     ev = checkup_guide.rule_answer("evidence", make_summary())
     assert "為什麼需要這個額度" in ev
     assert "台灣癌症基金會" in ev and "主計總處" in ev
@@ -56,6 +56,6 @@ def test_gap_and_evidence_answers():
 
 def test_prompt_text_requires_citation():
     text = evidence_prompt_text()
-    assert "標來源" in text and "基準下限 - 現有保額" in text
+    assert "標來源" in text and "至少要有的額度 - 現有保額" in text
     assert "衛福部" in all_evidence_text()
     assert evidence_lines("不存在的類別") == []

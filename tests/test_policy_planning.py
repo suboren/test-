@@ -136,7 +136,7 @@ def test_product_mapping_and_no_product_categories():
     assert by_code["life"].products == []
     card = card_text(pp.build_plan_card(plan))
     assert "看特色" in card and "找顧問試算" in card
-    assert "商品資料庫暫無此類商品" in card
+    assert "這類還沒有商品資料" in card
 
 
 def test_filed_policies_deduct_existing_coverage():
@@ -166,7 +166,7 @@ def test_explanation_cites_evidence_and_formula():
     plan = pp.build_plan({"gender": "female", "age": 45, "budget": 45000,
                           "family": "children", "existing": "none"})
     text = pp.rule_explanation(plan)
-    assert "依據：" in text and "缺口算式" in text
+    assert "依據：" in text and "還差多少（算法）" in text
     assert pp.DISCLAIMER in text
 
 
@@ -184,7 +184,8 @@ def test_gemini_explanation_cannot_change_numbers(monkeypatch):
     text = pp.explain_with_ai(plan)
     assert "嚴禁新增、更改或重述任何金額" in captured["prompt"]
     assert "先補醫療與癌症" in text
-    assert pp.rule_explanation(plan) in text  # 數字以規則說明為準
+    assert pp.rule_explanation(plan) not in text  # 不重複整段規則說明
+    assert len(text) <= 320
 
 
 # ---------------------------------------------------------------- 流程
@@ -201,7 +202,7 @@ def test_full_flow_by_buttons(sent, monkeypatch):
     last = sent[-1]
     assert isinstance(last[0], FlexMessage)
     assert "保單規劃結果" in card_text(last[0])
-    assert "規劃說明" in last[1].text
+    assert "先看結論" in last[1].text and len(last[1].text) <= 320
     assert pp.sessions.get("U1") is None  # 完成即清除，不保存問答
 
 

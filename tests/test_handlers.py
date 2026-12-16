@@ -160,13 +160,14 @@ def test_preclaim_flow(sent, monkeypatch):
     monkeypatch.setattr(main, "_record_contact", lambda u, c: None)
     preclaim.sessions.clear("U1")
     run(text_event("理賠預審"))
-    assert "理賠預審" in sent[0][0].text
+    assert "理賠協助" in sent[0][0].text
     run(text_event("情境：住院＋手術"))
     assert "治療項目" in sent[1][0].text
     run(text_event("預計做腹腔鏡膽囊切除，住2天，自費約6萬"))
     assert isinstance(sent[2][0], FlexMessage)
-    assert "依你現有保額試算" in sent[2][1].text or "查不到" in sent[2][1].text
-    assert "免責聲明" in sent[2][2].text
+    assert "大概可申請" in sent[2][1].text or "查不到" in sent[2][1].text
+    assert isinstance(sent[2][2], FlexMessage)  # 文件清單卡
+    assert "先準備" in sent[2][3].text
     run(text_event("查看診斷書重點翻譯"))
     assert isinstance(sent[3][1], FlexMessage)
     run(text_event("就醫與出院準備清單"))

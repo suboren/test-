@@ -42,7 +42,7 @@ def test_gemini_timeout_falls_back_to_rules(monkeypatch):
     t0 = time.perf_counter()
     text = main._checkup_guide_with_timeout(_summary())
     assert time.perf_counter() - t0 < 0.9     # 不等 Gemini 完成
-    assert "真正的問題" in text                 # 規則式直接判斷模板
+    assert "先看結論" in text                 # 規則式直接判斷模板
 
 
 def test_gemini_fast_path_returns_ai_text(monkeypatch):
