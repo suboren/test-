@@ -59,6 +59,7 @@ from app.policy_registry import PolicyRegistry
 from app import preclaim
 from app import preclaim_calc
 from app import product_catalog
+from app import policy_planning
 from app import privacy
 from app.db import db as flywheel_db
 from app import notifications
@@ -896,6 +897,77 @@ def _clear_user_state(user_key: str) -> None:
     question_dedupe.clear()
     preclaim.sessions.clear(user_key)
     checkup_guide.sessions.clear(user_key)
+    policy_planning.sessions.clear(user_key)
+
+
+def _start_planning(api: MessagingApi, event, user_key: str) -> None:
+    policy_planning.sessions.start(user_key)
+    _send(api, event, [TextMessage(text=policy_planning.INTRO),
+                       policy_planning.build_step_card(policy_planning.STEP_ORDER[0])])
+
+
+def _finish_planning(api: MessagingApi, event, user_key: str, answers: dict) -> None:
+    """規劃完成：有建檔保單扣實際額度算缺口；session 立即清除（不保存問答）。"""
+    filed = None
+    try:
+        summary, error = _load_checkup_summary(user_key)
+        if not error and summary and summary.matched_rows:
+            filed = {cat: data.get("numeric_sum", 0)
+                     for cat, data in summary.coverage_by_category.items()}
+    except Exception:
+        logger.exception("規劃讀取建檔保單失敗，改用問答已有保障")
+    plan = policy_planning.build_plan(answers, filed_coverage=filed)
+    policy_planning.sessions.clear(user_key)
+    _send(api, event, attach_quick_reply([
+        policy_planning.build_plan_card(plan),
+        TextMessage(text=to_line_text(policy_planning.explain_with_ai(plan))),
+    ]))
+
+
+def _handle_planning_answer(api: MessagingApi, event, user_key: str,
+                            step: str, raw_value: str) -> bool:
+    session = policy_planning.sessions.get(user_key)
+    if not session or session.get("step") != step:
+        return False
+    value = policy_planning.parse_answer(step, raw_value)
+    if value is None:
+        _send(api, event, [TextMessage(text="這個回答我看不懂，請點選按鈕或換個方式輸入 🙏"),
+                           policy_planning.build_step_card(step)])
+        return True
+    answers = dict(session.get("answers") or {})
+    answers[step] = value
+    idx = policy_planning.STEP_ORDER.index(step)
+    if idx + 1 >= len(policy_planning.STEP_ORDER):
+        _finish_planning(api, event, user_key, answers)
+    else:
+        next_step = policy_planning.STEP_ORDER[idx + 1]
+        policy_planning.sessions.update(user_key, step=next_step, answers=answers)
+        _send(api, event, [policy_planning.build_step_card(next_step)])
+    return True
+
+
+def _handle_planning_text(api: MessagingApi, event: MessageEvent,
+                          user_key: str, user_text: str) -> bool:
+    if policy_planning.is_trigger(user_text):
+        if not _require_consent(api, event, user_key, "保單規劃"):
+            return True
+        _start_planning(api, event, user_key)
+        return True
+    session = policy_planning.sessions.get(user_key)
+    if session:
+        if user_text in CANCEL_COMMANDS:
+            policy_planning.sessions.clear(user_key)
+            _send(api, event, attach_quick_reply(
+                [TextMessage(text="好的，已取消保單規劃，回答未保存。")]))
+            return True
+        # 中途改用其他明確功能：結束規劃 session，不攔截該指令
+        if preclaim.is_trigger(user_text) or user_text.startswith(
+                ("同步保單", "顧問註冊", "我的推薦碼", "產生邀請碼")):
+            policy_planning.sessions.clear(user_key)
+            return False
+        return _handle_planning_answer(api, event, user_key,
+                                       session.get("step", ""), user_text)
+    return False
 
 
 def _prompt_contact_advisor(api: MessagingApi, event) -> None:
@@ -971,6 +1043,9 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
             _run_checkup(api, event, user_key)
         return
 
+    if _handle_planning_text(api, event, user_key, user_text):
+        return
+
     if _handle_agent_commands(api, event, user_key, user_text):
         return
 
@@ -1035,6 +1110,20 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
     if action == "delete_my_data_cancel":
         _send(api, event, attach_quick_reply(
             [TextMessage(text="好的，已取消刪除，您的資料完整保留。")]))
+        return
+
+    if action == "start_planning":
+        if _require_consent(api, event, user_key, "保單規劃"):
+            _start_planning(api, event, user_key)
+        return
+
+    if action == "plan_answer":
+        if not _require_consent(api, event, user_key, "保單規劃"):
+            return
+        if not _handle_planning_answer(api, event, user_key,
+                                       params.get("step", [""])[0],
+                                       params.get("value", [""])[0]):
+            _start_planning(api, event, user_key)
         return
 
     if action == "start_preclaim":
