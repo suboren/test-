@@ -21,7 +21,7 @@ HEADLINE_RULES: Dict[str, Tuple[List[str], Optional[Tuple[float, float]]]] = {
     "意外保障": (["意外身故", "意外失能"], (2_000_000, 3_000_000)),
     "醫療實支": (["雜費限額", "雜費", "醫療限額"], (200_000, 300_000)),
     "癌症保障": (["癌症初次", "初次罹癌", "癌症手術"], (1_000_000, 2_000_000)),
-    "重大傷病": (["重大傷病", "重大疾病", "特定傷病"], (1_000_000, 2_000_000)),
+    "重大傷病": (["特定傷病", "重大疾病", "重大傷病"], (1_000_000, 2_000_000)),
     "長期照護": (["長期照護", "長照"], None),
     "住院日額": (["疾病住院日額", "住院日額"], None),
 }
@@ -39,6 +39,12 @@ _LABEL_RULES: List[Tuple[str, List[str]]] = [
 
 
 def classify_label(label: str) -> str:
+    # 身故變體（癌症身故等）屬身故保障，不可搶走癌症初次給付的代表額；
+    # 意外開頭的失能扶助屬意外保障，與長照失能扶助區分。
+    if "意外身故" in label or label.startswith("意外"):
+        return "意外保障"
+    if "身故" in label:
+        return "身故保障"
     for category, keywords in _LABEL_RULES:
         if any(kw in label for kw in keywords):
             return category
@@ -78,6 +84,10 @@ class BenefitSummary:
     items: List[BenefitItem] = field(default_factory=list)
     source: str = "manual"
     updated_at: str = ""
+    # 報表 meta（選填，向後相容）：年繳保費台幣（含外幣換算）、保單張數。
+    # 有值時健診 KPI 優先採用，避免外幣保費被當台幣加總的錯誤口徑。
+    annual_premium_twd: Optional[float] = None
+    policy_count: Optional[int] = None
 
     def __bool__(self) -> bool:
         return bool(self.items)
@@ -96,15 +106,18 @@ class BenefitSummary:
             return None
         keywords, _ = HEADLINE_RULES.get(category, ([], None))
         for kw in keywords:
-            for item in rows:
-                if kw in item.label and item.unit == "lump":
-                    return item
+            matched = [i for i in rows
+                       if i.unit == "lump" and kw in i.label]
+            if matched:
+                return max(matched, key=lambda i: i.amount)
         lump = [i for i in rows if i.unit == "lump"]
         return max(lump, key=lambda i: i.amount) if lump else rows[0]
 
     def to_dict(self) -> Dict[str, Any]:
         return {"user_id": self.user_id, "source": self.source,
                 "updated_at": self.updated_at,
+                "annual_premium_twd": self.annual_premium_twd,
+                "policy_count": self.policy_count,
                 "items": [i.to_dict() for i in self.items]}
 
     @classmethod
@@ -114,7 +127,11 @@ class BenefitSummary:
         return cls(user_id=str(d.get("user_id") or user_id),
                    items=[BenefitItem.from_dict(i) for i in d["items"]],
                    source=str(d.get("source") or "manual"),
-                   updated_at=str(d.get("updated_at") or ""))
+                   updated_at=str(d.get("updated_at") or ""),
+                   annual_premium_twd=(float(d["annual_premium_twd"])
+                                       if d.get("annual_premium_twd") else None),
+                   policy_count=(int(d["policy_count"])
+                                 if d.get("policy_count") else None))
 
 
 def format_amount(item: BenefitItem) -> str:
@@ -147,7 +164,7 @@ def format_benefit_summary_text(summary: BenefitSummary) -> str:
 
 
 _AMOUNT_RE = re.compile(
-    r"([0-9]+(?:\.[0-9]+)?)\s*(億|萬|千)?\s*(?:[~～\-–—至]\s*"
+    r"([0-9]+(?:\.[0-9]+)?)\s*(億|萬|千)?\s*元?\s*(?:[~～\-–—至]\s*"
     r"([0-9]+(?:\.[0-9]+)?)\s*(億|萬|千)?)?")
 _UNIT_MULT = {"億": 100_000_000, "萬": 10_000, "千": 1_000}
 
@@ -213,8 +230,10 @@ def parse_benefit_summary_text(text: str, user_id: str,
     意外失能 40.5~360萬、疾病住院日額 6500~11500/天、長期照護每月 1.5~3萬。
     無法解析的行略過；同 label 後者覆蓋前者。"""
     items: Dict[str, BenefitItem] = {}
+    annual_premium_twd: Optional[float] = None
+    policy_count: Optional[int] = None
     for raw in (text or "").splitlines():
-        line = raw.strip().strip("•·-、，,")
+        line = raw.strip().strip("•·-、，,").replace(",", "")
         if not line:
             continue
         match = _AMOUNT_RE.search(line)
@@ -223,12 +242,22 @@ def parse_benefit_summary_text(text: str, user_id: str,
         label = line[:match.start()].strip(" ：:，,、")
         if not label:
             continue
+        if label in ("年繳保費", "年繳總保費", "年繳保費台幣"):
+            annual_premium_twd = _to_yuan(match.group(1), match.group(2),
+                                          match.group(4))
+            continue
+        if label in ("保單張數", "已建檔保單"):
+            policy_count = int(float(match.group(1)))
+            continue
         unit = "lump"
         if "/天" in line or "／天" in line or "日額" in label or "每日" in label:
             unit = "daily"
         elif "/月" in line or "／月" in line or "每月" in label:
             unit = "monthly"
-        lo = _to_yuan(match.group(1), match.group(2), match.group(4))
+        # 「6,500元~1.15萬」下限已明示元，不可繼承上限的萬
+        lo_fallback = None if "元" in match.group(0).split("~")[0] \
+            else match.group(4)
+        lo = _to_yuan(match.group(1), match.group(2), lo_fallback)
         hi = (_to_yuan(match.group(3), match.group(4), match.group(2))
               if match.group(3) else None)
         if hi is not None and hi < lo:
@@ -236,4 +265,6 @@ def parse_benefit_summary_text(text: str, user_id: str,
         items[label] = BenefitItem(category=classify_label(label), label=label,
                                    amount_min=lo, amount_max=hi, unit=unit)
     return BenefitSummary(user_id=user_id, items=list(items.values()),
-                          source=source)
+                          source=source,
+                          annual_premium_twd=annual_premium_twd,
+                          policy_count=policy_count)

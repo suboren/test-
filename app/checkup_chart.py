@@ -191,12 +191,22 @@ def build_checkup_chart_bubble(summary: UserPolicySummary) -> Optional[dict]:
     maximum = max((v for _, v in numeric), default=0.0)
     total = sum(v for _, v in numeric)
 
+    bs = summary.benefit_summary
+    kpi_count = (bs.policy_count if bs and bs.policy_count
+                 else summary.policy_count)
+    if bs and bs.annual_premium_twd:
+        premium_box = _kpi_box(
+            "年繳保費（報表）", f"{bs.annual_premium_twd:,.0f} 元",
+            "含外幣換算")
+    else:
+        premium_box = _kpi_box(
+            "推估總年繳保費",
+            f"約 {summary.estimated_annual_premium:,.0f} 元")
     body: List[dict] = [
         {"type": "box", "layout": "horizontal", "spacing": "sm", "contents": [
-            _kpi_box("已建檔保單", f"{summary.policy_count} 張",
+            _kpi_box("已建檔保單", f"{kpi_count} 張",
                      f"{summary.matched_rows} 筆明細"),
-            _kpi_box("推估總年繳保費",
-                     f"約 {summary.estimated_annual_premium:,.0f} 元"),
+            premium_box,
         ]},
         {"type": "separator", "margin": "lg"},
     ]
