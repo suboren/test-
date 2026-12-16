@@ -16,10 +16,10 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from typing import Dict, List, Optional
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, quote
 
 from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Request
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from linebot.v3 import WebhookParser
 from linebot.v3.exceptions import InvalidSignatureError
 from linebot.v3.messaging import (
@@ -102,6 +102,79 @@ DELETE_DATA_COMMANDS = {"刪除我的資料", "刪除資料"}
 TERMS_VERSION_COMMANDS = {"條款版本", "條款更新日期"}
 QUOTA_COMMANDS = {"額度", "推播額度"}
 INVITE_COMMANDS = {"產生邀請碼", "新增顧問邀請碼", "顧問邀請碼"}
+
+# LINE 圖文選單只在手機 App 顯示；平板/電腦改用網頁選單頁，點格子以
+# oaMessage 連結把指令帶回 Carol 聊天室送出。
+WEB_MENU_URL = "https://insurance-line-bot-awf53zwipa-de.a.run.app/menu"
+WEB_MENU_ITEMS = [
+    ("📊", "保單健診", "保障缺口一次看", "#FDE8EF"),
+    ("🏥", "理賠協助", "就醫前先估算", "#E4F5E9"),
+    ("📄", "條款查詢", "想問的直接點", "#E3EEFC"),
+    ("🔄", "同步保單", "最新資料馬上更新", "#FFF3DC"),
+    ("💬", "找顧問", "真人協助你", "#F0E8FB"),
+    ("📋", "主選單", "所有功能在這裡", "#E0F4F1"),
+]
+
+
+def _web_menu_link_message() -> TextMessage:
+    return TextMessage(text=(
+        "🖥️ 平板/電腦沒有圖文選單，可開網頁選單點選功能：\n"
+        f"{WEB_MENU_URL}"
+    ))
+
+
+def build_web_menu_html() -> str:
+    cards = []
+    for icon, command, subtitle, color in WEB_MENU_ITEMS:
+        href = f"https://line.me/R/oaMessage/@335gqfcn/?{quote(command, safe='')}"
+        cards.append(
+            f'<a class="card" style="background:{color}" href="{href}">'
+            f'<span class="icon" aria-hidden="true">{icon}</span>'
+            f'<span class="title">{command}</span>'
+            f'<span class="subtitle">{subtitle}</span></a>'
+        )
+    return f"""<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carol 功能選單</title>
+<style>
+  * {{ box-sizing: border-box; }}
+  body {{ margin: 0; padding: 28px 18px 40px; background: #FFF6EA;
+         font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+         color: #3D3428; }}
+  main {{ max-width: 880px; margin: 0 auto; }}
+  h1 {{ margin: 0 0 6px; text-align: center; font-size: clamp(26px, 5vw, 38px); }}
+  .hint {{ margin: 0 0 24px; text-align: center; color: #7A6F5F; font-size: 15px; }}
+  .grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }}
+  .card {{ display: flex; flex-direction: column; align-items: center; gap: 6px;
+           padding: 30px 12px 24px; border-radius: 24px; text-decoration: none;
+           color: inherit; box-shadow: 0 4px 14px rgba(120, 90, 40, .12);
+           transition: transform .15s ease, box-shadow .15s ease; }}
+  .card:hover, .card:focus-visible {{ transform: translateY(-3px);
+           box-shadow: 0 8px 20px rgba(120, 90, 40, .18); outline: none; }}
+  .icon {{ font-size: 44px; line-height: 1.2; }}
+  .title {{ font-size: clamp(20px, 3.4vw, 28px); font-weight: 700; }}
+  .subtitle {{ font-size: 14px; color: #8A7D6B; }}
+  @media (max-width: 560px) {{
+    .grid {{ grid-template-columns: repeat(2, 1fr); gap: 12px; }}
+    .card {{ padding: 22px 8px 18px; border-radius: 20px; }}
+    .icon {{ font-size: 36px; }}
+  }}
+</style>
+</head>
+<body>
+<main>
+  <h1>🛡️ Carol 功能選單</h1>
+  <p class="hint">點一格，就會回到 LINE 送出指令（手機、平板、電腦都可以）</p>
+  <nav class="grid" aria-label="功能選單">
+    {''.join(cards)}
+  </nav>
+</main>
+</body>
+</html>"""
+
 
 LOADING_SECONDS = 60  # 5 的倍數，最多 60
 CONTACT_WINDOW_SECONDS = 10 * 60
@@ -572,6 +645,7 @@ def handle_follow(api: MessagingApi, event: FollowEvent) -> None:
     if not _has_consent(user_key):
         messages.append(privacy.build_privacy_card(consented=False))
     messages.append(build_insurance_main_menu())
+    messages.append(_web_menu_link_message())
     _send(api, event, attach_quick_reply(messages))
 
 
@@ -1240,7 +1314,8 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
     user_text = event.message.text.strip()
 
     if user_text.lower() in MENU_COMMANDS:
-        _send(api, event, attach_quick_reply([build_insurance_main_menu()]))
+        _send(api, event, attach_quick_reply(
+            [build_insurance_main_menu(), _web_menu_link_message()]))
         return
 
     if user_text in ("看為什麼", "🤔 看為什麼", "看詳細說明", "📖 看詳細說明"):
@@ -1895,6 +1970,12 @@ except Exception:
 @app.get("/")
 def root():
     return {"service": "insurance-line-bot", "status": "ok"}
+
+
+@app.get("/menu", response_class=HTMLResponse)
+def web_menu():
+    """平板/電腦可用的網頁選單頁（LINE 圖文選單僅手機 App 顯示）。"""
+    return HTMLResponse(content=build_web_menu_html())
 
 
 @app.get("/health")
