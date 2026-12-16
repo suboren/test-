@@ -61,6 +61,9 @@ from app import preclaim_calc
 from app import product_catalog
 from app import policy_planning
 from app import insurance_education
+from app import premium_checkup
+from app import family_policies
+from app import claim_pack
 from app import privacy
 from app.db import db as flywheel_db
 from app import notifications
@@ -899,6 +902,9 @@ def _clear_user_state(user_key: str) -> None:
     preclaim.sessions.clear(user_key)
     checkup_guide.sessions.clear(user_key)
     policy_planning.sessions.clear(user_key)
+    premium_checkup.health_sessions.clear(user_key)
+    family_policies.sessions.clear(user_key)
+    claim_pack.sessions.clear(user_key)
 
 
 def _start_planning(api: MessagingApi, event, user_key: str) -> None:
@@ -968,6 +974,148 @@ def _handle_planning_text(api: MessagingApi, event: MessageEvent,
             return False
         return _handle_planning_answer(api, event, user_key,
                                        session.get("step", ""), user_text)
+    return False
+
+
+
+def _run_premium_checkup(api: MessagingApi, event, user_key: str) -> None:
+    report = premium_checkup.analyze(_load_user_policy_rows(user_key))
+    _send(api, event, attach_quick_reply([
+        premium_checkup.build_report_card(report),
+        TextMessage(text=to_line_text(premium_checkup.format_report_text(report))),
+    ]))
+
+
+def _handle_premium_text(api: MessagingApi, event: MessageEvent,
+                         user_key: str, user_text: str) -> bool:
+    if not premium_checkup.is_trigger(user_text):
+        return False
+    if _require_consent(api, event, user_key, "保費體檢"):
+        _run_premium_checkup(api, event, user_key)
+    return True
+
+
+def _family_data(user_key: str):
+    members = flywheel_db.household_members(user_key)
+    policies = flywheel_db.user_policies(user_key)
+    return members, policies
+
+
+def _send_family_overview(api: MessagingApi, event, user_key: str) -> None:
+    if not flywheel_db.enabled:
+        _send(api, event, attach_quick_reply([TextMessage(text=(
+            "👨‍👩‍👧 家庭保單需要資料庫保存成員與歸戶資料，目前尚未啟用。\n"
+            "先用「保單健診」看本人保障，家庭功能啟用後即可新增家人。"))]))
+        return
+    members, policies = _family_data(user_key)
+    _send(api, event, attach_quick_reply([
+        family_policies.build_family_card(members, policies),
+        TextMessage(text=to_line_text(
+            family_policies.format_overview_text(members, policies))),
+    ]))
+
+
+def _handle_family_text(api: MessagingApi, event: MessageEvent,
+                        user_key: str, user_text: str) -> bool:
+    session = family_policies.sessions.get(user_key)
+    if family_policies.is_trigger(user_text):
+        if _require_consent(api, event, user_key, "家庭保單"):
+            _send_family_overview(api, event, user_key)
+        return True
+    if family_policies.is_add_trigger(user_text):
+        if not _require_consent(api, event, user_key, "家庭保單"):
+            return True
+        parsed = family_policies.parse_member_input(user_text)
+        if parsed is None:
+            family_policies.sessions.start(user_key, "awaiting_member")
+            _send(api, event, [TextMessage(text=family_policies.ADD_PROMPT)])
+            return True
+        return _add_family_member(api, event, user_key, parsed)
+    if session and session.get("state") == "awaiting_member":
+        if user_text in CANCEL_COMMANDS:
+            family_policies.sessions.clear(user_key)
+            _send(api, event, attach_quick_reply(
+                [TextMessage(text="好的，已取消新增家人。")]))
+            return True
+        parsed = family_policies.parse_member_input(user_text)
+        if parsed is None:
+            _send(api, event, [TextMessage(text=(
+                "格式看不懂，請照範例輸入：\n" + family_policies.ADD_PROMPT))])
+            return True
+        return _add_family_member(api, event, user_key, parsed)
+    if family_policies.is_assign_trigger(user_text):
+        if _require_consent(api, event, user_key, "家庭保單"):
+            _start_family_assign(api, event, user_key)
+        return True
+    return False
+
+
+def _add_family_member(api: MessagingApi, event, user_key: str, parsed) -> bool:
+    if not flywheel_db.enabled:
+        _send(api, event, [TextMessage(text="家庭成員需要資料庫保存，目前尚未啟用。")])
+        return True
+    member = flywheel_db.add_household_member(
+        user_key, parsed.relation, parsed.name, parsed.birth_date,
+        is_primary_earner=parsed.is_primary_earner)
+    family_policies.sessions.clear(user_key)
+    if not member:
+        _send(api, event, [TextMessage(text="新增家人失敗，請稍後再試。")])
+        return True
+    _send(api, event, attach_quick_reply([TextMessage(text=(
+        f"✅ 已新增家人：{family_policies.member_label(member)}\n"
+        "接著輸入「指定保單歸戶」，把保單指定被保險人與要保人，"
+        "我會檢查豁免缺口；或輸入「家庭保單」看全家總覽。"))]))
+    return True
+
+
+def _start_family_assign(api: MessagingApi, event, user_key: str) -> None:
+    if not flywheel_db.enabled:
+        _send(api, event, [TextMessage(text="保單歸戶需要資料庫，目前尚未啟用。")])
+        return
+    policies = flywheel_db.user_policies(user_key)
+    if not policies:
+        _send(api, event, attach_quick_reply([TextMessage(text=(
+            "目前沒有建檔保單可歸戶。請先傳保單照片建檔或輸入「同步保單」。"))]))
+        return
+    family_policies.sessions.start(user_key, "assign_policy", policies=policies)
+    _send(api, event, [family_policies.build_assign_policy_card(policies)])
+
+
+def _send_claim_pack(api: MessagingApi, event, user_key: str,
+                     diagnosis_text: str) -> None:
+    pack = claim_pack.build_pack(_load_user_policy_rows(user_key), diagnosis_text)
+    claim_pack.sessions.clear(user_key)
+    _record_contact(user_key, f"理賠懶人包：{diagnosis_text[:80]}")
+    _send(api, event, attach_quick_reply([
+        claim_pack.build_pack_card(pack),
+        TextMessage(text=to_line_text(claim_pack.format_pack_text(pack))),
+    ]))
+
+
+def _handle_claim_pack_text(api: MessagingApi, event: MessageEvent,
+                            user_key: str, user_text: str) -> bool:
+    if claim_pack.is_trigger(user_text):
+        if _require_consent(api, event, user_key, "理賠懶人包"):
+            claim_pack.sessions.start(user_key)
+            _send(api, event, [TextMessage(text=claim_pack.INTRO)])
+        return True
+    session = claim_pack.sessions.get(user_key)
+    if session:
+        if user_text in CANCEL_COMMANDS:
+            claim_pack.sessions.clear(user_key)
+            _send(api, event, attach_quick_reply(
+                [TextMessage(text="好的，已取消理賠懶人包。")]))
+            return True
+        # 明確改用其他功能時結束 session，不攔截
+        if premium_checkup.is_trigger(user_text) \
+                or family_policies.is_trigger(user_text) \
+                or policy_planning.is_trigger(user_text) \
+                or preclaim.is_trigger(user_text):
+            claim_pack.sessions.clear(user_key)
+            return False
+        _start_loading(api, event)
+        _send_claim_pack(api, event, user_key, user_text)
+        return True
     return False
 
 
@@ -1045,6 +1193,15 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
         return
 
     if _handle_planning_text(api, event, user_key, user_text):
+        return
+
+    if _handle_premium_text(api, event, user_key, user_text):
+        return
+
+    if _handle_family_text(api, event, user_key, user_text):
+        return
+
+    if _handle_claim_pack_text(api, event, user_key, user_text):
         return
 
     if _handle_agent_commands(api, event, user_key, user_text):
@@ -1154,6 +1311,105 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
                                        params.get("step", [""])[0],
                                        params.get("value", [""])[0]):
             _start_planning(api, event, user_key)
+        return
+
+
+    if action == "premium_checkup":
+        if _require_consent(api, event, user_key, "保費體檢"):
+            _run_premium_checkup(api, event, user_key)
+        return
+
+    if action == "premium_health_check":
+        if not _require_consent(api, event, user_key, "保費體檢"):
+            return
+        premium_checkup.health_sessions.start(user_key)
+        _send(api, event, [premium_checkup.build_health_card()])
+        return
+
+    if action == "health_toggle":
+        if not _require_consent(api, event, user_key, "保費體檢"):
+            return
+        if premium_checkup.health_sessions.get(user_key) is None:
+            premium_checkup.health_sessions.start(user_key)
+        checked = premium_checkup.health_sessions.toggle(
+            user_key, params.get("item", [""])[0]) or set()
+        _send(api, event, [premium_checkup.build_health_card(checked)])
+        return
+
+    if action in ("health_done", "health_none"):
+        if not _require_consent(api, event, user_key, "保費體檢"):
+            return
+        session = premium_checkup.health_sessions.get(user_key) or {}
+        checked = set() if action == "health_none" else set(session.get("checked") or [])
+        premium_checkup.health_sessions.clear(user_key)
+        _send(api, event, attach_quick_reply([TextMessage(text=to_line_text(
+            premium_checkup.evaluate_health(checked)))]))
+        return
+
+    if action == "family_menu":
+        if _require_consent(api, event, user_key, "家庭保單"):
+            _send_family_overview(api, event, user_key)
+        return
+
+    if action == "family_assign_start":
+        if _require_consent(api, event, user_key, "家庭保單"):
+            _start_family_assign(api, event, user_key)
+        return
+
+    if action == "family_assign_policy":
+        if not _require_consent(api, event, user_key, "家庭保單"):
+            return
+        session = family_policies.sessions.get(user_key) or {}
+        policies = session.get("policies") or flywheel_db.user_policies(user_key)
+        try:
+            policy = policies[int(params.get("idx", ["-1"])[0])]
+        except (ValueError, IndexError):
+            _start_family_assign(api, event, user_key)
+            return
+        family_policies.sessions.start(
+            user_key, "assign_member", policies=policies, policy_id=policy.get("id"))
+        members = flywheel_db.household_members(user_key)
+        _send(api, event, [family_policies.build_assign_member_card(members)])
+        return
+
+    if action == "family_assign_member":
+        if not _require_consent(api, event, user_key, "家庭保單"):
+            return
+        session = family_policies.sessions.get(user_key) or {}
+        member_id = params.get("member_id", ["self"])[0]
+        family_policies.sessions.update(
+            user_key, state="assign_applicant",
+            member_id=None if member_id == "self" else member_id)
+        _send(api, event, [family_policies.build_assign_applicant_card()])
+        return
+
+    if action == "family_assign_applicant":
+        if not _require_consent(api, event, user_key, "家庭保單"):
+            return
+        session = family_policies.sessions.get(user_key) or {}
+        who = params.get("who", ["self"])[0]
+        members = flywheel_db.household_members(user_key)
+        member = next((m for m in members
+                       if m["id"] == session.get("member_id")), None)
+        applicant = {"self": "本人", "parent": "父母", "spouse": "配偶",
+                     "other": "其他家人"}.get(who)
+        if who == "insured":
+            applicant = member["name"] if member else "本人"
+        ok = flywheel_db.assign_policy_insured(
+            user_key, session.get("policy_id") or "",
+            session.get("member_id"), applicant_label=applicant or "本人")
+        family_policies.sessions.clear(user_key)
+        if not ok:
+            _send(api, event, [TextMessage(text="歸戶失敗，請輸入「指定保單歸戶」重試。")])
+            return
+        _send(api, event, [TextMessage(text="✅ 已完成保單歸戶，以下是更新後的家庭總覽：")])
+        _send_family_overview(api, event, user_key)
+        return
+
+    if action == "claim_pack_start":
+        if _require_consent(api, event, user_key, "理賠懶人包"):
+            claim_pack.sessions.start(user_key)
+            _send(api, event, [TextMessage(text=claim_pack.INTRO)])
         return
 
     if action == "start_preclaim":
@@ -1314,6 +1570,29 @@ def handle_image_message(api: MessagingApi, blob_api: MessagingApiBlob, event: M
 
     try:
         image_bytes = blob_api.get_message_content(message_id=event.message.id)
+    except Exception:
+        logger.exception("圖片下載失敗")
+        _send(api, event, [TextMessage(text="圖片讀取失敗，請再傳一次。")])
+        return
+
+    if claim_pack.sessions.get(user_key):
+        try:
+            diagnosis_text = claim_pack.parse_certificate_image(image_bytes)
+        except Exception:
+            logger.exception("診斷書辨識失敗")
+            _send(api, event, [TextMessage(text=(
+                "診斷書辨識失敗，請改用打字輸入診斷字眼"
+                "（例：膽囊切除手術、住院 3 天、自費 6 萬）。"))])
+            return
+        if not diagnosis_text:
+            _send(api, event, [TextMessage(text=(
+                "這張看起來不是診斷證明書。請傳診斷書照片，"
+                "或打字輸入診斷字眼。"))])
+            return
+        _send_claim_pack(api, event, user_key, diagnosis_text)
+        return
+
+    try:
         extraction = parse_policy_image(image_bytes)
     except Exception:
         logger.exception("保單圖片解析失敗")

@@ -527,6 +527,8 @@ class Database:
             if not user:
                 return []
             return [{
+                "id": p.id,
+                "insured_member_id": p.insured_member_id,
                 "insurer_name": p.insurer_name,
                 "product_name": p.product_name,
                 "product_category": p.product_category,
@@ -540,6 +542,76 @@ class Database:
                 "paid_up": bool((p.coverage_summary_json or {}).get("paid_up")),
             } for p in s.scalars(select(Policy).where(
                 Policy.owner_user_id == user.id))]
+
+    # ---------------------------------------------------------------- 家庭成員
+    def add_household_member(self, line_user_id: str, relation: str, name: str,
+                             birth_date, gender: Optional[str] = None,
+                             is_primary_earner: bool = False) -> Optional[dict]:
+        """新增家庭成員（家庭保單關係網）；DB 未啟用回 None。"""
+        if not self.enabled or not line_user_id:
+            return None
+        with self.Session() as s:
+            user = s.scalar(select(User).where(User.line_user_id == line_user_id))
+            if not user:
+                user = User(line_user_id=line_user_id)
+                s.add(user)
+                s.flush()
+            member = HouseholdMember(
+                owner_user_id=user.id, relation=relation, name=name,
+                birth_date=birth_date, gender=gender,
+                is_primary_earner=bool(is_primary_earner))
+            s.add(member)
+            s.commit()
+            return {"id": member.id, "relation": member.relation,
+                    "name": member.name, "birth_date": member.birth_date,
+                    "gender": member.gender,
+                    "is_primary_earner": member.is_primary_earner}
+
+    def household_members(self, line_user_id: str) -> List[dict]:
+        """使用者的家庭成員清單；DB 未啟用/無資料回空清單。"""
+        if not self.enabled or not line_user_id:
+            return []
+        with self.Session() as s:
+            user = s.scalar(select(User).where(User.line_user_id == line_user_id))
+            if not user:
+                return []
+            return [{"id": m.id, "relation": m.relation, "name": m.name,
+                     "birth_date": m.birth_date, "gender": m.gender,
+                     "is_primary_earner": bool(m.is_primary_earner)}
+                    for m in s.scalars(select(HouseholdMember).where(
+                        HouseholdMember.owner_user_id == user.id))]
+
+    def assign_policy_insured(self, line_user_id: str, policy_id: str,
+                              member_id: Optional[str],
+                              applicant_label: str = "本人") -> bool:
+        """保單歸戶：指定被保險人成員（None=本人）與要保人標記。
+
+        同保單號碼的多項保障一併指定；驗證保單與成員皆屬該用戶。
+        """
+        if not self.enabled or not line_user_id or not policy_id:
+            return False
+        with self.Session() as s:
+            user = s.scalar(select(User).where(User.line_user_id == line_user_id))
+            if not user:
+                return False
+            policy = s.get(Policy, policy_id)
+            if not policy or policy.owner_user_id != user.id:
+                return False
+            if member_id:
+                member = s.get(HouseholdMember, member_id)
+                if not member or member.owner_user_id != user.id:
+                    return False
+            siblings = list(s.scalars(select(Policy).where(
+                Policy.owner_user_id == user.id,
+                Policy.insurer_name == policy.insurer_name,
+                Policy.policy_number_masked == policy.policy_number_masked)))
+            for p in siblings or [policy]:
+                p.insured_member_id = member_id
+                cov = dict(p.coverage_summary_json or {})
+                cov["applicant_label"] = applicant_label
+                p.coverage_summary_json = cov
+            s.commit()
+            return True
 
     # ---------------------------------------------------------------- 顧問邀請碼
     def create_agent_invite(self, line_user_id: str, valid_days: int = 7) -> Optional[dict]:

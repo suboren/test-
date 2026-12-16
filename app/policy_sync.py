@@ -220,6 +220,11 @@ def sync_policy_rows(database, rows: List[dict],
                 },
             )
             if existing:
+                # 保留家庭歸戶的要保人標記，避免同步洗掉豁免檢查資料
+                old_applicant = (existing.coverage_summary_json or {}).get(
+                    "applicant_label")
+                if old_applicant:
+                    values["coverage_summary_json"]["applicant_label"] = old_applicant
                 for k, v in values.items():
                     setattr(existing, k, v)
                 result["updated"] += 1
