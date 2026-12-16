@@ -14,9 +14,9 @@ PREMIUM_INCOME_RATIO = 0.10                 # 年繳保費佔年收入參考上�
 MANY_POLICIES = 15                          # 保單張數過多、保障分散門檻
 
 BENCHMARK_TEXT = (
-    "一般參考基準（非保證）：醫療實支雜費常見需求 20～30 萬元；"
-    "癌症一次金常見 100～200 萬元；意外身故/失能常見 100～200 萬元；"
-    "壽險保額常見以年收入 5～10 倍估算家庭責任；"
+    "一般參考（不是保證）：醫療住院自費收據核銷常見需要 20～30 萬元；"
+    "癌症一次給一筆錢常見 100～200 萬元；意外身故/失能常見 100～200 萬元；"
+    "壽險常見以年收入 5～10 倍估算家人生活費；"
     "年繳保費佔年收入約一成以內。"
 )
 
@@ -30,10 +30,10 @@ def verdict(amount: float, benchmark: Tuple[int, int]) -> str:
     if amount <= 0:
         return "完全沒有固定保額紀錄，這是缺口"
     if amount < low:
-        return f"低於基準下限 {low / 10000:.0f} 萬元，明顯不足"
+        return f"低於至少要有的 {low / 10000:.0f} 萬元，明顯不足"
     if amount < high:
-        return f"落在基準 {low / 10000:.0f}～{high / 10000:.0f} 萬元區間，僅達下限"
-    return f"達到基準上限 {high / 10000:.0f} 萬元以上，相對充足"
+        return f"在 {low / 10000:.0f}～{high / 10000:.0f} 萬元之間，僅達下限"
+    return f"達到比較安心的 {high / 10000:.0f} 萬元以上，相對充足"
 
 
 def deficit_ratio(amount: float, benchmark: Tuple[int, int]) -> float:
@@ -52,7 +52,7 @@ def life_verdict(amount: float) -> str:
         multiple = amount / income
         if multiple < LIFE_INCOME_MULTIPLE[0]:
             return (f"以年收入 {income / 10000:.0f} 萬元計僅 {multiple:.1f} 倍，"
-                    f"低於 {LIFE_INCOME_MULTIPLE[0]} 倍下限，壽險額度偏低")
+                    f"低於至少要有的 {LIFE_INCOME_MULTIPLE[0]} 倍，壽險額度偏低")
     return "以年收入 100 萬元計達 5 倍以上，壽險額度相對充足"
 
 

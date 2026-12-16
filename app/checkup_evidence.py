@@ -62,17 +62,17 @@ def evidence_lines(category: str) -> List[str]:
 
 def gap_formula_line(category: str, amount: float,
                      benchmark: Tuple[int, int]) -> str:
-    """缺口算式：基準下限 - 現有保額 = 還差多少；達基準則寫已達。"""
+    """還差多少（算法）：至少要有 - 現有保額 = 還差多少。"""
     low, high = benchmark
     if amount < low:
         gap = low - amount
-        return (f"• 缺口算式：基準下限 {low:,.0f} 元 - 現有 {amount:,.0f} 元"
-                f" = 還差 {gap:,.0f} 元（補到基準上限 {high:,.0f} 元"
+        return (f"• 還差多少（算法）：至少要有 {low:,.0f} 元 - 現有 {amount:,.0f} 元"
+                f" = 還差 {gap:,.0f} 元（補到比較安心的 {high:,.0f} 元"
                 f"則差 {high - amount:,.0f} 元）")
     if amount < high:
-        return (f"• 缺口算式：已達基準下限 {low:,.0f} 元，"
-                f"距基準上限 {high:,.0f} 元還差 {high - amount:,.0f} 元")
-    return f"• 缺口算式：現有 {amount:,.0f} 元已達基準上限 {high:,.0f} 元，無缺口"
+        return (f"• 還差多少（算法）：已達至少要有的 {low:,.0f} 元，"
+                f"距比較安心的 {high:,.0f} 元還差 {high - amount:,.0f} 元")
+    return f"• 還差多少（算法）：現有 {amount:,.0f} 元已達比較安心的 {high:,.0f} 元，不缺"
 
 
 def life_years_line(amount: float) -> str:
@@ -85,8 +85,8 @@ def life_years_line(amount: float) -> str:
 
 def evidence_prompt_text() -> str:
     """給 AI prompt 的證據清單：要求引用時連來源一起寫。"""
-    parts = ["數據佐證（指出缺口額度時必須引用對應證據並標來源，"
-             "缺口金額寫算式：基準下限 - 現有保額 = 還差多少）："]
+    parts = ["數據佐證（指出還差多少時必須引用對應證據並標來源，"
+             "還差多少寫算法：至少要有的額度 - 現有保額 = 還差多少）："]
     for category, items in EVIDENCE.items():
         for figure, note, source in items:
             parts.append(f"- {category}：{figure}——{note}（{source}）")
@@ -95,7 +95,7 @@ def evidence_prompt_text() -> str:
 
 def all_evidence_text() -> str:
     """「為什麼需要這個額度」完整證據清單。"""
-    lines = ["📚 為什麼需要這個額度（數據佐證）"]
+    lines = ["📚 為什麼需要這個額度（數字依據）"]
     for category in EVIDENCE:
         lines.append(f"【{category}】")
         lines += evidence_lines(category)

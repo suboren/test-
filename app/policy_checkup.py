@@ -5,15 +5,13 @@ from google.genai import types
 
 from app.checkup_benchmarks import BENCHMARK_TEXT
 from app.checkup_evidence import evidence_prompt_text
+from app import plain_reply
 from app.config import GEMINI_MODEL, generate_content
 from app.policy_analytics import UserPolicySummary, format_user_summary_text
 
 logger = logging.getLogger(__name__)
 
-CHECKUP_DISCLAIMER = (
-    "※ 以上為依建檔數字與一般基準的判斷，僅供參考、非投保建議，"
-    "實際保障以各保單正本與條款為準。"
-)
+CHECKUP_DISCLAIMER = "※ 這是依建檔數字粗估，僅供參考；實際以保單條款為準。"
 
 CHECKUP_SYSTEM_INSTRUCTION = f"""
 你是直接講重點的保險健診助理。使用者不要模稜兩可的建議，要你講出客戶真正的問題。
@@ -34,8 +32,10 @@ CHECKUP_SYSTEM_INSTRUCTION = f"""
    也不要把「沒有紀錄」寫成「可能有保障」。
 5. 不得捏造未出現的保單、保額、保費或理賠條件；沒有收入資料時，
    用具體情境算術判斷（如「以年收入 60 萬計僅 X 倍」），不要只說無法判斷。
-6. 回覆顯示於 LINE，不支援 Markdown：不用 **粗體**、# 標題或表格；
-   段落標題用【】，條列用「•」或數字。繁體中文，全文約 600 字以內。
+6. 回覆顯示於 LINE，先給白話短結論：全文 5 行以內、300 字以內，
+   每點一行、圖示開頭；不要用術語（風險轉嫁、配置、門檻、基準下限），
+   改說「出事時不用自己全付、這樣分錢、大概需要多少、至少要有」。
+   完整數字依據使用者點「看為什麼」才展開，這裡不要整段貼上。
 7. 免責聲明只放在最後一行，不要在結論中稀釋判斷：
    「{CHECKUP_DISCLAIMER}」
 """
@@ -67,10 +67,11 @@ def generate_policy_checkup_guide(summary: UserPolicySummary) -> str:
 【結構化統計明細】
 {_serialize_summary_for_prompt(summary)}
 
-輸出格式：
-【真正的問題（依嚴重度）】列前 3 個，每點：問題 → 數字證據（引用實際保額/保費/張數/佔比）
-→ 對照基準的明確判斷 → 影響 → 具體下一步（補什麼類型、約多少額度，或先查什麼）。
-【資料缺口】直接列缺什麼資料、為什麼影響判斷、傳什麼給 Bot 能補；沒有缺口就寫「無」。
+輸出格式（白話短結論，5 行以內）：
+🛡️ 先看結論
+🔴 真正的問題第 1 個 + 還差多少 + 下一步
+🟡 真正的問題第 2 個 + 還差多少 + 下一步
+👇 點「看為什麼」看數字依據，點「看詳細說明」看完整算法。
 最後一行放免責聲明。"""
 
     response = generate_content(
@@ -84,6 +85,7 @@ def generate_policy_checkup_guide(summary: UserPolicySummary) -> str:
     text = (response.text or "").strip()
     if not text:
         return "目前無法產生保單健診判斷，請稍後再試。"
+    text = plain_reply.short_text(text, max_lines=6)
     if CHECKUP_DISCLAIMER not in text:
         text += "\n" + CHECKUP_DISCLAIMER
-    return text
+    return plain_reply.dedupe_lines(text)

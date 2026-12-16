@@ -23,6 +23,7 @@ from urllib.parse import urlencode
 from linebot.v3.messaging import FlexContainer, FlexMessage
 
 from app import checkup_benchmarks as bench
+from app import plain_reply
 from app.policy_sync import parse_amount, parse_date
 from app.preclaim_calc import fmt_money, mask_policy_number
 
@@ -273,7 +274,7 @@ def format_overview_text(members: List[Dict[str, Any]],
         if person.gaps:
             lines.append("  ⚠️ 缺口：" + "；".join(person.gaps))
         else:
-            lines.append("  ✅ 主要類別達參考基準下限")
+            lines.append("  ✅ 主要保障都達到至少要有的額度")
         lines.append("")
     if risks:
         lines.append("🛡️ 要保人豁免缺口檢查（要保人 ≠ 被保險人）：")
@@ -287,7 +288,35 @@ def format_overview_text(members: List[Dict[str, Any]],
     elif members:
         lines.append("🛡️ 要保人豁免檢查：未發現要保人≠被保險人且無豁免附約的保單。")
     lines += ["", bench.BENCHMARK_TEXT, "", DISCLAIMER]
-    return "\n".join(lines)
+    return plain_reply.plainify(plain_reply.dedupe_lines("\n".join(lines)))
+
+
+def short_overview_text(members: List[Dict[str, Any]],
+                        policies: List[Dict[str, Any]]) -> str:
+    """第一層短結論：誰缺什麼、豁免風險幾張。"""
+    persons = build_overview(members, policies)
+    risks = waiver_risks(members, policies)
+    lines = ["👨‍👩‍👧 先看結論"]
+    if not members:
+        lines.append("📋 還沒新增家人，先點「新增家人」。")
+    for person in persons[:4]:
+        if person.gaps:
+            lines.append(f"🟡 {person.label}：有 {len(person.gaps)} 項保障偏少。")
+        else:
+            lines.append(f"🟢 {person.label}：主要保障都夠了。")
+    if risks:
+        lines.append(f"🔴 有 {len(risks)} 張保單要注意：繳費的人出事，"
+                     "保單可能停掉。")
+        lines.append("👉 考慮加「繳費的人出事不用再繳費」的保障。")
+    elif members:
+        lines.append("🟢 沒發現繳費的人不同、又沒加保護的保單。")
+    lines.append("👇 點「看詳細說明」看每個人金額。")
+    return plain_reply.short_text("\n".join(lines), max_lines=7)
+
+
+def detail_overview_text(members: List[Dict[str, Any]],
+                         policies: List[Dict[str, Any]]) -> str:
+    return format_overview_text(members, policies)
 
 
 # ---------------------------------------------------------------- 歸戶 session
@@ -366,11 +395,11 @@ def build_family_card(members: List[Dict[str, Any]],
         if person.gaps:
             body.append({"type": "text", "wrap": True, "size": "xs",
                          "color": "#9B2C2C",
-                         "text": f"⚠️ 缺口 {len(person.gaps)} 項（詳見下方文字）"})
+                         "text": f"🟡 有 {len(person.gaps)} 項保障偏少（點看詳細說明）"})
     if risks:
         body.append({"type": "text", "wrap": True, "size": "sm", "weight": "bold",
                      "color": "#9B2C2C", "margin": "md",
-                     "text": f"🛡️ 豁免缺口 {len(risks)} 張保單，建議加保要保人豁免附約"})
+                     "text": f"🔴 {len(risks)} 張保單要注意：繳費的人出事，保單可能停掉"})
     bubble = {
         "type": "bubble", "size": "mega",
         "header": {"type": "box", "layout": "vertical", "backgroundColor": "#285E61",
@@ -382,7 +411,8 @@ def build_family_card(members: List[Dict[str, Any]],
                      {"type": "text", "wrap": True, "size": "sm",
                       "text": "尚未新增家庭成員。"}]},
         "footer": {"type": "box", "layout": "vertical", "spacing": "sm",
-                   "paddingAll": "12px", "contents": [
+                   "paddingAll": "12px", "contents":
+                       plain_reply.detail_buttons("family", has_reason=False) + [
                        _message_button("➕ 新增家人", "新增家人"),
                        _postback_button("🗂️ 指定保單歸戶", "family_assign_start",
                                         "指定保單歸戶", primary=True),

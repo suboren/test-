@@ -9,6 +9,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
+from app import plain_reply
+
 # 追問試算額度的說法（預審流程內外都攔截，不得落入條款問答）
 AMOUNT_QUESTION_RE = re.compile(
     r"(試算|可以賠|能賠|可賠|賠多少|理賠多少|賠付多少|給付多少|"
@@ -24,9 +26,9 @@ MEDICAL_WORDS = ("醫療", "住院", "健康", "看護", "長照")
 LIFE_WORDS = ("壽險", "終身壽", "定期壽", "還本", "增額", "利率變動", "年金", "儲蓄")
 
 NOTES = [
-    "等待期/既往症/除外責任：投保後等待期內或除外事項不給付，實際依各保單條款。",
-    "實支實付需醫療費用收據與明細；多張實支保單注意正本/副本受理規定，同一費用不得重複申請超過實際支出。",
-    "手術定額依各保單手術表比例給付，上限不等于實際給付；癌症/意外定額需符合條款定義。",
+    "買了之後要等多久才開始賠、投保前就有的病、不賠的情況，依各保單條款。",
+    "住院自費收據核銷要附收據與明細；多張保單注意收據原件或影本規定，同一筆費用不能重複領超過實際支出。",
+    "手術固定金額依手術表比例給付，最高額度不等於實際領到的錢；癌症/意外固定金額要符合條款定義。",
 ]
 
 
@@ -269,20 +271,60 @@ def format_calc_text(calc: PreclaimCalc) -> str:
             "請先傳「保單首頁」或「保障明細表」照片給我建檔，或輸入「同步保單」更新資料，"
             "我就能依你的實支限額、日額、手術定額直接試算，不會用條款段落猜金額。"
         )
-    lines = [f"🧮 依你現有保額試算（情境：{calc.scenario}）", "", "📋 相關保單與額度："]
+    lines = [f"📖 詳細說明（情境：{calc.scenario}）", "", "📋 相關保單與額度："]
     lines += [f"• {item.label()}" for item in calc.items]
     lines += ["", "🧾 試算："]
     lines += [f"• {line}" for line in calc.lines]
-    lines.append(f"\n✅ 估可申請合計：{calc.estimate_text}")
+    lines.append(f"\n✅ 大概可申請合計：{calc.estimate_text}")
     if calc.self_pay is not None and calc.estimate_total is not None:
         gap = max(calc.self_pay - calc.estimate_total, 0)
         lines.append(
-            f"💸 自付缺口：自費 {fmt_money(calc.self_pay)} − 估可申請 "
+            f"💸 自己還要付：自費 {fmt_money(calc.self_pay)} − 大概可申請 "
             f"{fmt_money(calc.estimate_total)} = {fmt_money(gap)}")
     if calc.missing:
         lines.append(f"⚠️ 還缺：{'、'.join(dict.fromkeys(calc.missing))}，補上後可算得更準。")
-    lines += ["", "📌 注意事項："] + [f"• {n}" for n in NOTES]
-    return "\n".join(lines)
+    lines += ["", "📌 要注意："] + [f"• {n}" for n in NOTES]
+    return plain_reply.plainify(plain_reply.dedupe_lines("\n".join(lines)))
+
+
+def short_calc_text(calc: PreclaimCalc) -> str:
+    """第一層短結論：大概可申請多少、自己還要付多少。"""
+    if not calc.items:
+        return plain_reply.short_text(
+            "🧮 先看結論：還不能試算\n"
+            "🔴 查不到相關保單額度。\n"
+            "👉 先傳保單照片建檔，或輸入「同步保單」。")
+    lines = ["🧮 先看結論",
+             f"✅ 大概可申請：{calc.estimate_text}"]
+    if calc.self_pay is not None and calc.estimate_total is not None:
+        gap = max(calc.self_pay - calc.estimate_total, 0)
+        light = "🟢" if gap == 0 else "🟡" if gap <= calc.self_pay * 0.5 else "🔴"
+        lines.append(f"{light} 自己還要付約 {fmt_money(gap)}"
+                     f"（自費 {fmt_money(calc.self_pay)}）")
+    if calc.missing:
+        lines.append(f"⚠️ 還缺：{'、'.join(dict.fromkeys(calc.missing))}")
+    lines.append("👇 點「看為什麼」看算法，點「看詳細說明」看保單清單。")
+    return plain_reply.short_text("\n".join(lines))
+
+
+def reason_calc_text(calc: PreclaimCalc) -> str:
+    """第二層：算法與注意事項（不列全部保單）。"""
+    if not calc.items:
+        return format_calc_text(calc)
+    lines = ["🤔 為什麼是這個金額", "🧾 算法："]
+    lines += [f"• {line}" for line in calc.lines]
+    lines.append(f"✅ 大概可申請合計：{calc.estimate_text}")
+    if calc.self_pay is not None and calc.estimate_total is not None:
+        gap = max(calc.self_pay - calc.estimate_total, 0)
+        lines.append(f"💸 自己還要付：自費 {fmt_money(calc.self_pay)} − "
+                     f"大概可申請 {fmt_money(calc.estimate_total)} = {fmt_money(gap)}")
+    lines += ["", "📌 要注意："] + [f"• {n}" for n in NOTES]
+    return plain_reply.plainify(plain_reply.dedupe_lines("\n".join(lines)))
+
+
+def detail_calc_text(calc: PreclaimCalc) -> str:
+    """第三層：相關保單清單 + 完整算法。"""
+    return format_calc_text(calc)
 
 
 def coverage_prompt_text(calc: PreclaimCalc) -> str:

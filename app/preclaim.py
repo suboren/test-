@@ -12,31 +12,30 @@ from typing import Dict, Optional
 
 from linebot.v3.messaging import FlexContainer, FlexMessage
 
-from app import config
+from app import config, plain_reply
 
 logger = logging.getLogger(__name__)
 
 SESSION_TTL_SECONDS = 30 * 60
-TRIGGER_KEYWORDS = ("理賠預審", "手術理賠", "住院預審", "就醫前預審")
+TRIGGER_KEYWORDS = ("理賠協助", "理賠預審", "理賠懶人包", "理賠申請懶人包",
+                    "手術理賠", "住院預審", "就醫前預審")
 SCENARIOS = ["住院＋手術", "門診手術/處置", "自費醫材/新式療法", "其他疾病/意外"]
 
 DISCLAIMER = (
-    "⚠️ 重要提醒與免責聲明\n"
-    "1. 本預審結果係依您提供的資訊與既有條款摘要進行初步試算與重點提示，非正式理賠核定；"
-    "實際理賠金額與准駁，仍須依保險公司收到完整文件後的保單條款約定、等待期/既往症/除外責任規定及核保/理賠審核結果為準。\n"
-    "2. 診斷證明書內容應由主治醫師依實際醫療專業與病情據實開立，切勿要求開立不實內容。"
+    "⚠️ 這是先粗估，不是正式理賠結果。"
+    "實際賠多少，要看保險公司收到文件後依條款審核。"
+    "診斷書請醫師照實際病情寫，不要要求寫不實內容。"
 )
 
 INTRO = (
-    "醫療理賠最怕「術後才發現條款不符」或「診斷書少寫關鍵字」。\n"
-    "就醫前先讓我幫您做理賠預審＋診斷書重點提醒吧！\n\n"
-    "請先告訴我您預計的就醫情境（可點選下方按鈕或直接用文字描述）："
+    "🏥 理賠協助：先估大概可申請多少，再給你文件清單。\n"
+    "👉 點就醫情境，或直接打診斷字眼（例：膽囊切除、住院 3 天、自費 6 萬）。"
 )
 
 GENERIC_POINTS = [
-    "雜費/自費限額：實支實付醫療雜費額度為主要給付來源，需留意單次或同次住院限額上限。",
-    "手術認定：需確認該手術是否列於保單手術表或符合「住院/門診手術」條款定義。",
-    "單據規定：若有多張保單，請先確認各家對「收據正本／副本」之受理規定。",
+    "住院自費收據最多賠多少，要看你的額度上限。",
+    "手術名稱要和保單手術表對得上。",
+    "多張保單先確認收據要原件還是影本。",
 ]
 
 
@@ -100,10 +99,10 @@ def build_scenario_card() -> FlexMessage:
                 style="primary" if i == 0 else "secondary", color="#1F618D" if i == 0 else None)
         for i, s in enumerate(SCENARIOS)
     ]
-    return _flex("就醫前理賠預審：選擇情境", {
+    return _flex("理賠協助：選擇情境", {
         "type": "bubble", "size": "mega",
         "header": {"type": "box", "layout": "vertical", "backgroundColor": "#1B4F72", "paddingAll": "16px",
-                   "contents": [_text("就醫前 AI 理賠預審", color="#FFFFFF", weight="bold", size="lg")]},
+                   "contents": [_text("🏥 理賠協助", color="#FFFFFF", weight="bold", size="lg")]},
         "body": {"type": "box", "layout": "vertical", "spacing": "sm", "paddingAll": "16px",
                  "contents": [_text("請選擇就醫情境", weight="bold", size="sm", color="#2C3E50")] + buttons},
     })
@@ -141,7 +140,7 @@ def estimate_with_ai(scenario: str, detail: str, policy_summary: str = "",
             prompt, config=types.GenerateContentConfig(
                 temperature=0.2, response_mime_type="application/json"))
         data = json.loads(resp.text)
-        points = [str(p)[:120] for p in data.get("points", [])][:4] or GENERIC_POINTS
+        points = [plain_reply.plainify(str(p))[:60] for p in data.get("points", [])][:3] or GENERIC_POINTS
         return {"procedure": str(data.get("procedure") or detail[:40])[:60],
                 # 金額以規則試算為準，AI 不得改數字
                 "estimate": (rule_estimate or str(data.get("estimate") or fallback["estimate"]))[:60],
@@ -157,24 +156,25 @@ def build_estimate_card(scenario: str, detail: str, est: dict) -> FlexMessage:
         "type": "bubble", "size": "mega",
         "header": {"type": "box", "layout": "vertical", "backgroundColor": "#1B4F72", "paddingAll": "16px",
                    "contents": [
-                       _text("就醫前 AI 理賠預審報告", color="#FFFFFF", weight="bold", size="lg"),
+                       _text("🏥 理賠協助：先看結論", color="#FFFFFF", weight="bold", size="lg"),
                        _text(f"情境：{scenario}・{est['procedure']}", color="#D6EAF8", size="xs", margin="xs"),
                    ]},
         "body": {"type": "box", "layout": "vertical", "spacing": "md", "paddingAll": "16px", "contents": [
             {"type": "box", "layout": "vertical", "backgroundColor": "#F4F8FB", "cornerRadius": "8px",
              "paddingAll": "12px", "contents": [
-                 _text("初步預估可申請區間（僅供參考）", size="xs", color="#5D6D7E"),
+                 _text("✅ 大概可申請（粗估）", size="sm", weight="bold", color="#5D6D7E"),
                  _text(est["estimate"], size="xl", weight="bold", color="#1F618D", margin="xs"),
              ]},
-            _text("條款與審核重點提示", weight="bold", size="sm", color="#2C3E50"),
+            _text("📌 要注意", weight="bold", size="sm", color="#2C3E50"),
             {"type": "box", "layout": "vertical", "spacing": "sm", "contents": points},
         ]},
-        "footer": {"type": "box", "layout": "vertical", "spacing": "sm", "paddingAll": "12px", "contents": [
+        "footer": {"type": "box", "layout": "vertical", "spacing": "sm", "paddingAll": "12px", "contents":
+            plain_reply.detail_buttons("claim_assist") + [
             _button("查看醫師診斷書重點翻譯",
                     {"type": "message", "label": "查看醫師診斷書重點翻譯", "text": "查看診斷書重點翻譯"},
                     style="primary", color="#1F618D"),
             _button("請顧問協助核對條款",
-                    {"type": "postback", "label": "請顧問協助核對條款", "data": "action=ask_agent_preclaim"}),
+                    {"type": "postback", "label": "👨‍💼 找顧問協助", "data": "action=ask_agent_preclaim"}),
         ]},
     })
 

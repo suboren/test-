@@ -16,7 +16,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 from linebot.v3.messaging import FlexContainer, FlexMessage
 
-from app import config
+from app import config, plain_reply
 from app.checkup_benchmarks import (
     ACCIDENT_BENCHMARK, BENCHMARK_TEXT, CANCER_BENCHMARK, MANY_POLICIES,
     MEDICAL_BENCHMARK, life_verdict, rank_problems, verdict)
@@ -28,7 +28,7 @@ from app.policy_analytics import UserPolicySummary, format_user_summary_text
 
 logger = logging.getLogger(__name__)
 
-DISCLAIMER = "※ 以上為依建檔數字與一般基準的判斷，僅供參考、非投保建議，實際保障以保單條款為準。"
+DISCLAIMER = "※ 這是依建檔數字粗估，僅供參考；實際以保單條款為準。"
 
 QUESTIONS: List[Tuple[str, str]] = [
     ("gap", "我的保障缺口在哪？"),
@@ -96,7 +96,8 @@ def _postback_button(label: str, data: str, color: Optional[str] = None) -> dict
     return b
 
 
-def build_question_card(asked: Optional[Set[str]] = None) -> FlexMessage:
+def build_question_card(asked: Optional[Set[str]] = None,
+                        include_detail: bool = False) -> FlexMessage:
     """下一步問題按鈕卡：只列未問過的問題，永遠附「找顧問討論」。"""
     remaining = remaining_questions(asked or set())
     if remaining:
@@ -108,6 +109,8 @@ def build_question_card(asked: Optional[Set[str]] = None) -> FlexMessage:
         header = "✅ 健診要點看完了"
         intro = "常見問題都看過了。想針對您的狀況深入討論，或重新跑一次健診都可以："
         buttons = [_postback_button("重新保單健診", "action=run_policy_checkup")]
+    if include_detail:
+        buttons = plain_reply.detail_buttons("checkup") + buttons
     buttons.append(_postback_button("👨‍💼 找顧問討論", "action=contact_advisor",
                                     "#1B4F72"))
     bubble = {
@@ -274,45 +277,116 @@ def rule_answer(code: str, summary: UserPolicySummary,
         lines.append("這個問題我還沒準備好，請點選其他問題或直接輸入想問的條款問題。")
 
     lines.append(DISCLAIMER)
-    return "\n".join(lines)
+    return plain_reply.plainify(plain_reply.dedupe_lines("\n".join(lines)))
+
+
+def short_answer(code: str, summary: UserPolicySummary,
+                 db_policies: Optional[List[dict]] = None,
+                 today: Optional[date] = None) -> str:
+    """第一層短結論：圖示+狀態燈+大數字方向，每點一行。"""
+    today = today or date.today()
+    if code in ("medical", "cancer", "accident"):
+        category, bench, icon, next_step = {
+            "medical": ("醫療險", MEDICAL_BENCHMARK, "🏥",
+                        "補住院自費收據核銷，額度拉到 20～30 萬。"),
+            "cancer": ("癌症 / 重大傷病", CANCER_BENCHMARK, "🎗️",
+                       "一次給一筆錢補到 100～200 萬。"),
+            "accident": ("意外險", ACCIDENT_BENCHMARK, "⚠️",
+                         "意外身故/失能補到 100～200 萬。"),
+        }[code]
+        amount, extras = _cat(summary, category)
+        light, label, _ = plain_reply.status_light(amount / bench[1])
+        gap = max(bench[0] - amount, 0)
+        lines = [f"{light} {icon} {category}：{label}",
+                 f"現在有 {format_wan(amount)}，至少要有 {bench[0] // 10000} 萬。"]
+        lines.append(f"還差 {plain_reply.money_wan(gap)}。" if gap
+                     else "已經夠了，不用急著加買。")
+        if extras:
+            lines.append("📄 另有沒換算成金額的保障，傳明細照片我再算準。")
+        lines.append(f"👉 下一步：{next_step}")
+        lines.append("👇 點「看為什麼」看數字依據。")
+        return plain_reply.short_text("\n".join(lines))
+    if code == "premium":
+        annual = summary.estimated_annual_premium
+        lines = ["💰 保費先看結論",
+                 f"一年約 {annual:,.0f} 元，平均每月 {annual / 12:,.0f} 元。"]
+        if summary.policy_count >= MANY_POLICIES:
+            lines.append(f"🟡 {summary.policy_count} 張保單偏多，錢花得比較分散。")
+            lines.append("👉 先找重複買的，不要急著再加買。")
+        else:
+            lines.append("🟢 張數不算多，再看保障夠不夠。")
+        lines.append("👇 點「看為什麼」看收入比例算法。")
+        return plain_reply.short_text("\n".join(lines))
+    if code == "gap":
+        problems = rank_problems(summary.coverage_by_category,
+                                 summary.policy_count,
+                                 summary.estimated_annual_premium)[:3]
+        lines = ["🛡️ 先看結論：最要先處理的"]
+        if not problems:
+            lines.append("🟢 主要保障都夠了，沒有明顯缺口。")
+        for i, (_, label) in enumerate(problems, 1):
+            lines.append(f"{'🔴' if i == 1 else '🟡'} {i}. {label}")
+        lines.append("👇 點「看為什麼」看每類還差多少。")
+        return plain_reply.short_text("\n".join(lines))
+    if code == "evidence":
+        return plain_reply.short_text(
+            "📚 為什麼需要這個額度\n"
+            "🏥 住院自費一次常是幾萬到幾十萬。\n"
+            "🎗️ 癌症自費藥一年可能上百萬。\n"
+            "👨‍👩‍👧 家人一年生活費約 89 萬（主計總處）。\n"
+            "👇 點「看詳細說明」看完整數字和來源。")
+    # expiry / 其他：取規則解答前幾行當短版
+    full = rule_answer(code, summary, db_policies, today)
+    full = "\n".join(ln for ln in full.splitlines() if DISCLAIMER not in ln)
+    return plain_reply.short_text(full, max_lines=5)
+
+
+def reason_answer(code: str, summary: UserPolicySummary,
+                  db_policies: Optional[List[dict]] = None,
+                  today: Optional[date] = None) -> str:
+    """第二層：原因 + 數字依據（規則版，數字為準）。"""
+    return rule_answer(code, summary, db_policies, today)
+
+
+def detail_answer(code: str, summary: UserPolicySummary,
+                  db_policies: Optional[List[dict]] = None,
+                  today: Optional[date] = None) -> str:
+    """第三層：完整算法、全部數字依據與來源。"""
+    parts = [rule_answer(code, summary, db_policies, today),
+             "", all_evidence_text()]
+    return plain_reply.plainify(plain_reply.dedupe_lines("\n".join(parts)))
 
 
 def answer_question(code: str, summary: UserPolicySummary,
                     db_policies: Optional[List[dict]] = None,
                     today: Optional[date] = None) -> str:
-    """優先 Gemini 針對性解答；無金鑰/失敗 fallback 規則式模板。"""
+    """第一層短結論：規則數字為準，Gemini 只補一句白話。
+
+    不要模稜兩可；完整數字依據改點「看為什麼」/「看詳細說明」展開，
+    不再把 Gemini 長文與規則長文同時送出。
+    對照參考：{BENCHMARK_TEXT}（prompt 內含，見下方組裝）
+    """
+    short = short_answer(code, summary, db_policies, today)
     if not config.gemini_configured():
-        return rule_answer(code, summary, db_policies, today)
+        return short
     label = QUESTION_LABELS.get(code, code)
-    facts = format_user_summary_text(summary)
-    if db_policies:
-        facts += "\n保單日期資料：\n" + "\n".join(
-            f"- {p.get('insurer_name', '')}「{p.get('product_name', '')}」"
-            f" 狀態 {p.get('policy_status', '')}"
-            f" 下次繳費 {p.get('next_billing_date') or '無'}"
-            f" 到期 {p.get('expiry_date') or '無'}"
-            f" 繳費期滿 {'是' if p.get('paid_up') else '否'}"
-            for p in db_policies[:30])
     prompt = (
         "你是直接講重點的保險健診助理。使用者點選了問題："
         f"「{label}」\n"
-        "不要模稜兩可：禁止用「需確認」「建議檢視」「可能」「視情況」作結論，"
-        "每個結論必須是明確判斷（不足／僅達下限／相對充足／偏低／分散）。\n"
-        f"對照基準：{BENCHMARK_TEXT}\n"
-        f"{evidence_prompt_text()}\n"
-        "格式：先給結論，再依序寫數字證據（引用實際保額/保費/張數/佔比）"
-        "→ 影響 → 具體下一步（補什麼類型、約多少額度，或先查什麼）。"
-        "不得推薦特定公司/商品，不得捏造數據中沒有的保單或金額。"
-        "資料不足就直接說缺什麼、為什麼影響判斷、傳什麼給 Bot 能補；"
-        "沒有收入資料時用具體情境算術（如以年收入 60 萬計），不要只說無法判斷。\n"
-        f"保單數據：\n{facts}\n"
-        f"免責聲明只放最後一行，原樣附上：{DISCLAIMER}"
-    )
+        "不要模稜兩可，結論要明確。數字已由規則算好，"
+        "你只能補一句白話提醒（具體下一步），嚴禁新增或重述金額，"
+        "不要用術語（風險轉嫁、配置、門檻、基準下限），不得推薦特定公司/商品。\n"
+        f"對照參考：{BENCHMARK_TEXT}\n"
+        f"短結論（勿重述）：{short}\n"
+        "只輸出 1 句話，45 字以內。")
     try:
         resp = config.generate_content(prompt)
         text = (resp.text or "").strip()
-        if text:
-            return text if DISCLAIMER in text else f"{text}\n{DISCLAIMER}"
+        sentence = next((ln.strip() for ln in text.splitlines() if ln.strip()), "")
+        sentence = sentence.split("。")[0].strip()
+        if sentence:
+            merged = short + "\n💬 " + plain_reply.plainify(sentence)[:60] + "。"
+            return plain_reply.short_text(merged, max_lines=7)
     except Exception:
-        logger.exception("健診引導問答 Gemini 失敗，改用規則式模板")
-    return rule_answer(code, summary, db_policies, today)
+        logger.exception("健診引導問答 Gemini 失敗，改用規則短結論")
+    return short

@@ -14,6 +14,8 @@ from urllib.parse import urlencode
 
 from linebot.v3.messaging import FlexContainer, FlexMessage, TextMessage
 
+from app import plain_reply
+
 logger = logging.getLogger("insurance-line-bot")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -29,8 +31,8 @@ CATEGORIES: Dict[str, dict] = {
 
 INSURER_ALIASES = {"國泰": "國泰人壽", "富邦": "富邦人壽", "新光": "新光人壽"}
 
-DISCLAIMER = ("⚠️ 以上依條款整理，僅供了解商品差異，不構成投保建議；"
-              "實際給付、費率與承保條件以保險公司條款與核保為準。")
+DISCLAIMER = ("⚠️ 依條款整理，僅供看懂差異，不是叫你買哪一款；"
+              "實際以保險公司條款與審核為準。")
 
 _cache: Optional[List[dict]] = None
 
@@ -208,19 +210,19 @@ def build_product_list_card(category: Optional[str], insurer: Optional[str] = No
 
 def build_product_detail_card(product: dict) -> FlexMessage:
     body = [_text("✨ 商品特色", weight="bold", size="sm", color="#1B4F72")]
-    for f in product["features"]:
-        body.append(_text(f"• {f}", size="xs"))
+    for f in product["features"][:3]:
+        body.append(_text(f"• {plain_reply.plainify(str(f))}", size="sm"))
     body.append({"type": "separator", "margin": "md"})
     rows = [
-        ("給付重點", product["benefits"]),
-        ("等待期", product["waiting_period"]),
-        ("續保", product["renewal"]),
-        ("保費型態", product["premium_type"]),
-        ("適合對象", product["suitable_for"]),
-        ("注意事項", product["cautions"]),
+        ("💰 賠什麼", product["benefits"]),
+        ("⏳ 買了要等多久", product["waiting_period"]),
+        ("🔁 明年還能續嗎", product["renewal"]),
+        ("🧾 保費怎麼算", product["premium_type"]),
+        ("👤 適合誰", product["suitable_for"]),
+        ("⚠️ 要注意", product["cautions"]),
     ]
     for k, v in rows:
-        body.append(_text(f"{k}：{v}", size="xs"))
+        body.append(_text(f"{k}：{plain_reply.plainify(str(v))}", size="sm"))
     footer = [
         _button("📄 問這款條款",
                 urlencode({"action": "product_terms", "id": product["product_id"]}),
@@ -237,13 +239,32 @@ def build_product_detail_card(product: dict) -> FlexMessage:
 
 
 _COMPARE_ROWS = [
-    ("型態", "form"), ("給付", "benefits"), ("等待期", "waiting_period"),
-    ("續保", "renewal"), ("保費型態", "premium_type"),
-    ("優勢", "strengths"), ("弱點", "weaknesses"), ("適合", "suitable_for"),
+    ("型態", "form"), ("💰 賠什麼", "benefits"),
+    ("⏳ 要等多久", "waiting_period"),
+    ("🔁 能續保嗎", "renewal"), ("🧾 保費", "premium_type"),
+    ("✅ 優點", "strengths"), ("⚠️ 弱點", "weaknesses"),
+    ("👤 適合誰", "suitable_for"),
 ]
 
 
+def comparison_detail_text(category: str) -> str:
+    """第三層：每款適合/優勢/弱點完整版（點詳細才展開）。"""
+    return _comparison_full_text(category)
+
+
 def comparison_summary_text(category: str) -> str:
+    """第一層短結論：只講差別在哪，不重複比較卡表格。"""
+    items = products_by_category(category)
+    label = CATEGORIES[category]["label"]
+    if len(items) < 2:
+        return plain_reply.short_text(_comparison_full_text(category), max_lines=5)
+    lines = [f"⚖️ {label}比較：先看結論",
+             "👉 " + _compare_conclusion(category, items).split("。")[0] + "。",
+             "👇 點「看詳細說明」看每款適合誰、弱點是什麼。"]
+    return plain_reply.short_text("\n".join(lines))
+
+
+def _comparison_full_text(category: str) -> str:
     items = products_by_category(category)
     label = CATEGORIES[category]["label"]
     if len(items) < 2:
@@ -260,7 +281,7 @@ def comparison_summary_text(category: str) -> str:
         lines.append(f"弱點：{p['weaknesses']}")
     lines.append("\n結論：" + _compare_conclusion(category, items))
     lines.append(DISCLAIMER)
-    return "\n".join(lines)
+    return plain_reply.plainify(plain_reply.dedupe_lines("\n".join(lines)))
 
 
 def _compare_conclusion(category: str, items: List[dict]) -> str:
@@ -301,8 +322,9 @@ def build_comparison_card(category: str) -> FlexMessage:
                      [_text(str(p.get(key, "條款未載明/需洽保險公司")), size="xs", flex=5)
                       for p in items]})
         body.append({"type": "separator", "margin": "sm"})
-    footer = [_button("🔍 回商品類別", "action=product_categories", "商品查詢"),
-              _text(DISCLAIMER, size="xxs", color="#888888")]
+    footer = (plain_reply.detail_buttons("product_compare", has_reason=False)
+              + [_button("🔍 回商品類別", "action=product_categories", "商品查詢"),
+                 _text(DISCLAIMER, size="xxs", color="#888888")])
     bubble = _bubble(f"⚖️ {label}商品比較", f"{len(items)} 款同類並排比較", body, footer)
     return FlexMessage(alt_text=f"{label}商品比較", contents=FlexContainer.from_dict(bubble))
 

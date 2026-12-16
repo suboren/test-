@@ -21,23 +21,20 @@ from linebot.v3.messaging import FlexContainer, FlexMessage
 
 from app import checkup_benchmarks as bench
 from app import checkup_evidence as evidence
-from app import config, product_catalog
+from app import config, plain_reply, product_catalog
 
 logger = logging.getLogger("insurance-line-bot")
 
 SESSION_TTL_SECONDS = 30 * 60
 TRIGGERS = ("保單規劃", "規劃保單", "保險規劃", "重新規劃")
 DISCLAIMER = (
-    "⚠️ 本規劃依您提供的條件與一般參考基準試算，僅供規劃討論，"
-    "不構成投保建議或保費報價；實際保費依年齡、性別、體況與核保結果為準，"
-    "投保前請由顧問依條款試算確認。"
+    "⚠️ 這是依你的條件粗估的方向，不是保費報價。"
+    "實際保費要看年齡、性別、身體狀況，投保前請顧問依條款試算。"
 )
 INTRO = (
-    "🧭 保單規劃：我會一步步問性別、年齡、年預算、家庭狀況與已有保障，"
-    "再依優先序分配預算並對應商品。\n"
-    "點選按鈕或直接打字都可以；回答只存在本次對話（30 分鐘），"
-    "規劃完成即清除，不會寫入資料庫。\n"
-    "中途想重來，輸入「重新規劃」即可。"
+    "🧭 保單規劃：點選回答 5 個問題就好。\n"
+    "我會告訴你先補什麼、預算怎麼分。\n"
+    "回答不保存，結束就清除；想重來輸入「重新規劃」。"
 )
 
 STEPS = [
@@ -67,10 +64,10 @@ EXISTING_LABELS = {"none": "無", "medical": "有醫療險", "life": "有壽險"
 
 # 規劃類別：code -> (標籤, 健診類別名, 商品類別 or None)
 CATEGORIES = {
-    "medical": ("醫療實支", "醫療險", "medical"),
-    "cancer": ("癌症一次金", "癌症 / 重大傷病", "cancer"),
+    "medical": ("醫療（住院自費收據核銷）", "醫療險", "medical"),
+    "cancer": ("癌症（一次給一筆錢）", "癌症 / 重大傷病", "cancer"),
     "accident": ("意外身故/失能", "意外險", None),
-    "life": ("壽險（家庭責任）", "壽險 / 儲蓄", None),
+    "life": ("壽險（家人生活費）", "壽險 / 儲蓄", None),
     "disability": ("失能/長照", None, None),
 }
 
@@ -314,18 +311,18 @@ def _existing_amounts(existing_answer: str,
 
 def _reason(code: str, gender: str, age: int, family: str) -> str:
     if code == "medical":
-        return "住院自費（病房差額、自費醫材）最常先發生，實支限額是第一道防線"
+        return "住院自費最常先發生，先把收據能賠的額度補好"
     if code == "cancer":
         extra = "女性癌症與醫療需求出現較早，" if gender == "female" else ""
-        return extra + "癌症自費藥物費用高，一次金先補收入中斷與治療費"
+        return extra + "癌症自費藥很貴，一次給一筆錢先擋治療費和沒收入的日子"
     if code == "accident":
-        return "意外保費相對低、槓桿高，身故/失能一次金補收入中斷"
+        return "意外險保費相對低，出大事時一次給一筆錢補生活費"
     if code == "life":
         return {"single": "單身先備喪葬與債務清償額度，不必買高",
                 "married": "配偶生活費需銜接，壽險額度要能撐數年支出",
                 "children": "子女教育與家庭支出靠壽險銜接，額度優先拉高",
                 "earner": "你是家庭收入來源，身故後家人支出全靠壽險銜接"}[family]
-    return "年齡漸長失能/長照風險上升，照護支出是長期現金流缺口"
+    return "年紀越大越可能需要長期照顧，照護費是長期支出"
 
 
 def build_plan(answers: dict,
@@ -403,7 +400,7 @@ def _wan(amount: float) -> str:
 
 
 def rule_explanation(plan: Plan) -> str:
-    lines = ["🧭 規劃說明（為什麼這樣配）"]
+    lines = ["📖 詳細說明（完整算法）"]
     gender_text = "女性" if plan.gender == "female" else "男性"
     lines.append(
         f"• 條件：{gender_text}、{age_label(plan.age)}（約 {plan.age} 歲）、"
@@ -426,22 +423,22 @@ def rule_explanation(plan: Plan) -> str:
 
     if plan.adequacy == "insufficient":
         lines.append(
-            f"• 預算判斷：年預算 {plan.budget:,} 元低於買足核心保障的參考門檻 "
+            f"• 預算夠不夠：年預算 {plan.budget:,} 元，低於大概需要的年預算 "
             f"{plan.required_budget:,} 元（約 {plan.budget_ratio * 100:.0f}%），"
             "不足以一次買足。先集中做前 "
             f"{len(plan.funded_items)} 項，其餘缺口明列如下，不要假裝已買足：")
     elif plan.adequacy == "tight":
         lines.append(
-            f"• 預算判斷：年預算 {plan.budget:,} 元接近參考門檻 "
+            f"• 預算夠不夠：年預算 {plan.budget:,} 元，接近大概需要的年預算 "
             f"{plan.required_budget:,} 元（約 {plan.budget_ratio * 100:.0f}%），"
-            "核心保障先買到基準下限附近，額度上限之後再補。")
+            "先買到至少要有的額度，比較安心的額度之後再補。")
     elif plan.adequacy == "sufficient":
         lines.append(
-            f"• 預算判斷：年預算 {plan.budget:,} 元達參考門檻 "
+            f"• 預算夠不夠：年預算 {plan.budget:,} 元，達到大概需要的年預算 "
             f"{plan.required_budget:,} 元，核心保障可一次規劃到位。")
     else:
         lines.append(
-            f"• 預算判斷：年預算 {plan.budget:,} 元高於參考門檻 "
+            f"• 預算夠不夠：年預算 {plan.budget:,} 元，高於大概需要的年預算 "
             f"{plan.required_budget:,} 元（約 {plan.budget_ratio * 100:.0f}%），"
             "保障買足後有餘，再考慮進階選項。")
 
@@ -472,32 +469,97 @@ def rule_explanation(plan: Plan) -> str:
     lines.append("• 保費提醒：以上是預算分配，不是保費報價；實際保費依年齡、性別、"
                  "體況與核保為準，請點「找顧問試算」由顧問依條款試算。")
     lines.append(DISCLAIMER)
-    return "\n".join(lines)
+    return plain_reply.plainify(plain_reply.dedupe_lines("\n".join(lines)))
+
+
+def short_explanation(plan: Plan, ai_sentence: str = "") -> str:
+    """第一層白話短結論：缺什麼、補多少、預算怎麼分（每點一行）。"""
+    lines = ["🧭 先看結論"]
+    funded = plan.funded_items
+    if funded:
+        first = funded[0]
+        lines.append(
+            f"{plain_reply.category_icon(first.code)} 先補{first.label}："
+            f"還差 {plain_reply.money_wan(first.gap)}，"
+            f"每年先分 {first.allocation:,} 元。")
+        rest = funded[1:3]
+        for item in rest:
+            lines.append(
+                f"{plain_reply.category_icon(item.code)} 再補{item.label}："
+                f"還差 {plain_reply.money_wan(item.gap)}，"
+                f"每年分 {item.allocation:,} 元。")
+    else:
+        lines.append("🟢 主要保障都夠了，這次不用再加買。")
+    if plan.deferred_items:
+        names = "、".join(i.label for i in plan.deferred_items[:2])
+        lines.append(f"⏭️ 預算先不夠，{names}之後再補。")
+    if ai_sentence:
+        lines.append("💬 " + ai_sentence.strip().lstrip("•・- "))
+    lines.append("👇 點「看為什麼」看原因，點「看詳細說明」看完整算法。")
+    return plain_reply.short_text("\n".join(lines))
+
+
+def reason_explanation(plan: Plan) -> str:
+    """第二層：為什麼這樣分（白話原因 + 數字依據，不重複短結論）。"""
+    lines = ["🤔 為什麼這樣分"]
+    gender_text = "女性" if plan.gender == "female" else "男性"
+    lines.append(f"👤 你的條件：{gender_text}、{age_label(plan.age)}、"
+                 f"{FAMILY_LABELS[plan.family]}、年預算 {plan.budget:,} 元。")
+    if plan.gender == "female":
+        lines.append("🎗️ 女性癌症和醫療需求常比較早出現，癌症先拉高。")
+    if plan.age >= 50:
+        lines.append("🏥 50 歲後保費變貴、也比較難買，醫療和癌症先買好。")
+    elif plan.age < 30:
+        lines.append("🌱 年輕時保費便宜，先把醫療、癌症、意外買夠。")
+    else:
+        lines.append("⏰ 保費會隨年齡變貴，醫療和癌症不要拖。")
+    if plan.used_filed_policies:
+        lines.append("📋 已扣掉你建檔保單的實際額度，只看還缺的部分。")
+    for item in plan.items:
+        if item.gap > 0:
+            light, label, _ = plain_reply.status_light(
+                item.existing / item.target if item.target else 0)
+            lines.append(f"{light} {item.label}：{label}。{item.reason}。")
+            cat_name = CATEGORIES[item.code][1]
+            if cat_name:
+                lines += evidence.evidence_lines(cat_name)[:1]
+    return plain_reply.plainify(plain_reply.dedupe_lines("\n".join(lines)))
+
+
+def detail_explanation(plan: Plan) -> str:
+    """第三層：完整算法與數字依據（點選才展開）。"""
+    return rule_explanation(plan)
 
 
 def explain_with_ai(plan: Plan) -> str:
-    """Gemini 只寫定性說明，不得改數字；失敗回規則式說明。"""
-    rule_text = rule_explanation(plan)
+    """第一層短結論：規則數字為準，Gemini 只補一句白話總結。
+
+    不再同時送 Gemini 長文 + 規則長文（使用者截圖的重複問題）；
+    完整算法改點「看詳細說明」展開。
+    """
     if not config.gemini_configured():
-        return rule_text
+        return short_explanation(plan)
     summary = "; ".join(
         f"{i.label}建議{_wan(i.target)}缺{_wan(i.gap)}分配{i.allocation}元"
         for i in plan.items)
     prompt = (
         "你是保險規劃說明助理。以下規劃數字已由規則引擎決定，"
-        "你只能用繁體中文說明為什麼這樣配（性別/年齡/家庭責任影響），"
-        "嚴禁新增、更改或重述任何金額、額度、比例數字，嚴禁推薦特定商品購買。\n"
+        "你只能用繁體中文白話補一句總結（為什麼先補這些），"
+        "嚴禁新增、更改或重述任何金額、額度、比例數字，嚴禁推薦特定商品購買，"
+        "不要用術語（風險轉嫁、配置、門檻、基準下限）。\n"
         f"條件：性別{plan.gender}、年齡{plan.age}、家庭{plan.family}、"
-        f"預算充足度{plan.adequacy}。規劃摘要（勿重述數字）：{summary}\n"
-        "輸出 3-5 點條列，每點一句話。")
+        f"預算夠不夠{plan.adequacy}。規劃摘要（勿重述數字）：{summary}\n"
+        "只輸出 1 句話，45 字以內。")
     try:
         response = config.generate_content(prompt)
         text = (getattr(response, "text", "") or "").strip()
-        if text:
-            return "🧭 規劃說明（為什麼這樣配）\n" + text + "\n\n" + rule_text
+        sentence = next((ln.strip() for ln in text.splitlines() if ln.strip()), "")
+        sentence = re.split(r"(?<=[。！？])", sentence)[0].strip()
+        if sentence:
+            return short_explanation(plan, plain_reply.plainify(sentence)[:60])
     except Exception:
-        logger.exception("規劃 Gemini 說明失敗，改用規則式說明")
-    return rule_text
+        logger.exception("規劃 Gemini 說明失敗，改用規則短結論")
+    return short_explanation(plan)
 
 
 def _text(t: str, **kw) -> dict:
@@ -552,10 +614,10 @@ def _bar(pct: float) -> dict:
 
 
 ADEQUACY_LABELS = {
-    "insufficient": "不足，先做優先項目",
-    "tight": "接近門檻，先買下限",
-    "sufficient": "可一次規劃到位",
-    "ample": "充足，可加進階選項",
+    "insufficient": "🔴 不夠，先補最重要的",
+    "tight": "🟡 差一點，先買至少要有的",
+    "sufficient": "🟢 夠了，可以一次買好",
+    "ample": "🟢 很夠，還可以再加選項",
 }
 
 
@@ -564,25 +626,34 @@ def build_plan_card(plan: Plan) -> FlexMessage:
     body: List[dict] = [
         _text(f"{gender_text}・{age_label(plan.age)}・{FAMILY_LABELS[plan.family]}"
               f"・年預算 {plan.budget:,} 元", size="sm", weight="bold"),
-        _text(f"預算充足度：{ADEQUACY_LABELS[plan.adequacy]}"
-              f"（參考門檻 {plan.required_budget:,} 元，非保費報價）",
+        _text(f"預算夠不夠：{ADEQUACY_LABELS[plan.adequacy]}",
+              size="md", weight="bold", color="#1B4F72"),
+        _text(f"大概需要的年預算 {plan.required_budget:,} 元（不是保費報價）",
               size="xs", color="#555555"),
         {"type": "separator", "margin": "md"},
     ]
     for item in plan.items:
+        icon = plain_reply.category_icon(item.code)
         if item.gap <= 0:
-            body.append(_text(f"✅ {item.label}：已有 {_wan(item.existing)}，已達建議額度",
-                              size="sm"))
+            body.append(_text(
+                f"🟢 {icon} {item.label}：夠了（已有 {plain_reply.money_wan(item.existing)}）",
+                size="sm", weight="bold", margin="sm"))
             continue
-        status = (f"分配 {item.allocation:,} 元/年（{item.allocation_pct:.0f}%）"
-                  if item.funded else "本期延後，下一階段補")
+        light, light_label, _ = plain_reply.status_light(
+            item.existing / item.target if item.target else 0)
+        status = (f"每年先分 {item.allocation:,} 元（佔預算 {item.allocation_pct:.0f}%）"
+                  if item.funded else "⏭️ 預算先不夠，之後再補")
         body.append(_text(
-            f"優先 {item.priority}｜{item.label}：建議 {_wan(item.target)}"
-            f"（已有 {_wan(item.existing)}，缺 {_wan(item.gap)}）",
+            f"{light} {icon} 先補順序 {item.priority}｜{item.label}：{light_label}",
             size="sm", weight="bold", margin="sm"))
+        body.append(_text(
+            f"還差 {plain_reply.money_wan(item.gap)}"
+            f"（已有 {plain_reply.money_wan(item.existing)}，"
+            f"建議 {plain_reply.money_wan(item.target)}）",
+            size="lg", weight="bold", color="#C0392B"))
         if item.funded:
             body.append(_bar(item.allocation_pct))
-        body.append(_text(status, size="xs", color="#555555"))
+        body.append(_text(status, size="sm", color="#555555"))
         for product in item.products[:2]:
             body.append(_button(
                 f"看特色：{product['insurer']}{product['name'][:12]}",
@@ -590,7 +661,7 @@ def build_plan_card(plan: Plan) -> FlexMessage:
                            "id": product["product_id"]}),
                 f"查商品 {product['name']}"))
         if not item.products:
-            body.append(_text("（商品資料庫暫無此類商品，請顧問另行試算）",
+            body.append(_text("（這類還沒有商品資料，請顧問幫你試算）",
                               size="xxs", color="#888888"))
     if plan.savings_suggested:
         body.append({"type": "separator", "margin": "md"})
@@ -602,7 +673,7 @@ def build_plan_card(plan: Plan) -> FlexMessage:
                 urlencode({"action": "product_detail",
                            "id": product["product_id"]}),
                 f"查商品 {product['name']}"))
-    footer = [
+    footer = plain_reply.detail_buttons("planning") + [
         _button("👨‍💼 找顧問試算", "action=contact_advisor",
                 "我想預約專人進行保單健診", primary=True),
         _button("🔍 商品比較", urlencode({"action": "product_compare",
@@ -615,7 +686,7 @@ def build_plan_card(plan: Plan) -> FlexMessage:
                    "backgroundColor": "#1B4F72", "paddingAll": "16px",
                    "contents": [_text("🧭 保單規劃結果", color="#FFFFFF",
                                       weight="bold", size="md"),
-                                _text("優先序・建議額度・預算分配",
+                                _text("先補什麼・還差多少・預算怎麼分",
                                       color="#D6EAF8", size="xs", margin="xs")]},
         "body": {"type": "box", "layout": "vertical", "spacing": "sm",
                  "paddingAll": "14px", "contents": body},

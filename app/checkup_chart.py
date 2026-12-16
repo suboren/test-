@@ -9,7 +9,17 @@ from typing import Dict, List, Optional, Tuple
 
 from linebot.v3.messaging import FlexContainer, FlexMessage
 
+from app import plain_reply
+from app.checkup_benchmarks import (
+    ACCIDENT_BENCHMARK, CANCER_BENCHMARK, MEDICAL_BENCHMARK)
 from app.policy_analytics import UserPolicySummary
+
+_BENCHMARKS = {
+    "醫療險": MEDICAL_BENCHMARK,
+    "癌症 / 重大傷病": CANCER_BENCHMARK,
+    "意外險": ACCIDENT_BENCHMARK,
+    "壽險 / 儲蓄": (3_000_000, 5_000_000),
+}
 
 logger = logging.getLogger(__name__)
 
@@ -65,7 +75,7 @@ def _sorted_categories(summary: UserPolicySummary) -> List[Tuple[str, float, Lis
 def _kpi_box(label: str, value: str, sub: str = "") -> dict:
     contents = [
         _text(label, size="xs", color="#5D6D7E"),
-        _text(value, size="lg", weight="bold", color="#1B4F72"),
+        _text(value, size="xl", weight="bold", color="#1B4F72"),
     ]
     if sub:
         contents.append(_text(sub, size="xs", color="#5D6D7E"))
@@ -77,14 +87,25 @@ def _kpi_box(label: str, value: str, sub: str = "") -> dict:
 def _bar_row(category: str, amount: float, maximum: float, total: float,
              color: str) -> dict:
     share = f" · 佔 {amount / total * 100:.1f}%" if total > 0 else ""
+    bench = _BENCHMARKS.get(category)
+    if bench:
+        light, light_label, light_color = plain_reply.status_light(
+            amount / bench[1] if bench[1] else 0)
+        status = f"{light} {light_label}"
+    else:
+        status, light_color = "⚪ 先看金額", "#5D6D7E"
+    icon = plain_reply.category_icon(category)
     return {
         "type": "box", "layout": "vertical", "spacing": "xs", "margin": "md",
         "contents": [
             {"type": "box", "layout": "horizontal", "contents": [
-                _text(category, size="sm", weight="bold", color="#2C3E50", flex=3),
-                _text(f"{format_wan(amount)}{share}", size="sm", color="#1B4F72",
-                      align="end", flex=4),
+                _text(f"{icon} {category}", size="sm", weight="bold",
+                      color="#2C3E50", flex=3),
+                _text(status, size="sm", weight="bold", color=light_color,
+                      align="end", flex=2),
             ]},
+            _text(f"{format_wan(amount)}{share}", size="lg", weight="bold",
+                  color="#1B4F72"),
             {"type": "box", "layout": "horizontal", "height": "10px",
              "backgroundColor": _TRACK_COLOR, "cornerRadius": "5px",
              "contents": [
@@ -116,7 +137,7 @@ def build_checkup_chart_bubble(summary: UserPolicySummary) -> Optional[dict]:
                      f"約 {summary.estimated_annual_premium:,.0f} 元"),
         ]},
         {"type": "separator", "margin": "lg"},
-        _text("🛡️ 各類險種保額", weight="bold", size="md",
+        _text("🛡️ 各種保障有多少（🟢夠了 🟡差一點 🔴不夠）", weight="bold", size="md",
               color="#1B4F72", margin="lg"),
     ]
 
@@ -132,14 +153,14 @@ def build_checkup_chart_bubble(summary: UserPolicySummary) -> Optional[dict]:
     extras = [f"{cat}：{'、'.join(items)}"
               for cat, _, items in categories if items]
     if extras:
-        body.append(_text("另含非固定保額項目", weight="bold", size="sm",
+        body.append(_text("📄 另外還有沒換算成金額的保障", weight="bold", size="sm",
                           color="#2E4053", margin="lg"))
         for line in extras[:5]:
             body.append(_text(f"• {line}", size="xs", color="#5D6D7E"))
 
     notes = list(dict.fromkeys(summary.premium_notes))
     if notes:
-        body.append(_text("⚠️ 換算備註", weight="bold", size="sm",
+        body.append(_text("⚠️ 金額怎麼算的", weight="bold", size="sm",
                           color="#2E4053", margin="lg"))
         for note in notes[:4]:
             body.append(_text(f"• {note}", size="xs", color="#5D6D7E"))
@@ -156,9 +177,10 @@ def build_checkup_chart_bubble(summary: UserPolicySummary) -> Optional[dict]:
                    ]},
         "body": {"type": "box", "layout": "vertical", "spacing": "sm",
                  "paddingAll": "16px", "contents": body},
-        "footer": {"type": "box", "layout": "vertical", "paddingAll": "12px",
-                   "contents": [
-                       _text("※ 保費依繳別換算為年繳；實際保障與保費以正式保單為準。",
+        "footer": {"type": "box", "layout": "vertical", "spacing": "sm",
+                   "paddingAll": "12px",
+                   "contents": plain_reply.detail_buttons("checkup") + [
+                       _text("※ 保費換算成年繳；實際以正式保單為準。",
                              size="xs", color="#808B96"),
                    ]},
     }

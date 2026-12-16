@@ -16,21 +16,17 @@ from typing import Any, Dict, List, Optional
 
 from linebot.v3.messaging import FlexContainer, FlexMessage
 
-from app import config, preclaim_calc
+from app import config, plain_reply, preclaim_calc
 from app.preclaim import DISCLAIMER as PRECLAIM_DISCLAIMER
 
 logger = logging.getLogger("insurance-line-bot")
 
 TRIGGERS = ("理賠懶人包", "理賠申請懶人包", "申請理賠懶人包", "理賠文件懶人包")
 INTRO = (
-    "📦 理賠申請懶人包：把診斷證明書上的字眼打給我"
-    "（例：膽囊切除手術、住院 3 天、自費 6 萬），"
-    "或直接傳診斷書照片，我會比對你的保單，列出：\n"
-    "• 可以向哪幾家/哪幾張申請（依你的實際額度）\n"
-    "• 每家要準備哪些文件\n"
-    "• 診斷書上必須出現哪些關鍵字\n"
-    "• 申請步驟與時限\n"
-    "⚠️ 照片只辨識診斷關鍵字，不保存照片；請遮蔽身分證字號等個資。"
+    "📦 理賠懶人包：把診斷書字眼打給我，或傳診斷書照片。\n"
+    "例：膽囊切除手術、住院 3 天、自費 6 萬。\n"
+    "我會告訴你向哪幾家申請、準備什麼文件。\n"
+    "⚠️ 照片不保存，請先遮住身分證字號。"
 )
 DISCLAIMER = PRECLAIM_DISCLAIMER
 
@@ -172,7 +168,26 @@ def format_pack_text(pack: ClaimPack) -> str:
         "",
         "📌 注意事項：",
     ] + [f"• {n}" for n in preclaim_calc.NOTES] + ["", DISCLAIMER]
-    return "\n".join(lines)
+    return plain_reply.plainify(plain_reply.dedupe_lines("\n".join(lines)))
+
+
+def short_pack_text(pack: ClaimPack) -> str:
+    """第一層短結論：向哪幾家申請、大概多少、先準備什麼。"""
+    calc = pack.calc
+    lines = ["📦 先看結論"]
+    if calc.items:
+        lines.append(f"🏢 向這幾家申請：{'、'.join(pack.insurers)}")
+        lines.append(f"✅ 大概可申請：{calc.estimate_text}")
+    else:
+        lines.append("🔴 查不到相關保單，先建檔或同步保單。")
+    lines.append("🗂️ 先準備：診斷書、收據明細、身分證、存摺影本。")
+    lines.append("⏰ 申請期限 2 年，不要拖。")
+    lines.append("👇 點「看詳細說明」看完整文件和關鍵字。")
+    return plain_reply.short_text("\n".join(lines))
+
+
+def detail_pack_text(pack: ClaimPack) -> str:
+    return format_pack_text(pack)
 
 
 # ---------------------------------------------------------------- session
@@ -275,10 +290,9 @@ def build_pack_card(pack: ClaimPack) -> FlexMessage:
     else:
         body.append({"type": "text", "wrap": True, "size": "sm", "margin": "md",
                      "text": "查不到相關建檔保單，請先建檔/同步保單再比對。"})
-    body.append({"type": "text", "wrap": True, "size": "xs", "color": "#888888",
+    body.append({"type": "text", "wrap": True, "size": "sm", "color": "#553C9A",
                  "margin": "md",
-                 "text": "文件清單、診斷書關鍵字與申請步驟見下方文字；"
-                         "請求權時效 2 年，勿拖延送件。"})
+                 "text": "⏰ 申請期限 2 年，不要拖。點下方看文件清單。"})
     bubble = {
         "type": "bubble", "size": "mega",
         "header": {"type": "box", "layout": "vertical", "backgroundColor": "#553C9A",
@@ -288,7 +302,8 @@ def build_pack_card(pack: ClaimPack) -> FlexMessage:
         "body": {"type": "box", "layout": "vertical", "spacing": "sm",
                  "paddingAll": "16px", "contents": body},
         "footer": {"type": "box", "layout": "vertical", "spacing": "sm",
-                   "paddingAll": "12px", "contents": [
+                   "paddingAll": "12px", "contents":
+                       plain_reply.detail_buttons("claim_assist", has_reason=False) + [
                        {"type": "button", "style": "primary", "color": "#2F855A",
                         "height": "sm",
                         "action": {"type": "postback", "label": "🏥 理賠預審試算",

@@ -65,6 +65,7 @@ from app import premium_checkup
 from app import family_policies
 from app import claim_pack
 from app import deidentify
+from app import plain_reply
 from app import privacy
 from app.db import db as flywheel_db
 from app import notifications
@@ -358,18 +359,23 @@ def _checkup_guide_with_timeout(summary) -> str:
         logger.warning("健診 Gemini 逾時 %.0fs，改用規則模板", CHECKUP_GEMINI_TIMEOUT)
     except Exception:
         logger.exception("產生健診建議失敗，改用規則模板")
-    return checkup_guide.rule_answer("gap", summary)
+    return checkup_guide.short_answer("gap", summary)
 
 
 def _push_checkup_guide(api: MessagingApi, chat_id: Optional[str], summary) -> None:
     text = _checkup_guide_with_timeout(summary)
     if not chat_id:
         return
+    _save_checkup_detail(chat_id, summary)
     t0 = time.perf_counter()
     try:
         sent = _push_message(
             api, chat_id,
-            attach_quick_reply([TextMessage(text=to_line_text(text))]),
+            attach_quick_reply([
+                TextMessage(text=to_line_text(
+                    plain_reply.short_text(text, max_lines=6))),
+                plain_reply.build_detail_card("checkup", "保單健診"),
+            ]),
             priority="high", kind="checkup_guide")
         logger.info("健診 AI 建議 push 耗時 %.2fs sent=%s", time.perf_counter() - t0, sent)
     except Exception:
@@ -378,6 +384,38 @@ def _push_checkup_guide(api: MessagingApi, chat_id: Optional[str], summary) -> N
 
 def _submit_background(fn, *args) -> None:
     _bg_executor.submit(fn, *args)
+
+
+def _save_detail(user_key: str, kind: str, title: str,
+                 reason: str = "", detail: str = "") -> None:
+    """存第二/三層內容，點「看為什麼/看詳細說明」才展開。"""
+    plain_reply.details.save(user_key, kind, title, reason, detail)
+
+
+def _save_checkup_detail(user_key: str, summary, code: str = "gap",
+                         db_policies=None) -> None:
+    try:
+        _save_detail(user_key, "checkup", "保單健診",
+                     reason=checkup_guide.reason_answer(code, summary, db_policies),
+                     detail=checkup_guide.detail_answer(code, summary, db_policies))
+    except Exception:
+        logger.exception("存健診詳細說明失敗（不擋回覆）")
+
+
+def _send_detail(api: MessagingApi, event, user_key: str,
+                 kind: str, layer: str) -> None:
+    hit = plain_reply.details.get(user_key, kind)
+    if not hit:
+        _send(api, event, attach_quick_reply([TextMessage(text=(
+            "這份詳細說明已過期（30 分鐘），請重新跑一次功能，"
+            "我再幫你整理。"))]))
+        return
+    title, reason, detail = hit
+    text = reason if layer == "reason" and reason else detail or reason
+    if not text:
+        text = detail or reason or "目前沒有更多詳細內容。"
+    _send(api, event, attach_quick_reply(
+        [TextMessage(text=to_line_text(text))]))
 
 
 def _run_checkup(api: MessagingApi, event, user_id: str) -> None:
@@ -400,6 +438,7 @@ def _run_checkup(api: MessagingApi, event, user_id: str) -> None:
         logger.exception("健診圖表卡片建立失敗，改用純文字摘要")
         summary_message = TextMessage(text=to_line_text(format_user_summary_text(summary)))
     checkup_guide.sessions.reset(user_id)
+    _save_checkup_detail(user_id, summary)
     _send(api, event, attach_quick_reply([
         summary_message,
         checkup_guide.build_question_card(),
@@ -420,8 +459,10 @@ def _build_checkup_messages(user_id: str) -> List:
     except Exception:
         summary_message = TextMessage(text=to_line_text(format_user_summary_text(summary)))
     checkup_guide.sessions.reset(user_id)
+    _save_checkup_detail(user_id, summary)
     return [summary_message,
-            TextMessage(text=to_line_text(_checkup_guide_with_timeout(summary))),
+            TextMessage(text=to_line_text(plain_reply.short_text(
+                _checkup_guide_with_timeout(summary), max_lines=6))),
             checkup_guide.build_question_card()]
 
 
@@ -448,10 +489,11 @@ def _handle_checkup_question(api: MessagingApi, event, user_key: str, code: str)
             "再輸入「保單健診」就能點選問題看要點喔！📋"))])
         return
     answer = checkup_guide.answer_question(code, summary, db_policies)
+    _save_checkup_detail(user_key, summary, code, db_policies)
     asked = checkup_guide.sessions.mark_asked(user_key, code)
     _send(api, event, [
         TextMessage(text=to_line_text(answer)),
-        checkup_guide.build_question_card(asked),
+        checkup_guide.build_question_card(asked, include_detail=True),
     ])
 
 
@@ -639,13 +681,37 @@ def _preclaim_calc(user_key: str, scenario: str, detail: str) -> preclaim_calc.P
     return preclaim_calc.calculate(_load_user_policy_rows(user_key), scenario, detail)
 
 
+def _start_claim_assist(api: MessagingApi, event, user_key: str) -> None:
+    """理賠協助合併入口：預審試算＋懶人包文件清單同一流程。"""
+    claim_pack.sessions.clear(user_key)
+    preclaim.sessions.start(user_key)
+    _send(api, event, [TextMessage(text=preclaim.INTRO),
+                       preclaim.build_scenario_card()])
+
+
+def _claim_assist_pack(user_key: str, detail: str):
+    return claim_pack.build_pack(
+        _load_user_policy_rows(user_key), deidentify.mask_text(detail))
+
+
+def _save_claim_assist_detail(user_key: str, calc, pack) -> None:
+    detail = (preclaim_calc.detail_calc_text(calc) + "\n\n"
+              + claim_pack.detail_pack_text(pack) + "\n\n" + preclaim.DISCLAIMER)
+    for kind in ("claim_assist", "preclaim", "claim_pack"):
+        _save_detail(user_key, kind, "理賠協助",
+                     reason=preclaim_calc.reason_calc_text(calc), detail=detail)
+
+
 def _send_preclaim_calc(api: MessagingApi, event: MessageEvent, user_key: str,
                         scenario: str, detail: str) -> preclaim_calc.PreclaimCalc:
-    """依保戶實際額度試算並回覆（預審追問用），附免責聲明。"""
+    """依實際額度試算＋文件清單（理賠協助追問用）。"""
     calc = _preclaim_calc(user_key, scenario, detail)
+    pack = _claim_assist_pack(user_key, detail)
+    _save_claim_assist_detail(user_key, calc, pack)
     _send(api, event, attach_quick_reply([
-        TextMessage(text=to_line_text(preclaim_calc.format_calc_text(calc))),
-        TextMessage(text=preclaim.DISCLAIMER),
+        TextMessage(text=to_line_text(preclaim_calc.short_calc_text(calc))),
+        claim_pack.build_pack_card(pack),
+        TextMessage(text=to_line_text(claim_pack.short_pack_text(pack))),
     ]))
     return calc
 
@@ -666,9 +732,46 @@ def _explicit_product_mentioned(question: str) -> bool:
     return False
 
 
+def _finish_claim_assist(api: MessagingApi, event, user_key: str,
+                         scenario: str, detail: str) -> bool:
+    """試算（實際額度）→ 文件清單/關鍵字 → 找顧問（卡片按鈕）。"""
+    _start_loading(api, event)
+    calc = _preclaim_calc(user_key, scenario, detail)
+    est = preclaim.estimate_with_ai(
+        scenario, detail, _preclaim_policy_summary(user_key),
+        coverage_text=preclaim_calc.coverage_prompt_text(calc),
+        rule_estimate=calc.estimate_text,
+        rule_points=(calc.lines + preclaim_calc.NOTES)[:4] if calc.items else None)
+    pack = _claim_assist_pack(user_key, detail)
+    preclaim.sessions.update(user_key, state="estimated", detail=detail)
+    _record_contact(user_key, f"理賠協助：{scenario}／{detail}")
+    _run_flywheel_actions(flywheel_db.log_event(
+        user_key, "preclaim_queried",
+        payload={"scenario": scenario, "detail": detail}))
+    _save_claim_assist_detail(user_key, calc, pack)
+    _send(api, event, attach_quick_reply([
+        preclaim.build_estimate_card(scenario, detail, est),
+        TextMessage(text=to_line_text(preclaim_calc.short_calc_text(calc))),
+        claim_pack.build_pack_card(pack),
+        TextMessage(text=to_line_text(claim_pack.short_pack_text(pack))),
+    ]))
+    return True
+
+
 def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str, user_text: str) -> bool:
     """回傳 True 表示已由理賠預審流程處理。"""
     session = preclaim.sessions.get(user_key)
+    if session and (user_text.lower() in MENU_COMMANDS
+                    or user_text in CHECKUP_COMMANDS | CONTACT_COMMANDS
+                    | CLEAR_COMMANDS | PRIVACY_COMMANDS | DISCLAIMER_COMMANDS
+                    | TERMS_COMMANDS | SELECT_COMMANDS
+                    or insurance_education.is_trigger(user_text)
+                    or policy_planning.is_trigger(user_text)
+                    or premium_checkup.is_trigger(user_text)
+                    or family_policies.is_trigger(user_text)
+                    or product_catalog.parse_product_command(user_text)):
+        preclaim.sessions.clear(user_key)
+        return False
     if user_text == "查看診斷書重點翻譯":
         _send(api, event, [
             TextMessage(text="很多理賠卡關不是因為沒保，而是診斷證明書寫法太簡略或與保險定義有落差。\n針對您提到的治療項目，為您整理了與主治醫師溝通的診斷書重點翻譯："),
@@ -679,8 +782,7 @@ def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str,
         _send(api, event, [preclaim.build_action_card()])
         return True
     if preclaim.is_trigger(user_text) and not session:
-        preclaim.sessions.start(user_key)
-        _send(api, event, [TextMessage(text=preclaim.INTRO), preclaim.build_scenario_card()])
+        _start_claim_assist(api, event, user_key)
         return True
     if not session:
         # 流程外泛問試算/理賠多少且未指明商品：依保戶額度回答並引導預審，
@@ -703,6 +805,12 @@ def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str,
                 "我再依該情境對應的實支限額/日額/定額幫你算。")),
                 preclaim.build_scenario_card()])
             return True
+        if not user_text.startswith("情境：") and user_text not in preclaim.SCENARIOS:
+            # 直接輸入診斷字眼：跳過選情境，直接試算＋文件清單
+            scenario = _infer_scenario(user_text)
+            preclaim.sessions.update(user_key, state="awaiting_detail",
+                                     scenario=scenario)
+            return _finish_claim_assist(api, event, user_key, scenario, user_text)
         scenario = user_text.removeprefix("情境：").strip()
         preclaim.sessions.update(user_key, state="awaiting_detail", scenario=scenario)
         _send(api, event, [TextMessage(text=(
@@ -721,23 +829,8 @@ def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str,
                 "再告訴我預計治療項目、住院天數與預估自費金額，"
                 "我就能算出估可申請金額與自付缺口。"))])
             return True
-        _start_loading(api, event)
-        scenario = session.get("scenario", "")
-        calc = _preclaim_calc(user_key, scenario, user_text)
-        est = preclaim.estimate_with_ai(
-            scenario, user_text, _preclaim_policy_summary(user_key),
-            coverage_text=preclaim_calc.coverage_prompt_text(calc),
-            rule_estimate=calc.estimate_text,
-            rule_points=(calc.lines + preclaim_calc.NOTES)[:4] if calc.items else None)
-        preclaim.sessions.update(user_key, state="estimated", detail=user_text)
-        _record_contact(user_key, f"理賠預審：{scenario}／{user_text}")
-        _run_flywheel_actions(flywheel_db.log_event(user_key, "preclaim_queried", payload={"scenario": scenario, "detail": user_text}))
-        _send(api, event, attach_quick_reply([
-            preclaim.build_estimate_card(scenario, user_text, est),
-            TextMessage(text=to_line_text(preclaim_calc.format_calc_text(calc))),
-            TextMessage(text=preclaim.DISCLAIMER),
-        ]))
-        return True
+        return _finish_claim_assist(api, event, user_key,
+                                    session.get("scenario", ""), user_text)
     if session["state"] == "estimated":
         # 預審完成後追問試算額度：留在預審流程依保戶額度回答（截圖情境），
         # 不得掉出流程去引用先前鎖定商品的條款段落。
@@ -907,6 +1000,7 @@ def _clear_user_state(user_key: str) -> None:
     premium_checkup.health_sessions.clear(user_key)
     family_policies.sessions.clear(user_key)
     claim_pack.sessions.clear(user_key)
+    plain_reply.details.clear_user(user_key)
 
 
 def _start_planning(api: MessagingApi, event, user_key: str) -> None:
@@ -927,6 +1021,9 @@ def _finish_planning(api: MessagingApi, event, user_key: str, answers: dict) -> 
         logger.exception("規劃讀取建檔保單失敗，改用問答已有保障")
     plan = policy_planning.build_plan(answers, filed_coverage=filed)
     policy_planning.sessions.clear(user_key)
+    _save_detail(user_key, "planning", "保單規劃",
+                 reason=policy_planning.reason_explanation(plan),
+                 detail=policy_planning.detail_explanation(plan))
     _send(api, event, attach_quick_reply([
         policy_planning.build_plan_card(plan),
         TextMessage(text=to_line_text(policy_planning.explain_with_ai(plan))),
@@ -982,9 +1079,12 @@ def _handle_planning_text(api: MessagingApi, event: MessageEvent,
 
 def _run_premium_checkup(api: MessagingApi, event, user_key: str) -> None:
     report = premium_checkup.analyze(_load_user_policy_rows(user_key))
+    _save_detail(user_key, "premium", "保費體檢",
+                 reason=premium_checkup.reason_report_text(report),
+                 detail=premium_checkup.detail_report_text(report))
     _send(api, event, attach_quick_reply([
         premium_checkup.build_report_card(report),
-        TextMessage(text=to_line_text(premium_checkup.format_report_text(report))),
+        TextMessage(text=to_line_text(premium_checkup.short_report_text(report))),
     ]))
 
 
@@ -1010,10 +1110,12 @@ def _send_family_overview(api: MessagingApi, event, user_key: str) -> None:
             "先用「保單健診」看本人保障，家庭功能啟用後即可新增家人。"))]))
         return
     members, policies = _family_data(user_key)
+    _save_detail(user_key, "family", "家庭保單",
+                 detail=family_policies.detail_overview_text(members, policies))
     _send(api, event, attach_quick_reply([
         family_policies.build_family_card(members, policies),
         TextMessage(text=to_line_text(
-            family_policies.format_overview_text(members, policies))),
+            family_policies.short_overview_text(members, policies))),
     ]))
 
 
@@ -1089,18 +1191,19 @@ def _send_claim_pack(api: MessagingApi, event, user_key: str,
     pack = claim_pack.build_pack(_load_user_policy_rows(user_key), diagnosis_text)
     claim_pack.sessions.clear(user_key)
     _record_contact(user_key, f"理賠懶人包：{diagnosis_text[:80]}")
+    _save_claim_assist_detail(user_key, pack.calc, pack)
     _send(api, event, attach_quick_reply([
+        TextMessage(text=to_line_text(preclaim_calc.short_calc_text(pack.calc))),
         claim_pack.build_pack_card(pack),
-        TextMessage(text=to_line_text(claim_pack.format_pack_text(pack))),
+        TextMessage(text=to_line_text(claim_pack.short_pack_text(pack))),
     ]))
 
 
 def _handle_claim_pack_text(api: MessagingApi, event: MessageEvent,
                             user_key: str, user_text: str) -> bool:
     if claim_pack.is_trigger(user_text):
-        if _require_consent(api, event, user_key, "理賠懶人包"):
-            claim_pack.sessions.start(user_key)
-            _send(api, event, [TextMessage(text=claim_pack.INTRO)])
+        if _require_consent(api, event, user_key, "理賠協助"):
+            _start_claim_assist(api, event, user_key)
         return True
     session = claim_pack.sessions.get(user_key)
     if session:
@@ -1140,6 +1243,15 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
         _send(api, event, attach_quick_reply([build_insurance_main_menu()]))
         return
 
+    if user_text in ("看為什麼", "🤔 看為什麼", "看詳細說明", "📖 看詳細說明"):
+        layer = "reason" if "為什麼" in user_text else "detail"
+        kind = plain_reply.details.last_kind(user_key) or ""
+        if kind not in ("education", "product_compare") and kind and \
+                not _require_consent(api, event, user_key, "詳細說明"):
+            return
+        _send_detail(api, event, user_key, kind, layer)
+        return
+
     if user_text in PRIVACY_COMMANDS:
         _send(api, event, [privacy.build_privacy_card(consented=_has_consent(user_key))])
         return
@@ -1175,6 +1287,10 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
 
     product_cmd = product_catalog.parse_product_command(user_text)
     if product_cmd is not None:
+        if product_cmd.get("kind") == "compare":
+            _save_detail(user_key, "product_compare", "商品比較",
+                         detail=product_catalog.comparison_detail_text(
+                             product_cmd["category"]))
         _send(api, event, attach_quick_reply(
             product_catalog.messages_for_command(product_cmd)))
         return
@@ -1214,10 +1330,27 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
     if _handle_agent_commands(api, event, user_key, user_text):
         return
 
+    if insurance_education.is_trigger(user_text):
+        _send(api, event, attach_quick_reply(
+            [insurance_education.build_topic_card()]))
+        return
+
+    if insurance_education.is_concern_text(user_text):
+        _start_loading(api, event)
+        _save_detail(user_key, "education", "為什麼需要保險",
+                     detail=insurance_education.concern_text(
+                         insurance_education.match_concern(user_text)))
+        _send(api, event, attach_quick_reply([
+            TextMessage(text=to_line_text(
+                insurance_education.respond_to_concern(user_text))),
+            insurance_education.build_next_step_card(include_detail=True),
+        ]))
+        return
+
     if (preclaim.is_trigger(user_text) or preclaim.sessions.get(user_key)
             or (preclaim_calc.is_amount_question(user_text)
                 and not _explicit_product_mentioned(user_text))) \
-            and not _require_consent(api, event, user_key, "理賠預審"):
+            and not _require_consent(api, event, user_key, "理賠協助"):
         return
 
     if _handle_preclaim_text(api, event, user_key, user_text):
@@ -1229,20 +1362,6 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
         else:
             _record_contact(user_key, user_text)
             _send(api, event, [TextMessage(text="✅ 已收到您的諮詢需求，專人會在您方便的時段與您聯繫！")])
-        return
-
-    if insurance_education.is_trigger(user_text):
-        _send(api, event, attach_quick_reply(
-            [insurance_education.build_topic_card()]))
-        return
-
-    if insurance_education.is_concern_text(user_text):
-        _start_loading(api, event)
-        _send(api, event, attach_quick_reply([
-            TextMessage(text=to_line_text(
-                insurance_education.respond_to_concern(user_text))),
-            insurance_education.build_next_step_card(),
-        ]))
         return
 
     dedupe_key = f"{user_key}:{_normalize_question(user_text)}"
@@ -1296,14 +1415,29 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
             [insurance_education.build_topic_card()]))
         return
 
+    if action == "show_detail":
+        kind = params.get("kind", [""])[0]
+        if kind not in ("education", "product_compare") and \
+                not _require_consent(api, event, user_key, "詳細說明"):
+            return
+        _send_detail(api, event, user_key, kind,
+                     params.get("layer", ["detail"])[0])
+        return
+
     if action == "edu_topic":
+        topic = params.get("topic", [""])[0]
+        _save_detail(user_key, "education", "為什麼需要保險",
+                     detail=insurance_education.topic_detail_text(topic))
         _send(api, event, attach_quick_reply(
-            insurance_education.messages_for_topic(params.get("topic", [""])[0])))
+            insurance_education.messages_for_topic(topic)))
         return
 
     if action == "edu_concern":
+        code = params.get("code", [""])[0]
+        _save_detail(user_key, "education", "為什麼需要保險",
+                     detail=insurance_education.concern_text(code))
         _send(api, event, attach_quick_reply(
-            insurance_education.messages_for_concern(params.get("code", [""])[0])))
+            insurance_education.messages_for_concern(code)))
         return
 
     if action == "start_planning":
@@ -1349,8 +1483,13 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
         session = premium_checkup.health_sessions.get(user_key) or {}
         checked = set() if action == "health_none" else set(session.get("checked") or [])
         premium_checkup.health_sessions.clear(user_key)
-        _send(api, event, attach_quick_reply([TextMessage(text=to_line_text(
-            premium_checkup.evaluate_health(checked)))]))
+        _save_detail(user_key, "premium", "保費體檢",
+                     detail=premium_checkup.evaluate_health(checked))
+        _send(api, event, attach_quick_reply([
+            TextMessage(text=to_line_text(
+                premium_checkup.short_health_text(checked))),
+            plain_reply.build_detail_card("premium", "保費體檢", has_reason=False),
+        ]))
         return
 
     if action == "family_menu":
@@ -1413,21 +1552,13 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
         _send_family_overview(api, event, user_key)
         return
 
-    if action == "claim_pack_start":
-        if _require_consent(api, event, user_key, "理賠懶人包"):
-            claim_pack.sessions.start(user_key)
-            _send(api, event, [TextMessage(text=claim_pack.INTRO)])
-        return
-
-    if action == "start_preclaim":
-        if not _require_consent(api, event, user_key, "理賠預審"):
-            return
-        preclaim.sessions.start(user_key)
-        _send(api, event, [TextMessage(text=preclaim.INTRO), preclaim.build_scenario_card()])
+    if action in ("claim_pack_start", "start_preclaim", "start_claim_assist"):
+        if _require_consent(api, event, user_key, "理賠協助"):
+            _start_claim_assist(api, event, user_key)
         return
 
     if action in ("ask_agent_preclaim", "notify_agent_care"):
-        if not _require_consent(api, event, user_key, "理賠預審"):
+        if not _require_consent(api, event, user_key, "理賠協助"):
             return
         session = preclaim.sessions.get(user_key) or {}
         _record_contact(user_key, f"理賠預審顧問協助：{session.get('scenario','')}／{session.get('detail','')}")
@@ -1460,6 +1591,8 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
     if action == "product_compare":
         category = params.get("cat", [""])[0]
         if category in product_catalog.CATEGORIES:
+            _save_detail(user_key, "product_compare", "商品比較",
+                         detail=product_catalog.comparison_detail_text(category))
             _send(api, event, attach_quick_reply(
                 product_catalog.messages_for_command(
                     {"kind": "compare", "category": category})))

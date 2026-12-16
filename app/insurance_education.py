@@ -15,12 +15,12 @@ from urllib.parse import urlencode
 from linebot.v3.messaging import FlexContainer, FlexMessage, TextMessage
 
 from app import checkup_evidence as evidence
-from app import config
+from app import config, plain_reply
 
 logger = logging.getLogger("insurance-line-bot")
 
-DISCLAIMER = ("⚠️ 以上為保險觀念說明與公開統計/費用量級參考，不構成投保建議、"
-              "不保證理賠；實際給付與承保條件以保險公司條款與核保為準。")
+DISCLAIMER = ("⚠️ 這是觀念說明，不是投保建議，也不保證理賠；"
+              "實際以保險公司條款與審核為準。")
 
 TRIGGERS = (
     "為什麼需要保險", "為何需要保險", "為什麼要買保險", "為何要買保險",
@@ -238,6 +238,46 @@ def is_concern_text(text: str) -> bool:
     return code in ("nhi", "wasted")  # 「有健保就夠了」「買了沒用到」本身即疑慮
 
 
+TOPIC_SHORT = {
+    "why": ("💡 為什麼需要保險\n"
+            "🛡️ 保險不是投資，是出事時不用自己全付。\n"
+            "🏥 住院、癌症、失能一次就可能花掉很多存款。\n"
+            "👉 先保會打垮家庭財務的大事，再談儲蓄。\n"
+            "👇 點「看詳細說明」慢慢看。"),
+    "without": ("🌧️ 沒有保險會怎樣\n"
+                "🏥 住院自費：病房差額、自費醫材要自己付。\n"
+                "🎗️ 癌症自費藥：一年可能上百萬。\n"
+                "👨‍👩‍👧 家人生活費：一年約 89 萬（主計總處）。\n"
+                "🤔 存款能撐多久？點「看詳細說明」看數字和來源。"),
+    "start": ("🧭 怎麼開始\n"
+              "1️⃣ 先醫療，再壽險，最後儲蓄。\n"
+              "2️⃣ 年保費抓年收入一成上下，繳得下去最重要。\n"
+              "3️⃣ 趁健康時買，比較便宜也比較好買。\n"
+              "👇 點「保單規劃」依年齡預算抓方向。"),
+}
+
+
+def topic_short_text(topic: str) -> str:
+    return plain_reply.short_text(TOPIC_SHORT.get(topic, TOPIC_SHORT["why"]))
+
+
+def topic_detail_text(topic: str) -> str:
+    info = TOPICS.get(topic)
+    if not info or info["text"] is None:
+        return topic_short_text(topic)
+    return plain_reply.plainify(plain_reply.dedupe_lines(info["text"]()))
+
+
+def concern_short_text(code: Optional[str]) -> str:
+    info = CONCERNS.get(code or "", GENERIC_CONCERN)
+    lines = [f"🤔 {info['label']}",
+             "💬 " + info["empathy"].split("。")[0] + "。",
+             "🪞 換位想：" + info["worry"].split("。")[0] + "。",
+             "👉 " + info["next_step"].split("。")[0] + "。",
+             "👇 點「看詳細說明」看完整回應和數字來源。"]
+    return plain_reply.short_text("\n".join(lines))
+
+
 def concern_text(code: Optional[str]) -> str:
     info = CONCERNS.get(code or "", GENERIC_CONCERN)
     lines = [
@@ -252,35 +292,43 @@ def concern_text(code: Optional[str]) -> str:
     if info.get("evidence"):
         lines += evidence.evidence_lines(info["evidence"])
     lines += ["", f"【低壓下一步】{info['next_step']}", DISCLAIMER]
-    return "\n".join(lines)
+    return plain_reply.plainify(plain_reply.dedupe_lines("\n".join(lines)))
 
 
 def respond_to_concern(text: str) -> str:
-    """疑慮回應：Gemini 換位思考（受 evidence 約束），失敗用規則模板。"""
+    """疑慮短回應：規則短版為準，Gemini 只補一句同理話。
+
+    完整換位思考與數字來源改點「看詳細說明」展開（concern_text）。
+    """
     code = match_concern(text)
-    rule_text = concern_text(code)
+    short = concern_short_text(code)
     if not config.gemini_configured():
-        return rule_text
+        return short
     prompt = (
         "你是保險教育助理，使用者對保險有疑慮。請用繁體中文換位思考回應："
         "先同理對方感受，指出背後真正擔心什麼，再用數字或情境回應，"
         "最後給一個低壓下一步（看主題/保單規劃/健診/找顧問聊聊）。"
         "嚴禁恐嚇行銷、貶低使用者、推薦特定商品購買、保證理賠；"
-        "嚴禁捏造保費或給付數字，需要數字只能引用下列數據佐證並標來源。\n"
+        "嚴禁捏造保費或給付數字，需要數字只能引用下列數字依據並標來源。"
+        "不要用術語（風險轉嫁、配置、門檻、基準下限）。\n"
         f"{evidence.evidence_prompt_text()}\n"
         f"使用者原話：{text}\n"
-        "輸出 4-6 句，語氣溫和、像朋友聊天。")
+        "只輸出 1 句同理話，45 字以內，不要重述短結論。")
     try:
         response = config.generate_content(prompt)
         ai_text = (getattr(response, "text", "") or "").strip()
-        if ai_text:
-            return "🤔 聽你這樣說，我先換位想一下\n\n" + ai_text + "\n\n" + DISCLAIMER
+        sentence = next((ln.strip() for ln in ai_text.splitlines() if ln.strip()), "")
+        sentence = sentence.split("。")[0].strip()
+        if sentence:
+            return plain_reply.short_text(
+                short + "\n💬 " + plain_reply.plainify(sentence)[:60] + "。",
+                max_lines=7)
     except Exception:
-        logger.exception("疑慮 Gemini 回應失敗，改用規則模板")
-    return rule_text
+        logger.exception("疑慮 Gemini 回應失敗，改用規則短版")
+    return short
 
 
-# ---------------------------------------------------------------- Flex 卡片
+# -+ Flex 卡片
 def _text(t: str, **kw) -> dict:
     node = {"type": "text", "text": t, "wrap": True}
     node.update(kw)
@@ -338,9 +386,10 @@ def build_concern_card() -> FlexMessage:
                  "你的擔心，多半也是大家的擔心", buttons)
 
 
-def build_next_step_card() -> FlexMessage:
+def build_next_step_card(include_detail: bool = False) -> FlexMessage:
     """主題/疑慮內容後的下一步：規劃、健診、找顧問、回主題。"""
-    buttons = [
+    buttons = (plain_reply.detail_buttons("education")
+               if include_detail else []) + [
         _button("🧭 保單規劃（年齡/預算）",
                 urlencode({"action": "start_planning"}), "保單規劃",
                 primary=True),
@@ -361,8 +410,10 @@ def messages_for_topic(topic: str) -> List:
     info = TOPICS.get(topic)
     if not info or info["text"] is None:
         return [build_topic_card()]
-    return [TextMessage(text=info["text"]()), build_next_step_card()]
+    return [TextMessage(text=topic_short_text(topic)),
+            build_next_step_card(include_detail=True)]
 
 
 def messages_for_concern(code: Optional[str]) -> List:
-    return [TextMessage(text=concern_text(code)), build_next_step_card()]
+    return [TextMessage(text=concern_short_text(code)),
+            build_next_step_card(include_detail=True)]

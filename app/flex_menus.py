@@ -17,16 +17,8 @@ QUICK_REPLY_LABEL_LIMIT = 20  # LINE Quick Reply label 上限
 # Quick Reply 快捷按鈕：點選等同送出對應文字指令，使用者打字照常運作（雙模式並存）
 QUICK_REPLY_ITEMS = [
     ("📊 保單健診", "保單健診"),
-    ("🏥 理賠預審", "理賠預審"),
-    ("📄 條款查詢", "條款查詢"),
-    ("🔍 商品查詢", "商品查詢"),
+    ("🏥 理賠協助", "理賠協助"),
     ("🧭 保單規劃", "保單規劃"),
-    ("💡 為什麼要保險", "為什麼需要保險"),
-    ("🧾 保費體檢", "保費體檢"),
-    ("👨‍👩‍👧 家庭保單", "家庭保單"),
-    ("📦 理賠懶人包", "理賠懶人包"),
-    ("🔄 同步保單", "同步保單"),
-    ("👨‍💼 找顧問", "找顧問"),
     ("📋 主選單", "主選單"),
 ]
 
@@ -57,274 +49,73 @@ def _truncate(text: str, limit: int) -> str:
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
+def _menu_button(label, data=None, text=None, primary=False, color=None):
+    if data:
+        action = {"type": "postback", "label": label, "data": data,
+                  "displayText": label.split(" ", 1)[-1]}
+    else:
+        action = {"type": "message", "label": label, "text": text}
+    btn = {"type": "button", "height": "sm", "action": action,
+           "style": "primary" if primary else "secondary"}
+    if color:
+        btn["color"] = color
+    return btn
+
+
+def _menu_group(title, buttons):
+    return ([{"type": "separator", "margin": "md"},
+             {"type": "text", "text": title, "weight": "bold",
+              "size": "sm", "color": "#1E3A5F"}] + buttons)
+
+
 def build_insurance_main_menu() -> FlexMessage:
+    """主選單分組：我的保障／規劃與商品／理賠／其他。"""
+    contents = []
+    contents += _menu_group("📊 我的保障", [
+        _menu_button("📊 保單健診", "action=run_policy_checkup", primary=True, color="#2F855A"),
+        _menu_button("🧾 保費體檢", "action=premium_checkup"),
+        _menu_button("👨‍👩‍👧 家庭保單", "action=family_menu"),
+        _menu_button("📸 上傳保單照片", "action=guide_upload_policy"),
+    ])
+    contents += _menu_group("🧭 規劃與商品", [
+        _menu_button("🧭 保單規劃", "action=start_planning", primary=True, color="#2B6CB0"),
+        _menu_button("🔍 商品查詢／比較", "action=product_categories"),
+        _menu_button("💡 為什麼需要保險", "action=edu_menu"),
+        _menu_button("📄 條款查詢", "action=terms_query"),
+    ])
+    contents += _menu_group("🏥 理賠", [
+        _menu_button("🏥 理賠協助", "action=start_claim_assist", primary=True, color="#1F618D"),
+    ])
+    contents += _menu_group("⚙️ 其他", [
+        _menu_button("🔄 同步保單", "action=sync_policies"),
+        _menu_button("👨‍💼 找顧問", "action=contact_advisor"),
+        _menu_button("🔒 隱私權", text="隱私權"),
+        _menu_button("📜 免責聲明", text="免責聲明"),
+        _menu_button("🗑️ 刪除我的資料", text="刪除我的資料"),
+        _menu_button("🧹 清除記憶", "action=clear_memory"),
+        _menu_button("🧑‍💼 顧問註冊", "action=register_agent"),
+        _menu_button("🎫 我的推薦碼", "action=my_referral"),
+        _menu_button("📄 條款版本", text="條款版本"),
+    ])
     bubble_dict = {
-        "type": "bubble",
-        "size": "mega",
-        "header": {
-            "type": "box",
-            "layout": "vertical",
-            "backgroundColor": "#1E3A5F",
-            "paddingAll": "18px",
-            "contents": [
-                {"type": "text", "text": "🛡️ 智慧保險隨身助理", "color": "#FFFFFF", "weight": "bold", "size": "lg"},
-                {
-                    "type": "text",
-                    "text": "請選擇服務項目，或直接輸入問題／傳送保單照片",
-                    "color": "#D0E1F9",
-                    "size": "xs",
-                    "wrap": True,
-                    "margin": "sm",
-                },
-            ],
-        },
-        "body": {
-            "type": "box",
-            "layout": "vertical",
-            "spacing": "md",
-            "paddingAll": "16px",
-            "contents": [
-                {"type": "text", "text": "常用快捷功能", "weight": "bold", "size": "sm", "color": "#555555"},
-                {
-                    "type": "button",
-                    "style": "primary",
-                    "color": "#2F855A",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "📊 我的保單健診與保費摘要",
-                        "data": "action=run_policy_checkup",
-                        "displayText": "保單健診",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "primary",
-                    "color": "#2B6CB0",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "📸 上傳保單自動整理",
-                        "data": "action=guide_upload_policy",
-                        "displayText": "我想上傳保單照片進行整理",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "primary",
-                    "color": "#1F618D",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "🏥 就醫前理賠預審",
-                        "data": "action=start_preclaim",
-                        "displayText": "理賠預審",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "📚 選擇／切換查詢的保單",
-                        "data": "action=show_policy_selector",
-                        "displayText": "切換保單",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "message",
-                        "label": "📖 查詢等待期與理賠項目",
-                        "text": "請幫我說明目前這份保單的疾病等待期是幾天，以及主要的理賠項目有哪些？",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "message",
-                        "label": "🏥 理賠申請應備文件",
-                        "text": "依照這份保單條款，申請理賠時需要準備哪些文件？",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "📄 條款查詢",
-                        "data": "action=terms_query",
-                        "displayText": "條款查詢",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "🔍 商品查詢／比較",
-                        "data": "action=product_categories",
-                        "displayText": "商品查詢",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "🧭 保單規劃（性別/年齡/預算）",
-                        "data": "action=start_planning",
-                        "displayText": "保單規劃",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "💡 為什麼需要保險",
-                        "data": "action=edu_menu",
-                        "displayText": "為什麼需要保險",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "🧾 保費體檢／無痛換約",
-                        "data": "action=premium_checkup",
-                        "displayText": "保費體檢",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "👨‍👩‍👧 家庭保單關係網",
-                        "data": "action=family_menu",
-                        "displayText": "家庭保單",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "📦 理賠申請懶人包",
-                        "data": "action=claim_pack_start",
-                        "displayText": "理賠懶人包",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "🔄 同步保單",
-                        "data": "action=sync_policies",
-                        "displayText": "同步保單",
-                    },
-                },
-                {"type": "separator", "margin": "md"},
-                {"type": "text", "text": "顧問功能", "weight": "bold", "size": "sm", "color": "#555555"},
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "🧑‍💼 顧問註冊",
-                        "data": "action=register_agent",
-                        "displayText": "顧問註冊",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "secondary",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "🎫 我的推薦碼",
-                        "data": "action=my_referral",
-                        "displayText": "我的推薦碼",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "link",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "👨‍💼 找顧問 / 預約專人健診",
-                        "data": "action=contact_advisor",
-                        "displayText": "我想預約專人進行保單健診",
-                    },
-                },
-                {
-                    "type": "button",
-                    "style": "link",
-                    "height": "sm",
-                    "action": {
-                        "type": "postback",
-                        "label": "🧹 清除記憶",
-                        "data": "action=clear_memory",
-                        "displayText": "清除記憶",
-                    },
-                },
-                {"type": "separator", "margin": "md"},
-                {"type": "text", "text": "隱私與資料", "weight": "bold", "size": "sm", "color": "#555555"},
-                {
-                    "type": "button",
-                    "style": "link",
-                    "height": "sm",
-                    "action": {"type": "message", "label": "🔒 隱私權告知", "text": "隱私權"},
-                },
-                {
-                    "type": "button",
-                    "style": "link",
-                    "height": "sm",
-                    "action": {"type": "message", "label": "📄 條款版本日期", "text": "條款版本"},
-                },
-                {
-                    "type": "button",
-                    "style": "link",
-                    "height": "sm",
-                    "action": {"type": "message", "label": "🗑️ 刪除我的資料", "text": "刪除我的資料"},
-                },
-            ],
-        },
-        "footer": {
-            "type": "box",
-            "layout": "vertical",
-            "paddingAll": "10px",
-            "contents": [
-                {
-                    "type": "text",
-                    "text": "💡 輸入「選單」叫出功能、「切換保單」更換商品、「清除記憶」重新開始",
-                    "size": "xxs",
-                    "color": "#888888",
-                    "align": "center",
-                    "wrap": True,
-                }
-            ],
-        },
+        "type": "bubble", "size": "mega",
+        "header": {"type": "box", "layout": "vertical",
+                   "backgroundColor": "#1E3A5F", "paddingAll": "18px",
+                   "contents": [
+                       {"type": "text", "text": "🛡️ 智慧保險隨身助理",
+                        "color": "#FFFFFF", "weight": "bold", "size": "lg"},
+                       {"type": "text", "wrap": True, "size": "xs",
+                        "color": "#D0E1F9", "margin": "sm",
+                        "text": "點下面分組，或直接打字問問題／傳保單照片"}]},
+        "body": {"type": "box", "layout": "vertical", "spacing": "sm",
+                 "paddingAll": "16px", "contents": contents},
+        "footer": {"type": "box", "layout": "vertical", "paddingAll": "10px",
+                   "contents": [{"type": "text", "wrap": True, "size": "xxs",
+                                 "color": "#888888", "align": "center",
+                                 "text": "💡 常用功能在輸入框上方 4 顆快捷按鈕"}]},
     }
-    return FlexMessage(alt_text="智慧保險隨身助理功能選單", contents=FlexContainer.from_dict(bubble_dict))
+    return FlexMessage(alt_text="智慧保險隨身助理功能選單",
+                       contents=FlexContainer.from_dict(bubble_dict))
 
 
 def _policy_button(p: dict) -> dict:

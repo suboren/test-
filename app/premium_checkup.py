@@ -21,6 +21,7 @@ from urllib.parse import urlencode
 
 from linebot.v3.messaging import FlexContainer, FlexMessage
 
+from app import plain_reply
 from app.policy_analytics import _classify_coverage, _parse_coverage_amount
 from app.policy_sync import parse_amount, parse_freq
 from app.preclaim_calc import fmt_money, mask_policy_number
@@ -29,15 +30,12 @@ logger = logging.getLogger("insurance-line-bot")
 
 TRIGGERS = ("保費體檢", "保費瘦身", "無痛換約", "換約評估", "保單瘦身")
 DISCLAIMER = (
-    "⚠️ 保費體檢依建檔資料與一般原則試算，僅供討論，不構成解約/投保建議；"
-    "解約可能有解約金損失、保障中斷與等待期重算，實際保費與核保結果"
-    "依年齡、性別、體況與各保險公司條款為準，調整前請由顧問逐張核對。"
+    "⚠️ 這是粗估討論，不是叫你解約。解約可能少拿錢、保障中斷、"
+    "新保單要重新等，調整前請顧問逐張核對。"
 )
 INTRO = (
-    "🧾 保費體檢：我會掃描你建檔的保單，找出重複性高、CP 值低的險種"
-    "（終身醫療、還本/儲蓄佔保費高、重複醫療附約），"
-    "用保費佔比 vs 保額佔比算給你看，並試算調整的機會成本。\n"
-    "⚠️ 換約前一定先做健康告知檢核，體況不佳切勿先解舊單。"
+    "🧾 保費體檢：幫你找重複買、保費高但保障少的保單。\n"
+    "⚠️ 換約前先做健康檢核，身體有狀況不要先解舊單。"
 )
 
 SAVINGS_WORDS = ("還本", "增額", "利率變動", "年金", "儲蓄", "美元", "外幣")
@@ -242,12 +240,61 @@ def format_report_text(report: PremiumReport) -> str:
         lines.append("仍建議定期檢視保障缺口（輸入「保單健診」看額度是否足夠）。")
     lines += [
         "",
-        "🛡️ 換約防呆：任何解約/換約前，先點下方「健康告知檢核」逐項確認；"
-        "有體況切勿先解舊單，避免新單拒保、舊單已解的空窗期。",
+        "🛡️ 換約前先點「健康告知檢核」逐項確認；"
+        "身體有狀況不要先解舊單，避免新單買不到、舊單又沒了。",
         "",
         DISCLAIMER,
     ]
-    return "\n".join(lines)
+    return plain_reply.plainify(plain_reply.dedupe_lines("\n".join(lines)))
+
+
+def short_report_text(report: PremiumReport) -> str:
+    """第一層短結論：幾項要檢討、一年花多少、先做什麼。"""
+    if not report.items:
+        return plain_reply.short_text(format_report_text(report), max_lines=4)
+    lines = ["🧾 先看結論",
+             f"📋 {report.policy_count} 張保單，一年約 {fmt_money(report.total_premium)}。"]
+    if report.flagged:
+        lines.append(f"🟡 有 {len(report.flagged)} 項可以先檢討，"
+                     f"一年約 {fmt_money(report.candidate_premium)}。")
+        lines.append("👉 先做健康檢核，不要直接解約。")
+    else:
+        lines.append("🟢 沒看到明顯重複買或保費高保障少的保單。")
+    lines.append("👇 點「看為什麼」看哪幾張、為什麼。")
+    return plain_reply.short_text("\n".join(lines))
+
+
+def reason_report_text(report: PremiumReport) -> str:
+    """第二層：被標示保單與原因（不含完整試算表）。"""
+    if not report.flagged:
+        return short_report_text(report)
+    lines = ["🤔 為什麼這幾項要先檢討"]
+    for item in report.flagged[:8]:
+        lines.append(f"🟡 {item.label}：一年 {fmt_money(item.annual_premium)}"
+                     f"（保費佔 {item.premium_share:.0%}）")
+        for flag in item.flags[:2]:
+            lines.append(f"　{flag}")
+    lines += ["", "💰 省下來的錢可以怎麼用："] + opportunity_lines(report)[:3]
+    return plain_reply.plainify(plain_reply.dedupe_lines("\n".join(lines)))
+
+
+def detail_report_text(report: PremiumReport) -> str:
+    return format_report_text(report)
+
+
+def short_health_text(checked) -> str:
+    checked = [c for c in (checked or []) if c in HEALTH_LABELS]
+    if checked:
+        return plain_reply.short_text(
+            "⛔ 先不要解舊單\n"
+            "🔴 你有身體狀況項目，新保單可能買不到或變貴。\n"
+            "👉 順序：保留舊單 → 先買新單 → 審核通過 → 再決定舊單。\n"
+            "👇 點「看詳細說明」看完整提醒。")
+    return plain_reply.short_text(
+        "✅ 健康檢核：五項都沒有\n"
+        "🟢 可以評估換約，但順序不能顛倒。\n"
+        "👉 先買新單、審核通過、等新保單開始賠，再解舊單。\n"
+        "👇 點「看詳細說明」看五個步驟。")
 
 
 # ---------------------------------------------------------------- 健康檢核
@@ -347,21 +394,33 @@ def build_report_card(report: PremiumReport) -> FlexMessage:
     flagged = report.flagged
     body = [
         {"type": "text", "wrap": True, "size": "sm",
-         "text": f"已建檔 {report.policy_count} 張保單、{len(report.items)} 項保障，"
-                 f"推估總年繳約 {fmt_money(report.total_premium)}。"},
+         "text": f"📋 {report.policy_count} 張保單、{len(report.items)} 項保障"},
+        {"type": "text", "wrap": True, "size": "xl", "weight": "bold",
+         "color": "#744210",
+         "text": f"一年約 {fmt_money(report.total_premium)}"},
     ]
     if flagged:
         body.append({"type": "text", "wrap": True, "size": "sm", "weight": "bold",
                      "margin": "md",
-                     "text": f"🔍 冗餘/低 CP 值候選 {len(flagged)} 項，"
-                             f"年繳合計約 {fmt_money(report.candidate_premium)}"})
+                     "text": f"🟡 有 {len(flagged)} 項可以先檢討，"
+                             f"一年約 {fmt_money(report.candidate_premium)}"})
         for item in flagged[:5]:
-            body.append({"type": "text", "wrap": True, "size": "xs", "margin": "sm",
-                         "text": f"• {item.label}\n年繳 {fmt_money(item.annual_premium)}"
-                                 f"（保費佔 {item.premium_share:.0%}）"})
+            body.append({"type": "text", "wrap": True, "size": "sm", "margin": "sm",
+                         "text": f"🟡 {item.label}"})
+            body.append({"type": "text", "wrap": True, "size": "lg",
+                         "weight": "bold", "color": "#9C4221",
+                         "text": f"一年 {fmt_money(item.annual_premium)}"
+                                 f"（佔保費 {item.premium_share:.0%}）"})
+            body.append({"type": "box", "layout": "horizontal", "height": "8px",
+                         "backgroundColor": "#EAEDED", "cornerRadius": "4px",
+                         "contents": [{"type": "box", "layout": "vertical",
+                                       "height": "8px",
+                                       "width": f"{max(min(item.premium_share * 100, 100), 2):.0f}%",
+                                       "backgroundColor": "#DD6B20",
+                                       "cornerRadius": "4px", "contents": []}]})
     else:
         body.append({"type": "text", "wrap": True, "size": "sm", "margin": "md",
-                     "text": "✅ 未偵測到明顯重複或低 CP 值險種。"})
+                     "text": "🟢 沒看到明顯重複買或保費高保障少的保單。"})
     body.append({"type": "text", "wrap": True, "size": "xs", "color": "#888888",
                  "margin": "md",
                  "text": "換約前務必先做健康告知檢核，有體況切勿先解舊單。"})
@@ -374,7 +433,8 @@ def build_report_card(report: PremiumReport) -> FlexMessage:
         "body": {"type": "box", "layout": "vertical", "spacing": "sm",
                  "paddingAll": "16px", "contents": body},
         "footer": {"type": "box", "layout": "vertical", "spacing": "sm",
-                   "paddingAll": "12px", "contents": [
+                   "paddingAll": "12px", "contents":
+                       plain_reply.detail_buttons("premium") + [
                        _button("🛡️ 健康告知檢核（換約前必做）", "premium_health_check",
                                "健康告知檢核", primary=True),
                        _button("👨‍💼 找顧問評估換約", "contact_advisor", "找顧問"),
