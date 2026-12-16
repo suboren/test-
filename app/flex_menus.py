@@ -21,6 +21,7 @@ QUICK_REPLY_ITEMS = [
     ("📄 條款查詢", "條款查詢"),
     ("🔍 商品查詢", "商品查詢"),
     ("🧭 保單規劃", "保單規劃"),
+    ("💡 為什麼要保險", "為什麼需要保險"),
     ("🔄 同步保單", "同步保單"),
     ("👨‍💼 找顧問", "找顧問"),
     ("📋 主選單", "主選單"),
@@ -179,6 +180,17 @@ def build_insurance_main_menu() -> FlexMessage:
                         "label": "🧭 保單規劃（性別/年齡/預算）",
                         "data": "action=start_planning",
                         "displayText": "保單規劃",
+                    },
+                },
+                {
+                    "type": "button",
+                    "style": "secondary",
+                    "height": "sm",
+                    "action": {
+                        "type": "postback",
+                        "label": "💡 為什麼需要保險",
+                        "data": "action=edu_menu",
+                        "displayText": "為什麼需要保險",
                     },
                 },
                 {

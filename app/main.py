@@ -60,6 +60,7 @@ from app import preclaim
 from app import preclaim_calc
 from app import product_catalog
 from app import policy_planning
+from app import insurance_education
 from app import privacy
 from app.db import db as flywheel_db
 from app import notifications
@@ -1066,6 +1067,20 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
             _send(api, event, [TextMessage(text="✅ 已收到您的諮詢需求，專人會在您方便的時段與您聯繫！")])
         return
 
+    if insurance_education.is_trigger(user_text):
+        _send(api, event, attach_quick_reply(
+            [insurance_education.build_topic_card()]))
+        return
+
+    if insurance_education.is_concern_text(user_text):
+        _start_loading(api, event)
+        _send(api, event, attach_quick_reply([
+            TextMessage(text=to_line_text(
+                insurance_education.respond_to_concern(user_text))),
+            insurance_education.build_next_step_card(),
+        ]))
+        return
+
     dedupe_key = f"{user_key}:{_normalize_question(user_text)}"
     if question_dedupe.check_and_mark(dedupe_key):
         _send(api, event, [TextMessage(text="這個問題剛剛回答過了，請參考上一則回覆 🙏\n想查其他保單或換個問法，直接傳給我就可以。")])
@@ -1110,6 +1125,21 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
     if action == "delete_my_data_cancel":
         _send(api, event, attach_quick_reply(
             [TextMessage(text="好的，已取消刪除，您的資料完整保留。")]))
+        return
+
+    if action == "edu_menu":
+        _send(api, event, attach_quick_reply(
+            [insurance_education.build_topic_card()]))
+        return
+
+    if action == "edu_topic":
+        _send(api, event, attach_quick_reply(
+            insurance_education.messages_for_topic(params.get("topic", [""])[0])))
+        return
+
+    if action == "edu_concern":
+        _send(api, event, attach_quick_reply(
+            insurance_education.messages_for_concern(params.get("code", [""])[0])))
         return
 
     if action == "start_planning":
