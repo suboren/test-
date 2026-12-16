@@ -65,6 +65,7 @@ from app import premium_checkup
 from app import family_policies
 from app import claim_pack
 from app import deidentify
+from app import benefit_summary as benefit_summary_mod
 from app import plain_reply
 from app import privacy
 from app.db import db as flywheel_db
@@ -415,6 +416,10 @@ def _load_checkup_summary(user_id: str):
             summary = summarize_user_policies(all_rows, target_user_id=user_id)
             logger.info("健診 Sheets 讀取耗時 %.2fs rows=%s",
                         time.perf_counter() - t0, len(all_rows))
+    try:
+        summary.benefit_summary = flywheel_db.get_benefit_summary(user_id)
+    except Exception:
+        logger.exception("讀取保障彙總失敗，健診改用保額加總口徑")
     with _checkup_cache_lock:
         _checkup_cache[user_id] = (now, summary)
     return summary, None
@@ -491,6 +496,34 @@ def _send_detail(api: MessagingApi, event, user_key: str,
         [TextMessage(text=to_line_text(text))]))
 
 
+def _handle_benefit_summary_text(api, event, user_key: str, user_text: str) -> None:
+    """「保障彙總」查看；「保障彙總建檔」+多行「項目 金額」建檔（實際給付口徑）。"""
+    if user_text == "保障彙總":
+        bs = flywheel_db.get_benefit_summary(user_key)
+        text = (benefit_summary_mod.format_benefit_summary_text(bs) if bs else
+                "尚未建檔保障彙總。輸入「保障彙總建檔」後換行逐項輸入，例如：\n"
+                "一般身故 500萬\n意外身故 800萬\n醫療實支雜費限額 20萬\n"
+                "疾病住院日額 3000~5000/天\n建檔後健診改依實際給付判斷，不再用保額加總。")
+        _send(api, event, attach_quick_reply([TextMessage(text=text)]))
+        return
+    body = user_text[len("保障彙總建檔"):].strip()
+    bs = benefit_summary_mod.parse_benefit_summary_text(body, user_key)
+    if not bs:
+        _send(api, event, attach_quick_reply([TextMessage(text=(
+            "沒讀到可建檔的項目。請用「保障彙總建檔」換行後逐項輸入，"
+            "例如「一般身故 500萬」。"))]))
+        return
+    if not flywheel_db.save_benefit_summary(user_key, bs):
+        _send(api, event, attach_quick_reply([TextMessage(text=(
+            "目前資料庫未啟用，保障彙總無法儲存，請稍後再試。"))]))
+        return
+    with _checkup_cache_lock:
+        _checkup_cache.pop(user_key, None)
+    _send(api, event, attach_quick_reply([TextMessage(text=(
+        f"✅ 已建檔保障彙總 {len(bs.items)} 項，健診改依實際給付判斷。\n"
+        + benefit_summary_mod.format_benefit_summary_text(bs)))]))
+
+
 def _run_checkup(api: MessagingApi, event, user_id: str) -> None:
     """圖表卡片+問題卡先 reply，AI 建議背景產生後 push，不等 Gemini。"""
     _start_loading(api, event)
@@ -499,7 +532,7 @@ def _run_checkup(api: MessagingApi, event, user_id: str) -> None:
     if error:
         _send(api, event, [TextMessage(text=error)])
         return
-    if summary.matched_rows == 0:
+    if summary.matched_rows == 0 and not summary.benefit_summary:
         _send(api, event, [TextMessage(text=(
             "目前在系統中還找不到您的保單建檔紀錄喔！📋\n\n"
             "您可以先傳送清晰的「保單首頁」或「保障明細表」照片給我，"
@@ -1383,6 +1416,11 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
         _clear_user_state(user_key)
         _send(api, event, attach_quick_reply(
             [TextMessage(text="已為您清除先前的對話紀錄，我們重新開始查詢吧！")]))
+        return
+
+    if user_text == "保障彙總" or user_text.startswith("保障彙總建檔"):
+        if _require_consent(api, event, user_key, "保障彙總"):
+            _handle_benefit_summary_text(api, event, user_key, user_text)
         return
 
     if user_text in CHECKUP_COMMANDS:

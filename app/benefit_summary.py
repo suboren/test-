@@ -1,0 +1,188 @@
+"""保障彙總（實際給付）資料層。
+
+健診舊口徑把每張保單的「保額」直接加總，與實際給付彙總差距很大
+（例：壽險保額加總 137.8 萬 vs 一般身故給付 723.83 萬），會誤判缺口。
+本模組提供結構化「保障彙總」：使用者上傳保障彙總圖辨識或文字輸入建檔後，
+健診優先以給付類別（身故/意外/醫療實支/癌症/重大傷病/長照/住院日額）
+呈現與判斷；無彙總時才用保額加總，並明確標示口徑。
+金額一律存元（float）；區間以 amount_min/amount_max 表示，
+unit: lump（一次給付/限額）| daily（日額）| monthly（月給付）。
+個人數字只存在使用者自己的紀錄，不寫死在程式碼。
+"""
+import re
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional, Tuple
+
+CATEGORIES = ["身故保障", "意外保障", "醫療實支", "癌症保障",
+              "重大傷病", "長期照護", "住院日額", "其他給付"]
+
+HEADLINE_RULES: Dict[str, Tuple[List[str], Optional[Tuple[float, float]]]] = {
+    "身故保障": (["一般身故", "身故"], (3_000_000, 5_000_000)),
+    "意外保障": (["意外身故", "意外失能"], (2_000_000, 3_000_000)),
+    "醫療實支": (["雜費限額", "雜費", "醫療限額"], (200_000, 300_000)),
+    "癌症保障": (["癌症初次", "初次罹癌", "癌症手術"], (1_000_000, 2_000_000)),
+    "重大傷病": (["重大傷病", "重大疾病", "特定傷病"], (1_000_000, 2_000_000)),
+    "長期照護": (["長期照護", "長照"], None),
+    "住院日額": (["疾病住院日額", "住院日額"], None),
+}
+
+_LABEL_RULES: List[Tuple[str, List[str]]] = [
+    ("癌症保障", ["癌症", "防癌"]),
+    ("重大傷病", ["重大傷病", "重大疾病", "特定傷病"]),
+    ("長期照護", ["長期照護", "長照", "失能扶助"]),
+    ("醫療實支", ["實支", "雜費", "病房費", "門診手術", "住院手術",
+                  "重大手術", "醫療限額", "終身醫療"]),
+    ("意外保障", ["意外", "燒燙傷", "骨折"]),
+    ("住院日額", ["住院日額", "日額"]),
+    ("身故保障", ["身故", "壽險", "喪葬"]),
+]
+
+
+def classify_label(label: str) -> str:
+    for category, keywords in _LABEL_RULES:
+        if any(kw in label for kw in keywords):
+            return category
+    return "其他給付"
+
+
+@dataclass
+class BenefitItem:
+    category: str
+    label: str
+    amount_min: float
+    amount_max: Optional[float] = None
+    unit: str = "lump"
+
+    @property
+    def amount(self) -> float:
+        return self.amount_max if self.amount_max is not None else self.amount_min
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"category": self.category, "label": self.label,
+                "amount_min": self.amount_min, "amount_max": self.amount_max,
+                "unit": self.unit}
+
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "BenefitItem":
+        return cls(
+            category=str(d.get("category") or classify_label(str(d.get("label", "")))),
+            label=str(d.get("label", "")),
+            amount_min=float(d.get("amount_min") or 0),
+            amount_max=(float(d["amount_max"]) if d.get("amount_max") is not None else None),
+            unit=str(d.get("unit") or "lump"))
+
+
+@dataclass
+class BenefitSummary:
+    user_id: str
+    items: List[BenefitItem] = field(default_factory=list)
+    source: str = "manual"
+    updated_at: str = ""
+
+    def __bool__(self) -> bool:
+        return bool(self.items)
+
+    def by_category(self) -> Dict[str, List[BenefitItem]]:
+        out: Dict[str, List[BenefitItem]] = {}
+        for cat in CATEGORIES:
+            rows = [i for i in self.items if i.category == cat]
+            if rows:
+                out[cat] = rows
+        return out
+
+    def headline(self, category: str) -> Optional[BenefitItem]:
+        rows = [i for i in self.items if i.category == category]
+        if not rows:
+            return None
+        keywords, _ = HEADLINE_RULES.get(category, ([], None))
+        for kw in keywords:
+            for item in rows:
+                if kw in item.label and item.unit == "lump":
+                    return item
+        lump = [i for i in rows if i.unit == "lump"]
+        return max(lump, key=lambda i: i.amount) if lump else rows[0]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"user_id": self.user_id, "source": self.source,
+                "updated_at": self.updated_at,
+                "items": [i.to_dict() for i in self.items]}
+
+    @classmethod
+    def from_dict(cls, d: Optional[Dict[str, Any]], user_id: str = "") -> Optional["BenefitSummary"]:
+        if not d or not d.get("items"):
+            return None
+        return cls(user_id=str(d.get("user_id") or user_id),
+                   items=[BenefitItem.from_dict(i) for i in d["items"]],
+                   source=str(d.get("source") or "manual"),
+                   updated_at=str(d.get("updated_at") or ""))
+
+
+def format_amount(item: BenefitItem) -> str:
+    def one(v: float) -> str:
+        if item.unit == "daily":
+            return f"{v:,.0f} 元"
+        if abs(v) >= 10_000:
+            s = f"{v / 10_000:,.2f}".rstrip("0").rstrip(".")
+            return f"{s} 萬元"
+        return f"{v:,.0f} 元"
+    if item.amount_max is not None and item.amount_max != item.amount_min:
+        text = f"{one(item.amount_min)}~{one(item.amount_max)}"
+    else:
+        text = one(item.amount_min)
+    if item.unit == "daily":
+        text += "/天"
+    elif item.unit == "monthly":
+        text += "/月"
+    return text
+
+
+def format_benefit_summary_text(summary: BenefitSummary) -> str:
+    lines = ["🛡️ 保障彙總（實際給付口徑）"]
+    for category, rows in summary.by_category().items():
+        lines.append(f"【{category}】")
+        for item in rows:
+            lines.append(f"• {item.label}：{format_amount(item)}")
+    lines.append("※ 依您建檔的保障彙總，實際給付以保單條款為準。")
+    return "\n".join(lines)
+
+
+_AMOUNT_RE = re.compile(
+    r"([0-9]+(?:\.[0-9]+)?)\s*(億|萬|千)?\s*(?:[~～\-–—至]\s*"
+    r"([0-9]+(?:\.[0-9]+)?)\s*(億|萬|千)?)?")
+_UNIT_MULT = {"億": 100_000_000, "萬": 10_000, "千": 1_000}
+
+
+def _to_yuan(number: str, unit: Optional[str], fallback_unit: Optional[str]) -> float:
+    return float(number) * _UNIT_MULT.get(unit or fallback_unit or "", 1)
+
+
+def parse_benefit_summary_text(text: str, user_id: str,
+                               source: str = "manual") -> BenefitSummary:
+    """解析使用者文字建檔，每行「項目 金額」，例：一般身故 723.83萬、
+    意外失能 40.5~360萬、疾病住院日額 6500~11500/天、長期照護每月 1.5~3萬。
+    無法解析的行略過；同 label 後者覆蓋前者。"""
+    items: Dict[str, BenefitItem] = {}
+    for raw in (text or "").splitlines():
+        line = raw.strip().strip("•·-、，,")
+        if not line:
+            continue
+        match = _AMOUNT_RE.search(line)
+        if not match:
+            continue
+        label = line[:match.start()].strip(" ：:，,、")
+        if not label:
+            continue
+        unit = "lump"
+        if "/天" in line or "／天" in line or "日額" in label or "每日" in label:
+            unit = "daily"
+        elif "/月" in line or "／月" in line or "每月" in label:
+            unit = "monthly"
+        lo = _to_yuan(match.group(1), match.group(2), match.group(4))
+        hi = (_to_yuan(match.group(3), match.group(4), match.group(2))
+              if match.group(3) else None)
+        if hi is not None and hi < lo:
+            lo, hi = hi, lo
+        items[label] = BenefitItem(category=classify_label(label), label=label,
+                                   amount_min=lo, amount_max=hi, unit=unit)
+    return BenefitSummary(user_id=user_id, items=list(items.values()),
+                          source=source)

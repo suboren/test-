@@ -36,7 +36,10 @@ CHECKUP_SYSTEM_INSTRUCTION = f"""
    每點一行、圖示開頭；不要用術語（風險轉嫁、配置、門檻、基準下限），
    改說「出事時不用自己全付、這樣分錢、大概需要多少、至少要有」。
    完整數字依據使用者點「看為什麼」才展開，這裡不要整段貼上。
-7. 免責聲明只放在最後一行，不要在結論中稀釋判斷：
+7. 若結構化明細含 benefit_summary（保障彙總/實際給付），缺口判斷一律以它為準，
+   coverage_by_category 的保額加總僅供對照、不得用來判不足；無 benefit_summary 時
+   必須明說目前是保額加總口徑、可能與實際給付不同，請使用者上傳保障彙總圖修正。
+8. 免責聲明只放在最後一行，不要在結論中稀釋判斷：
    「{CHECKUP_DISCLAIMER}」
 """
 
@@ -48,12 +51,15 @@ def _serialize_summary_for_prompt(summary: UserPolicySummary) -> str:
         "estimated_annual_premium_yuan": round(summary.estimated_annual_premium),
         "premium_notes": list(dict.fromkeys(summary.premium_notes)),
         "coverage_by_category": summary.coverage_by_category,
+        "coverage_basis": summary.coverage_basis,
+        "benefit_summary": (summary.benefit_summary.to_dict()
+                            if summary.benefit_summary else None),
     }
     return json.dumps(payload, ensure_ascii=False, indent=2)
 
 
 def generate_policy_checkup_guide(summary: UserPolicySummary) -> str:
-    if summary.matched_rows == 0:
+    if summary.matched_rows == 0 and not summary.benefit_summary:
         return (
             "目前沒有保單明細紀錄，無法判斷保障缺口——這是資料缺口，不是保障充足。\n"
             "請上傳保單首頁或保障明細照片建檔，我就能依實際數字給結論。"

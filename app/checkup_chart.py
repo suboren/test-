@@ -119,9 +119,71 @@ def _bar_row(category: str, amount: float, maximum: float, total: float,
     }
 
 
+_BENEFIT_COLORS = {
+    "身故保障": "#1B4F72", "意外保障": "#E67E22", "醫療實支": "#117864",
+    "癌症保障": "#C0392B", "重大傷病": "#8E44AD", "長期照護": "#2E86C1",
+    "住院日額": "#148F77", "其他給付": "#7D8A99",
+}
+
+
+def _benefit_body(summary: UserPolicySummary) -> List[dict]:
+    """保障彙總口徑：給付類別代表額 bar + 項目明細 + 住院日額區。"""
+    from app.benefit_summary import HEADLINE_RULES, format_amount
+    bs = summary.benefit_summary
+    body: List[dict] = [_text("🛡️ 實際給付彙總（🟢夠了 🟡差一點 🔴不夠）",
+                              weight="bold", size="md", color="#1B4F72",
+                              margin="lg")]
+    headlines = []
+    for category, rows in bs.by_category().items():
+        head = bs.headline(category)
+        if head is not None and head.unit == "lump":
+            headlines.append((category, head))
+    maximum = max((h.amount for _, h in headlines), default=0.0)
+    for category, head in headlines:
+        bench = HEADLINE_RULES.get(category, ([], None))[1]
+        if bench:
+            light, light_label, light_color = plain_reply.status_light(
+                head.amount / bench[1] if bench[1] else 0)
+            status = f"{light} {light_label}"
+        else:
+            status, light_color = "⚪ 先看金額", "#5D6D7E"
+        body.append({
+            "type": "box", "layout": "vertical", "spacing": "xs",
+            "margin": "md", "contents": [
+                {"type": "box", "layout": "horizontal", "contents": [
+                    _text(f"{plain_reply.category_icon(category)} {category}",
+                          size="sm", weight="bold", color="#2C3E50", flex=3),
+                    _text(status, size="sm", weight="bold",
+                          color=light_color, align="end", flex=2)]},
+                _text(f"{head.label} {format_amount(head)}", size="lg",
+                      weight="bold", color="#1B4F72"),
+                {"type": "box", "layout": "horizontal", "height": "10px",
+                 "backgroundColor": _TRACK_COLOR, "cornerRadius": "5px",
+                 "contents": [{"type": "box", "layout": "vertical",
+                               "height": "10px",
+                               "width": f"{bar_percent(head.amount, maximum):g}%",
+                               "backgroundColor": _BENEFIT_COLORS.get(category, "#2E86C1"),
+                               "cornerRadius": "5px", "contents": []}]},
+            ]})
+        for item in bs.by_category()[category]:
+            if item is not head and item.unit == "lump":
+                body.append(_text(f"• {item.label}：{format_amount(item)}",
+                                  size="xs", color="#5D6D7E"))
+    daily = [i for i in bs.items if i.unit in ("daily", "monthly")]
+    if daily:
+        body.append(_text("🏥 住院日額 / 月給付", weight="bold", size="sm",
+                          color="#2E4053", margin="lg"))
+        for item in daily:
+            body.append(_text(f"• {item.label}：{format_amount(item)}",
+                              size="sm", color="#2C3E50"))
+    body.append(_text("※ 依您建檔的保障彙總（實際給付），不以保額加總判斷缺口。",
+                      size="xs", color="#808B96", margin="md"))
+    return body
+
+
 def build_checkup_chart_bubble(summary: UserPolicySummary) -> Optional[dict]:
     """組 Flex bubble dict；無建檔資料回 None（呼叫端維持引導文字）。"""
-    if summary.matched_rows == 0:
+    if summary.matched_rows == 0 and not summary.benefit_summary:
         return None
 
     categories = _sorted_categories(summary)
@@ -137,11 +199,15 @@ def build_checkup_chart_bubble(summary: UserPolicySummary) -> Optional[dict]:
                      f"約 {summary.estimated_annual_premium:,.0f} 元"),
         ]},
         {"type": "separator", "margin": "lg"},
-        _text("🛡️ 各種保障有多少（🟢夠了 🟡差一點 🔴不夠）", weight="bold", size="md",
-              color="#1B4F72", margin="lg"),
     ]
+    if not summary.benefit_summary:
+        body.append(_text("🛡️ 各種保障有多少（🟢夠了 🟡差一點 🔴不夠）",
+                          weight="bold", size="md", color="#1B4F72",
+                          margin="lg"))
 
-    if numeric:
+    if summary.benefit_summary:
+        body.extend(_benefit_body(summary))
+    elif numeric:
         for i, (category, amount) in enumerate(numeric):
             color = CATEGORY_COLORS.get(
                 category, _FALLBACK_COLORS[i % len(_FALLBACK_COLORS)])
@@ -150,14 +216,20 @@ def build_checkup_chart_bubble(summary: UserPolicySummary) -> Optional[dict]:
         body.append(_text("尚無可辨識的固定保額（計畫別/日額型保障見下方）",
                           size="sm", color="#5D6D7E", margin="md"))
 
-    extras = [f"{cat}：{'、'.join(items)}"
-              for cat, _, items in categories if items]
+    extras = ([] if summary.benefit_summary else
+              [f"{cat}：{'、'.join(items)}"
+               for cat, _, items in categories if items])
     if extras:
         body.append(_text("📄 另外還有沒換算成金額的保障", weight="bold", size="sm",
                           color="#2E4053", margin="lg"))
         for line in extras[:5]:
             body.append(_text(f"• {line}", size="xs", color="#5D6D7E"))
 
+    if not summary.benefit_summary:
+        body.append(_text(
+            "⚠️ 目前以保額加總估算，可能與實際給付不同；"
+            "上傳保障彙總圖或輸入「保障彙總建檔」可修正口徑。",
+            size="xs", color="#B7950B", margin="lg"))
     notes = list(dict.fromkeys(summary.premium_notes))
     if notes:
         body.append(_text("⚠️ 金額怎麼算的", weight="bold", size="sm",
@@ -172,7 +244,7 @@ def build_checkup_chart_bubble(summary: UserPolicySummary) -> Optional[dict]:
                    "contents": [
                        _text("📊 保單健診", color="#FFFFFF",
                              weight="bold", size="lg"),
-                       _text("個人保單保費與保障摘要", color="#D6EAF8",
+                       _text("依保障彙總（實際給付）" if summary.benefit_summary else "個人保單保費與保障摘要（保額加總）", color="#D6EAF8",
                              size="sm"),
                    ]},
         "body": {"type": "box", "layout": "vertical", "spacing": "sm",

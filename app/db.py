@@ -172,6 +172,15 @@ class AgentInvite(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
+class BenefitSummaryRecord(Base):
+    """保障彙總（實際給付）建檔：每位使用者一份，items 存 JSON。"""
+    __tablename__ = "benefit_summaries"
+    line_user_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    source: Mapped[str] = mapped_column(String(20), default="manual")
+    items_json: Mapped[list] = mapped_column(JSON, default=list)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
 class PushLog(Base):
     """LINE push 計數（免費方案每月 200 則）：依月份+優先序統計，超額停低優先。"""
     __tablename__ = "push_log"
@@ -655,6 +664,38 @@ class Database:
             s.commit()
             return True
 
+    # ---------------------------------------------------------------- 保障彙總
+    def save_benefit_summary(self, line_user_id: str, summary) -> bool:
+        if not self.enabled or not line_user_id or not summary:
+            return False
+        with self.Session() as s:
+            row = s.get(BenefitSummaryRecord, line_user_id)
+            if row:
+                row.source = summary.source
+                row.items_json = [i.to_dict() for i in summary.items]
+                row.updated_at = _now()
+            else:
+                s.add(BenefitSummaryRecord(
+                    line_user_id=line_user_id, source=summary.source,
+                    items_json=[i.to_dict() for i in summary.items]))
+            s.commit()
+            return True
+
+    def get_benefit_summary(self, line_user_id: str):
+        """回 BenefitSummary 或 None（DB 未啟用/無建檔）。"""
+        if not self.enabled or not line_user_id:
+            return None
+        from app.benefit_summary import BenefitSummary
+        with self.Session() as s:
+            row = s.get(BenefitSummaryRecord, line_user_id)
+            if not row or not row.items_json:
+                return None
+            return BenefitSummary.from_dict(
+                {"user_id": line_user_id, "source": row.source,
+                 "items": row.items_json,
+                 "updated_at": row.updated_at.isoformat() if row.updated_at else ""},
+                user_id=line_user_id)
+
     # ---------------------------------------------------------------- 刪除我的資料
     def delete_user_data(self, line_user_id: str) -> dict:
         """刪除該用戶全部 DB 資料（含顧問身分解除、客戶解綁）。回傳各類筆數。"""
@@ -702,6 +743,10 @@ class Database:
             counts["invites"] = len(invites)
             for r in invites:
                 s.delete(r)
+            bs = s.get(BenefitSummaryRecord, line_user_id)
+            if bs:
+                s.delete(bs)
+                counts["benefit_summaries"] = 1
             for r in s.scalars(select(PushLog).where(
                     PushLog.to_line_user_id == line_user_id)):
                 s.delete(r)

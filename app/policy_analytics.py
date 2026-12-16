@@ -32,6 +32,12 @@ class UserPolicySummary:
     estimated_annual_premium: float = 0.0
     premium_notes: List[str] = field(default_factory=list)
     coverage_by_category: Dict[str, Dict[str, Any]] = field(default_factory=dict)
+    # 保障彙總（實際給付）；有值時健診優先用它判斷，無值才用保額加總
+    benefit_summary: Any = None
+
+    @property
+    def coverage_basis(self) -> str:
+        return "benefit_summary" if self.benefit_summary else "face_amount_sum"
 
 
 def _parse_amount_to_yuan(raw_value: Optional[str]) -> Optional[float]:
@@ -83,14 +89,16 @@ def _policy_group_key(row: Dict[str, Any]) -> str:
     return f"{insurer}|{_cell(row, '生效日期')}|{_cell(row, '建檔時間')[:10]}"
 
 
-def summarize_user_policies(rows: List[Dict[str, Any]], target_user_id: str) -> UserPolicySummary:
+def summarize_user_policies(rows: List[Dict[str, Any]], target_user_id: str,
+                            benefit_summary: Any = None) -> UserPolicySummary:
     """依 LINE User ID 彙整保費與保額。
 
     - 依保單分組：同一張保單重複上傳時，相同險種只計一次（保留最新一筆）
     - 保費：每張保單若有「總保費」就只用總保費；沒有才加總「單項保費」，兩者不會重複計算
     - 繳別換算：年繳×1、半年繳×2、季繳×4、月繳×12；躉繳不列入年繳推估
     """
-    summary = UserPolicySummary(user_id=target_user_id)
+    summary = UserPolicySummary(user_id=target_user_id,
+                                benefit_summary=benefit_summary)
     for cat_name, _ in CATEGORY_RULES:
         summary.coverage_by_category[cat_name] = {"numeric_sum": 0.0, "non_numeric_items": []}
     summary.coverage_by_category[OTHER_CATEGORY] = {"numeric_sum": 0.0, "non_numeric_items": []}
@@ -159,8 +167,13 @@ def _fmt_yuan(value: float) -> str:
     return f"{value:,.0f} 元"
 
 
+FACE_AMOUNT_BASIS_NOTE = (
+    "※ 目前以各保單「保額」加總估算，可能與實際給付彙總差距很大；"
+    "上傳保障彙總圖或輸入「保障彙總建檔」後，健診會改依實際給付判斷。")
+
+
 def format_user_summary_text(summary: UserPolicySummary) -> str:
-    if summary.matched_rows == 0:
+    if summary.matched_rows == 0 and not summary.benefit_summary:
         return "查無您的保單明細紀錄。"
 
     lines = [
@@ -171,6 +184,12 @@ def format_user_summary_text(summary: UserPolicySummary) -> str:
         "🛡️ 各類險種保額摘要：",
     ]
 
+    if summary.benefit_summary:
+        from app.benefit_summary import format_benefit_summary_text
+        lines.append("")
+        lines.append(format_benefit_summary_text(summary.benefit_summary))
+        lines.append("")
+        lines.append("（以下保額加總僅供對照，不作為缺口判斷依據）")
     has_coverage = False
     for category, data in summary.coverage_by_category.items():
         num_sum = data["numeric_sum"]
@@ -192,6 +211,8 @@ def format_user_summary_text(summary: UserPolicySummary) -> str:
         for note in dict.fromkeys(summary.premium_notes):
             lines.append(f"• {note}")
 
+    if not summary.benefit_summary:
+        lines.append("\n" + FACE_AMOUNT_BASIS_NOTE)
     lines.append(
         "\n※ 保費以每期金額依繳別換算為年繳；金額由試算表欄位自動換算，實際保障與保費仍以正式保單為準。"
     )
