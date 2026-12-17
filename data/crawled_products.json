@@ -1,0 +1,3458 @@
+[
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽金佳福分紅保單",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/participating-policy/Jinjiafu.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽金佳鴻分紅保單",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/participating-policy/Jinjiahong.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽幸福一生分紅保單(95/01/01以後投保)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/participating-policy/After_2006.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽幸福一生分紅保單(95/01/01以前投保)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/participating-policy/Before2006.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽傳統型保單契約轉換規定",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/conversion/Tradition.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽健康保險契約轉換辦法",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/conversion/Health.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽投資型保險契約轉換辦法",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/conversion/Investment.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽縮短繳費年期變更辦法",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/conversion/Shorten.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽功能性契約轉換辦法",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/conversion/Function.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽微型個人定期壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/0FD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽美添增鑽利率變動型美元終身壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/ABAABB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽真漾心安住院醫療終身保險(外溢型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/AGH.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽祿美富利率變動型美元終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/C64.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽繽利101利率變動型終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CCA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽吉得利101利率變動型終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CCB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽自由配一年定期身故及完全失能壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CFA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽自由配一年定期住院日額醫療健康保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CFP.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽自由配一年定期手術醫療健康保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CFQ.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽自由配一年定期初次罹患重大傷病健康保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CFR.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽自由配一年定期長期照顧健康保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CFW.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽悠享年年終身保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CP1CP2CP3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽穩盈樂活利率變動型美元終身保險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CPECPFCPGCPHCPICPJCPKCPL.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽瓏盈人生利率變動型美元終身保險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CPMCPNCPOCPPCPQCPR.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂齡享退利率變動型美元終身保險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CTA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新iHealth一年期住院醫療健康保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CWC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽享保障重大疾病定期健康保險(甲型)(1年期)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DAA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽享保障重大疾病定期健康保險(甲型)(20年期)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DAB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽享保障微型個人定期壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DC1.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂心安住院醫療定期保險(外溢型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DCCDCD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂無憂防癌定期健康保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DP1DP2.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽IN康愛防癌定期健康保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DQ1.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂康愛防癌定期健康保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DQB_new.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽精準康愛防癌定期健康保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DR2.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽康泰無憂PLUS住院醫療終身健康保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DS6.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽倍愛醫靠住院醫療定期保險（外溢型）（A型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/FG3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽倍愛醫靠住院醫療定期保險（外溢型）（B型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/FG4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽好康愛防癌定期保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/FMC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽真心安住院醫療終身保險(外溢型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/FV7.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂轉人生遞延年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/GK.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽輕漾心安住院醫療終身健康保險(外溢型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/HTA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽OIU指享盈指數連結型美元萬能終身壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/IUA_CH.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽真安安醫療終身保險(外溢型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/JW4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽享醫靠醫療終身保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/JWH.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽醫定安心手術醫療終身保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/JWI.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新GO心保障100定期壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/K84K93.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新享保障小額終身壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/KABKACKADKAE.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽微馨福小額終身壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/KC3KC4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽真康順手術醫療終身保險(外溢型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/L66.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂齡守護長期照顧定期健康保險(外溢型)(實物給付型保險商品)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/LCCLCD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽睛智守護特定疾病定期保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/LDALDB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鍾愛守護防癌定期保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/M27.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫Money利率變動型年金保險(甲型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/main.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽豪康愛防癌定期保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/MFB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽心iLife一年期定期壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/MNC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽安心守護B型長期照顧終身健康保險（外溢型）（實物給付型保險商品）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/VSD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新GO安心保本定期保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/N66.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽iMoney利率變動型年金保險(甲型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/S0SE.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂鍾心特定傷病定期健康保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/SC2.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽定期壽險(GL)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/TC1.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽安心守護A型長期照顧終身保險（外溢型）（實物給付型保險商品）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/VSC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽祿利威登利率變動型終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WAU.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽美利甘心利率變動型美元終身保險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WCG.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽美利盛讚利率變動型美元終身保險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WCHWCI.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽美智守護利率變動型美元終身保險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WCJWCK.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽美滿雙寶利率變動型美元終身保險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WD1.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽美滿康愛利率變動型美元終身保險(定期給付型)(外溢型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WDB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽滿福寶利率變動型終身保險(定期給付型)(外溢型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WE1.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽泰美好利率變動型美元終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WEF.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑽美鑫利率變動型美元終身壽險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WJA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽萬美裕利率變動型美元終身壽險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WJB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽澳利成雙利率變動型澳幣終身壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WKA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽祿利澳翔利率變動型澳幣終身壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WKB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽祿守澳利利率變動型澳幣終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WKC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽美添增鑫利率變動型美元終身壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WQ6WQ7WQ8.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽旭滿鑫利率變動型終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WSHWSI.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫得利利率變動型終身壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WSJWSK.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽萬得利利率變動型終身壽險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WSLWSM.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽雙鑫年年利率變動型美元終身保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WTW.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽美年佳鑫利率變動型美元終身保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WTY.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽瓏來發利率變動型美元終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUI.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑽美利利率變動型美元終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUN.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑽美富利率變動型美元終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUOWUP.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽億美利利率變動型美元終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUQWUR.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑽美滿利率變動型美元終身壽險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUS.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽真愛平安防癌定期保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WRA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽年年佳鑫利率變動型終身保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUX.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽展望年年利率變動型終身保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUY.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽萬美富利率變動型美元終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUZ.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽豪美利101利率變動型美元終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WZC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽吉美利101利率變動型美元終身壽險(定期給付型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WZD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽OIU增享盈利率變動型美元終身壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/XU2_CH.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽享保障定期壽險(5年期)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/YQ3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽享保障定期壽險(20年期及歲滿期)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/YQAYQB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新鍾心滿福重大傷病定期保險(外溢型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/ZCO.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽倍心守護公教長期照顧終身健康保險（外溢型）（實物給付型保險商品）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/ZH8.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽馨美好人生利率變動型美元終身保險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WCLWCM.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽醫護康愛防癌定期健康保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DPC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽萬年美利利率變動型美元終身保險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CQA條款.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽睛彩萬分手術醫療定期健康保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/JWJ條款.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽宅心安一年定期住院日額暨在宅急症照護醫療健康保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/JHA條款.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽第一雙盈利率變動型美元終身保險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WDD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽點實成金住院醫療終身保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/FPAFPC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽美添增富利率變動型美元終身壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/ABD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽美愛康泰利率變動型美元終身保險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WWBWWC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽美好盈家利率變動型美元終身保險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WDEWDF.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫安久久防癌定期保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DP6.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽恆美傳世利率變動型美元終身壽險（定期給付型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WJCWJDWJE.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽滿溢鍾心重大傷病定期保險（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/ZCQZCR.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月泰利變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/FKE.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月泰利外幣變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/FKF.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽飛揚一生變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SUA_SUC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽飛揚一生外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SUB_SUD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月永溢變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/ESC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月永溢外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/ESD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽超飛揚變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SFE.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽超飛揚外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SFF.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月享安鑫變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SRA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月享安鑫外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SRB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂盈人生變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/STA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂盈人生外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/STB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽溢起愛投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_FBAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫超樂享人生投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_ID6add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新豐利888投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_MGIadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫月享加鑫投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_NXMadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫超澳利富外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/GD4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫超樂享人生變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/GU6.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫超樂享人生外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/ICA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫超樂享人生變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/ID6.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託聯博投信投資帳戶投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_ABadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(十)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA10add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(十一)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA11add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(十二)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA12add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(十四)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA14add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(十五)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA15add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(十六)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA16add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(十七)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA17add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(十八)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA18add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月享贏投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_NOAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月永溢投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_ESAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽基優人生投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_GFBadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽豐利888投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_MGAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(二)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA2add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(四)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA4add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(五)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA5add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(六)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA6add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽飛揚一生投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_SUAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(七)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA7add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(八)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA8add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(九)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIA9add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託投資帳戶投資標的批註條款(一)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_AIAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託貝萊德投信投資帳戶投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_BRadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽變額萬能壽險附加永安保險費豁免健康保險附約批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_exemptionadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽澳利富投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_GDadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂享人生投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_IDadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽收益分配或撥回資產給付及部分提領批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_IDPWadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_ITadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新增貨幣型基金暨加值給付計算方式異動批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_IVZAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月康利投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_IWIVadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽享樂88投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_IXIYadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽富利多投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_J51add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽投資型保險單借款批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_loanadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂悠樂利投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_P3T1add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽母子基金投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_PFSFadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽金還鑽投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_R61R62add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽iSmart投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_RBAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽金采絕倫投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_S2add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽iFund投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_SAAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月享安鑫投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_SRAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂盈人生投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_STAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽好基利投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_WA1add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽投資標的轉換費用批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_SCadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽委託施羅德投信投資帳戶投資標的批註條款（成長累積型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_SIGadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月得益繳別變更批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_TDGTDHadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月享豐沛投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_THAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽富利雙享投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_V6add.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽評價日暨創世紀變額萬能壽險批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_VALDate_TF2TJadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月滿溢變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/FIA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月滿溢外幣變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/FIB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月滿溢變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/FIC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月滿溢外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/FID.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月泰利變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/FKA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月泰利外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/FKB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月享贏變額萬能壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vul/NOA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月享贏外幣變額萬能壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vul/NOB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽基優人生變額萬能壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vul/GFB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽基優人生變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/GFC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽基優人生外幣變額萬能壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vul/GFD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽基優人生外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/GFE.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫超樂享人生外幣變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/LX4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月享贏變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/NOC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月享贏外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/NOD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽真飛Young人生變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/R8A.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽真飛Young人生外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/R8B.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽iFund變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SAA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫超月得益變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/TDO.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫超月得益外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/TDP.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫超月得益變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/TDM.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫超月得益外幣變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/TDN.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新豐利888變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/MGI.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新豐利888外幣變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/MGJ.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新豐利888變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/MGK.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新豐利888外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/MGL.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月永溢變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/ESA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月永溢外幣變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/ESB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫超月月有利變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/XG4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫超月月有利外幣變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/XG5.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新溢起愛變額萬能壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vul/FBC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新好基利外幣變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/WC1.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新好基利外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/WC2.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽飛揚豐收變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/SQA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽飛揚豐收外幣變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/SQB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽飛揚豐收投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_SQAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月泰富變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/FQA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月享溢變額壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/EQA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月泰富投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_FQAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月享溢變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/EQB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月享溢投資標的批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/invest_EQAadd.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽月月泰富變額年金保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/FQB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽e悠遊旅行平安保險海外醫療專機運送附加條款(實物給付型保險商品)(112)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/0ES.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新旅行平安保險海外醫療專機運送附加條款(實物給付型保險商品)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/0EV.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽微型個人傷害醫療保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/0KD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽因應全民健康保險醫療服務給付項目及支付標準修正批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/334.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽ｅ悠遊旅行平安保險傷害醫療保險金給付附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/additional.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽自由配一年定期意外住院日額傷害保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/CFJ.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽自由配一年定期特定處置醫療健康保險附約（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/CFT.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽自由配一年定期初次罹患癌症健康保險附約（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/CFU.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽自由配一年定期健康保險附約（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/CFV.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新附約延續批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/continuuty_New.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽真永健PLUS住院日額健康保險附約（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/CQ4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新實全心意PLUS住院醫療健康保險附約（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/CV4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽享保障微型個人傷害醫療保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/DC3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽附加傷害保險給付特約(家庭型)死亡保險金批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/family.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽健康計劃年齡暨會員等級名稱異動批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/FitBack.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽心安PLUS手術醫療定期健康保險附約（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/HT6.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽享保障小額傷害保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/KB1KB2KB3KB4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽外幣保險單借款批註條款(非投資型商品)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/loan.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽長期照顧（長期看護）保險金或長期照顧服務申領文件調整批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/LongTermCare.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新意外傷害事故骨折保險金附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/NI6.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽ｅ悠遊海外突發疾病醫療健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/ohs-b.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新騎乘機車或自行車意外傷害事故保險金附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/OI2.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新行人或大眾交通工具意外傷害事故保險金附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/OI3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新駕乘汽車意外傷害事故保險金附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/OI4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新意外傷害重大燒燙傷保險金附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/OI5.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新意外傷害事故脫臼手術保險金附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/OI6.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新傷害醫療限額保險金附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/OI7.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽老年住院醫療提前給付附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/older.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽保單融資批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/PolicyFin.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽睛彩人生PLUS手術醫療健康保險附約（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/PP2.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽保費融資批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/PremFin.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽OIU保費融資批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/PremFinOIU.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鍾溢祝福重大疾病健康保險附約(乙型)(外溢型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/PX5.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽海外突發疾病醫療健康保險附約(丙型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/travelC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽傷害附約身故保險金批註條款(15足歲以下一年期傷害保險適用)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/under.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽超實在自負額住院醫療健康保險附約（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/WV4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽安家一年期保險費豁免附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/X94.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽安護一年期保險費豁免附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/X93.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽超全方位傷害暨兒童傷害失能保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/XB7.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新金骨力傷害暨兒童意外骨折保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/XJ2.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽超愛寶貝一年定期傷害醫療保險附約(無身故給付)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/XN5XN6.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新真大心PLUS住院醫療健康保險附約（外溢型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/B94條款.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽海外突發疾病醫療健康保險附約(丁型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/0IS0IR.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽微型傷害保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/0FA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽微型個人傷害保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/0FC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽ｅ悠遊旅行平安保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/0IC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新旅行平安傷害醫療保險(無身故給付)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/0IG0IH.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽工地工程人員團體傷害保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/509.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽自由配一年定期意外身故與失能傷害保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/CFD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽享保障微型個人傷害保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/DC2.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂活平安定期保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/FXC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽平安保倍定期保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/FXD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽平安加倍定期保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/FXE.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽樂享平安定期保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/GI2_.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽意萬平安傷害暨兒童意外骨折定期保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/N65.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新iCarry傷害保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/NI1OI1.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新旅行平安保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/travelmain.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體飛翔世代大專院校手術限額給付健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/520.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體飛翔世代大專院校傷害門診限額給付傷害保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/523.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體飛翔世代大專院校醫藥與X光檢驗費用限額給付健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/524.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體飛翔世代大專院校學生保險(甲、乙型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/525.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體飛翔世代大專院校集體食物中毒慰問傷害保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/527.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體飛翔世代大專院校初次罹癌健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/528.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體飛翔世代大專院校專案補助重大手術給付健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/529.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體飛翔世代大專院校住院醫療健康保險批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/539.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體飛翔世代大專院校重大傷病健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/540.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體飛翔世代大專院校住院醫療健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/601.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院前後門診保險金附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/9Z9.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體燒燙傷給付傷害保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AB0.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體失能給付傷害保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AC1.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體特定傷害保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AD5.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體意外身故傷害保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AD6.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體二至十一級失能傷害保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AD8.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體微型傷害保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/ADW.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體職業傷害保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AE0.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體職業傷害醫療住院日額給付傷害保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AE2.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體職業傷害醫療擇一給付傷害保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AE3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體職業傷害燒燙傷給付傷害保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AE4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體職業傷害加護或燒燙傷病房傷害醫療保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AE5.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫團體海外突發疾病醫療及燒燙傷保險金附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AEA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽鑫團體海外突發疾病急診醫療保險金批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AEB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新團體商務差旅保險海外醫療專機運送附加條款(實物給付型保險商品)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AEC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新團體商務差旅保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AED.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新團體商務差旅傷害醫療保險給付附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AEE.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體職業傷害身故或第一級失能保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AEY.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體傷害保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AH0.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體傷害保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AH3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體保險空中傷害附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AHA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體傷害保險骨折未住院醫療給付附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AHB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體飛翔世代大專院校骨折未住院津貼附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AHD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新團體傷害保險骨折未住院醫療給付附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AHE.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體傷害醫療住院日額給付傷害保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AHH.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體傷害醫療限額給付傷害保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AHM.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體傷害醫療限額給付傷害保險批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AHN.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體傷害醫療擇一給付傷害保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AHP.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新團體傷害醫療擇一給付傷害保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AHQ.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體新傷害醫療限額給付傷害保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AHR.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體傷害急診限額給付傷害保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AHS.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體遨遊世代門急診限額健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AHT.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體加護病房傷害醫療保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AI0.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體加護或燒燙傷病房傷害醫療保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AL0.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體傷害門診給付傷害保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AM1.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體遨遊世代健康保險（甲、乙型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AMB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體失能生活補助津貼傷害保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/ANY.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新幼童團體保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/ASJ.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體水陸大眾運輸工具傷害保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/AT0.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體一年定期癌症住院健康保險附約(含附加癌症出院療養保險金條款、附加癌症住院手術保險金條款、附加癌症門診醫療保險金條款、附加癌症治療保險金條款)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/CB3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽安保團體一年定期癌症醫療健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/CBACBB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽安順團體一年定期防癌健康保險附約(含附加癌症住院手術保險金條款、附加癌症門診醫療保險金條款、附加癌症治療保險金條款)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/CD4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽安保團體一年定期癌症身故健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/CD5CD6.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體一年定期初次罹癌健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/CX4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽安保團體一年定期初次罹癌健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/CX6CX7.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽安保團體一年定期初次罹癌健康保險批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/CXCCXD.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體一年定期重大疾病壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/DD4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體一年定期重大疾病健康保險附約（甲型）",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/DD7.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體職業災害醫療給付健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/GHF.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新團體職業災害給付保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/GHG.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體溫心住院日額健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/HIC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院醫療定額給付健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/HJA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院日額增額給付健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/HJH.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院手術定額給付健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/HJI.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體保險戰爭限額刪除批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/J020.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽倍心守護公教團體長期照顧健康保險(實物給付型保險商品)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/LTJ.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院醫療限額給付健康保險附約(甲、乙型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MA3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院醫療費用限額給付健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MAB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院醫療擇優給付健康保險批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MDE.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院日額健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MF3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新團體住院日額健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MHA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體全心住院日額健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MHC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院回診健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/ML1.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體加護或燒燙傷病房健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/ML3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體門診手術健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/ML4.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體溫情住院醫療健康保險附約(甲型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MLA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體溫情住院醫療健康保險附約(乙型)",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MLB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體門診手術限額給付健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MLC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體急診限額給付健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MLE.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體生育給付健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MLG.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院兩週內回診健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MLH.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新團體門診手術限額給付健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MLN.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院醫療總限額給付健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MMA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體新全意住院醫療限額給付健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MS3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體新住院手術限額給付健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MUA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體全福住院醫療限額給付健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MV3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體新門診手術限額給付健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MWA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體新全意住院醫療擇優給付健康保險批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/MX3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體全心安住院醫療年度總限額給付健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/NA3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽被保險人異動批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/NC02.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽員工團體被保險人異動生效方式批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/NC05.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽非員工團體被保險人異動生效方式批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/NC06.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽身故保險金或喪葬費用保險金受益人指定批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/NC07.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體保險經驗分紅批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/NC08.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽眷屬身故前未給付醫療保險金受益人指定批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/NC09.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體保險續保批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/NC13.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體保險住院醫療限額給付申領文件批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/NC16.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體保險傷害醫療限額給付申領文件批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/NC17.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽協勤民力執行勤務團體傷害保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/PCE.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體定期壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/TL0.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽新團體定期壽險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/TLX.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽漁民團體保險",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/TLY.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體全意住院醫療限額給付健康保險附約",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/WA3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院手術限額給付健康保險附加條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/WAB.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院手術限額給付健康保險批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/WAC.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體全意住院醫療擇優給付健康保險批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/WDE.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體全意住院醫療限額給付健康保險批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/WFA.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體住院醫療增額補償健康保險批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/WH3.pdf"
+ },
+ {
+  "insurer": "國泰人壽",
+  "doc_number_and_date": null,
+  "primary_benefits_text": null,
+  "source_updated_at": "2026-12-17T10:24:13.439121+00:00",
+  "raw_name": "國泰人壽團體被保險人異動加退保批註條款",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance",
+  "raw_text_or_pdf_path": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/group/NC18.pdf"
+ }
+]
