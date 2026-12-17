@@ -68,6 +68,7 @@ from app import deidentify
 from app import benefit_summary as benefit_summary_mod
 from app import personal_query
 from app import plain_reply
+from app.reply_pack import coalesce_messages
 from app import privacy
 from app.db import db as flywheel_db
 from app import notifications
@@ -396,12 +397,37 @@ def _display_name(api: MessagingApi, event, user_key: str) -> str:
     return name
 
 
-def _send(api: MessagingApi, event, messages: List) -> None:
-    """優先 reply；reply token 逾時（處理太久）時改用 push 推給同一個聊天室。
+# 一輪一包（Lin 2026-12-17）：同一事件只送一則，送完等好友回覆，
+# 不連續轟炸、不主動追問。守衛以 webhook_event_id/reply_token 計，
+# 同一事件第二次 _send 直接略過並記錄（呼叫端應把內容併入第一包）。
+_SENT_EVENT_TTL = 10 * 60
+_sent_events: Dict[str, float] = {}
+_sent_events_lock = threading.Lock()
 
-    主要回覆呼叫端先以 attach_quick_reply() 附 Quick Reply 快捷按鈕：
-    可點選、也可打字，雙模式並存（按鈕不攔截文字輸入）。
-    """
+
+def _claim_event_send(event) -> bool:
+    key = str(getattr(event, "webhook_event_id", "") or
+              getattr(event, "reply_token", "") or id(event))
+    now = time.time()
+    with _sent_events_lock:
+        for k in [k for k, exp in _sent_events.items() if exp <= now]:
+            _sent_events.pop(k, None)
+        if key in _sent_events:
+            return False
+        _sent_events[key] = now + _SENT_EVENT_TTL
+    return True
+
+
+def _send(api: MessagingApi, event, messages: List) -> None:
+    """一輪只送一包：多物件先合併成一則（文字併入卡片/多卡 carousel），
+    同一事件重複送出略過。優先 reply；token 逾時改 push 同一聊天室。
+    Quick Reply 附在合併後唯一一則上，好友點選再進下一步。"""
+    if not messages:
+        return
+    if not _claim_event_send(event):
+        logger.warning("同一事件已回覆過，略過第二包訊息（等好友回覆）")
+        return
+    messages = coalesce_messages(messages)
     try:
         api.reply_message(ReplyMessageRequest(reply_token=event.reply_token, messages=messages))
     except ApiException as e:
@@ -422,7 +448,8 @@ def _push_message(api: MessagingApi, to: str, messages: List,
     if not flywheel_db.try_reserve_push(priority, kind, to, config.PUSH_MONTHLY_LIMIT):
         logger.warning("推播額度不足，略過 kind=%s priority=%s to=%s", kind, priority, to)
         return False
-    api.push_message(PushMessageRequest(to=to, messages=messages))
+    api.push_message(PushMessageRequest(to=to,
+                                        messages=coalesce_messages(messages)))
     return True
 
 
@@ -443,7 +470,7 @@ def _policy_label(policy: dict) -> str:
 
 
 # ---------------------------------------------------------------- 保單健診
-# 速度優化：圖表先送、AI 建議背景 push；摘要 5 分鐘快取；Gemini 逾時用規則模板。
+# 速度優化：摘要 5 分鐘快取；健診一輪一包，不背景 push 第二包。
 CHECKUP_CACHE_TTL = int(os.getenv("CHECKUP_CACHE_TTL", "300"))
 CHECKUP_GEMINI_TIMEOUT = float(os.getenv("CHECKUP_GEMINI_TIMEOUT", "25"))
 _checkup_cache: Dict[str, tuple] = {}
@@ -530,29 +557,6 @@ def _checkup_guide_with_timeout(summary) -> str:
     return checkup_guide.short_answer("gap", summary)
 
 
-def _push_checkup_guide(api: MessagingApi, chat_id: Optional[str], summary) -> None:
-    text = _checkup_guide_with_timeout(summary)
-    if not chat_id:
-        return
-    _save_checkup_detail(chat_id, summary)
-    t0 = time.perf_counter()
-    try:
-        sent = _push_message(
-            api, chat_id,
-            attach_quick_reply([
-                TextMessage(text=to_line_text(
-                    plain_reply.short_text(text, max_lines=6))),
-                plain_reply.build_detail_card("checkup", "保單健診"),
-            ]),
-            priority="high", kind="checkup_guide")
-        logger.info("健診 AI 建議 push 耗時 %.2fs sent=%s", time.perf_counter() - t0, sent)
-    except Exception:
-        logger.exception("健診 AI 建議 push 失敗")
-
-
-def _submit_background(fn, *args) -> None:
-    _bg_executor.submit(fn, *args)
-
 
 def _save_detail(user_key: str, kind: str, title: str,
                  reason: str = "", detail: str = "") -> None:
@@ -617,7 +621,7 @@ def _handle_benefit_summary_text(api, event, user_key: str, user_text: str) -> N
 
 
 def _run_checkup(api: MessagingApi, event, user_id: str) -> None:
-    """圖表卡片+問題卡先 reply，AI 建議背景產生後 push，不等 Gemini。"""
+    """圖表卡+問題卡合成一包 reply，送完等好友點選，不背景連發。"""
     if not _require_identified(api, event, "保單健診"):
         return
     _start_loading(api, event)
@@ -647,12 +651,14 @@ def _run_checkup(api: MessagingApi, event, user_id: str) -> None:
         summary_message = TextMessage(text=to_line_text(format_user_summary_text(summary)))
     checkup_guide.sessions.reset(user_id)
     _save_checkup_detail(user_id, summary)
+    # 一輪一包：圖表卡＋問題卡合成一則 carousel 送出後停下來等好友點選；
+    # 建議/詳細說明存 detail，好友點「看為什麼/看詳細說明」才展開，
+    # 不再背景 push 第二包。
     _send(api, event, attach_quick_reply([
         summary_message,
-        checkup_guide.build_question_card(),
+        checkup_guide.build_question_card(include_detail=True),
     ]))
-    logger.info("健診圖表先送總耗時 %.2fs", time.perf_counter() - t0)
-    _submit_background(_push_checkup_guide, api, _chat_id(event), summary)
+    logger.info("健診一包送出總耗時 %.2fs", time.perf_counter() - t0)
 
 
 def _build_checkup_messages(user_id: str, display_name: str = "") -> List:
@@ -670,10 +676,10 @@ def _build_checkup_messages(user_id: str, display_name: str = "") -> List:
         summary_message = TextMessage(text=to_line_text(format_user_summary_text(summary)))
     checkup_guide.sessions.reset(user_id)
     _save_checkup_detail(user_id, summary)
-    return [summary_message,
+    return coalesce_messages([summary_message,
             TextMessage(text=to_line_text(plain_reply.short_text(
-                _checkup_guide_with_timeout(summary), max_lines=6))),
-            checkup_guide.build_question_card()]
+                checkup_guide.short_answer("gap", summary), max_lines=6))),
+            checkup_guide.build_question_card(include_detail=True)])
 
 
 def _handle_checkup_question(api: MessagingApi, event, user_key: str, code: str) -> None:
@@ -798,7 +804,8 @@ def _record_contact(user_id: str, content: str) -> None:
     logger.info("專人諮詢需求 user=%s content=%s", user_id, deidentify.mask_text(content))
 
 
-def _answer_question(api: MessagingApi, event: MessageEvent, user_key: str, question: str) -> None:
+def _answer_question(api: MessagingApi, event: MessageEvent, user_key: str, question: str,
+                     prefix_text: str = "") -> None:
     # 防呆：泛問試算/理賠多少且未指明商品時，依保戶額度回答，不引用
     # 先前鎖定商品（如美元壽險）的條款段落充數。
     if preclaim_calc.is_amount_question(question) \
@@ -816,7 +823,8 @@ def _answer_question(api: MessagingApi, event: MessageEvent, user_key: str, ques
             api,
             event,
             [
-                TextMessage(text="請問您想查詢哪一張保單的條款呢？請先點選下方商品，或在問題中註明保險公司與商品名稱："),
+                TextMessage(text=(prefix_text + "\n" if prefix_text else "") +
+                            "請問您想查詢哪一張保單的條款呢？請先點選下方商品，或在問題中註明保險公司與商品名稱："),
                 build_policy_selector_menu(registry.policies.values()),
             ],
         )
@@ -857,6 +865,8 @@ def _answer_question(api: MessagingApi, event: MessageEvent, user_key: str, ques
         header = f"🔄 已自動為您切換至：{_policy_label(policy)}"
     else:
         header = f"📌 查詢依據：{_policy_label(policy)}"
+    if prefix_text:
+        header = f"{prefix_text}\n{header}"
     _send(api, event, attach_quick_reply([TextMessage(text=to_line_text(f"{header}\n\n{answer}"))]))
 
 
@@ -916,16 +926,20 @@ def _save_claim_assist_detail(user_key: str, calc, pack) -> None:
 
 
 def _send_preclaim_calc(api: MessagingApi, event: MessageEvent, user_key: str,
-                        scenario: str, detail: str) -> preclaim_calc.PreclaimCalc:
-    """依實際額度試算＋文件清單（理賠協助追問用）。"""
+                        scenario: str, detail: str,
+                        extra_text: str = "") -> preclaim_calc.PreclaimCalc:
+    """依實際額度試算＋文件清單一包送出（追問提示併入同一包，不連發）。"""
     calc = _preclaim_calc(user_key, scenario, detail)
     pack = _claim_assist_pack(user_key, detail)
     _save_claim_assist_detail(user_key, calc, pack)
-    _send(api, event, attach_quick_reply([
+    messages = [
         TextMessage(text=to_line_text(preclaim_calc.short_calc_text(calc))),
         claim_pack.build_pack_card(pack),
         TextMessage(text=to_line_text(claim_pack.short_pack_text(pack))),
-    ]))
+    ]
+    if extra_text:
+        messages.append(TextMessage(text=extra_text))
+    _send(api, event, attach_quick_reply(messages))
     return calc
 
 
@@ -960,7 +974,7 @@ def _finish_claim_assist(api: MessagingApi, event, user_key: str,
     _record_contact(user_key, f"理賠協助：{scenario}／{detail}")
     _run_flywheel_actions(flywheel_db.log_event(
         user_key, "preclaim_queried",
-        payload={"scenario": scenario, "detail": detail}))
+        payload={"scenario": scenario, "detail": detail}), from_event=True)
     _save_claim_assist_detail(user_key, calc, pack)
     _send(api, event, attach_quick_reply([
         preclaim.build_estimate_card(scenario, detail, est),
@@ -1036,11 +1050,10 @@ def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str,
         if preclaim_calc.is_amount_question(user_text) \
                 and preclaim_calc.extract_self_pay(user_text) is None \
                 and preclaim_calc.extract_hospital_days(user_text) is None:
-            _send_preclaim_calc(api, event, user_key,
-                                session.get("scenario", ""), user_text)
-            _send(api, event, [TextMessage(text=(
-                "再告訴我預計治療項目、住院天數與預估自費金額，"
-                "我就能算出估可申請金額與自付缺口。"))])
+            _send_preclaim_calc(
+                api, event, user_key, session.get("scenario", ""), user_text,
+                extra_text=("再告訴我預計治療項目、住院天數與預估自費金額，"
+                            "我就能算出估可申請金額與自付缺口。"))
             return True
         return _finish_claim_assist(api, event, user_key,
                                     session.get("scenario", ""), user_text)
@@ -1185,11 +1198,20 @@ def _handle_free_text_intent(api: MessagingApi, event, user_key: str,
         return False
     if preclaim_calc.is_amount_question(user_text):
         return False  # 理賠試算交給理賠協助依實際額度回答
+    if personal_query.is_greeting(user_text):
+        _send(api, event, attach_quick_reply(
+            [TextMessage(text=personal_query.GREETING_TEXT)]))
+        return True
+    if not personal_query.is_insurance_related(user_text) \
+            and not registry.get_user_policy(user_key):
+        # 與保險無關：明說無此資訊一則，不硬套意圖確認卡、不文不對題
+        _send(api, event, attach_quick_reply(
+            [TextMessage(text=personal_query.NO_INFO_TEXT)]))
+        return True
     _set_pending_clarify(user_key, user_text)
-    _send(api, event, attach_quick_reply([
-        TextMessage(text="我先確認一下您想查哪一種，點下面選項就好 👇"),
-        personal_query.build_clarify_card(user_text),
-    ]))
+    # 模糊問題只回意圖確認卡一則，等好友點選再繼續
+    _send(api, event, attach_quick_reply(
+        [personal_query.build_clarify_card(user_text)]))
     return True
 
 
@@ -1317,7 +1339,7 @@ def _handle_agent_commands(api: MessagingApi, event: MessageEvent, user_key: str
         result = flywheel_db.bind_referral(user_key, m.group(1))
         status = result.get("status")
         if status == "bound":
-            _run_flywheel_actions(result.get("actions") or [])
+            _run_flywheel_actions(result.get("actions") or [], from_event=True)
             _send(api, event, [TextMessage(text=(
                 f"✅ 已綁定專屬顧問：{result.get('agent_name', '顧問')}，"
                 "之後有保障問題都可以直接在這裡詢問！"))])
@@ -1451,7 +1473,8 @@ def _family_data(user_key: str):
     return members, policies
 
 
-def _send_family_overview(api: MessagingApi, event, user_key: str) -> None:
+def _send_family_overview(api: MessagingApi, event, user_key: str,
+                          prefix_text: str = "") -> None:
     if not flywheel_db.enabled:
         _send(api, event, attach_quick_reply([TextMessage(text=(
             "👨‍👩‍👧 家庭保單需要資料庫保存成員與歸戶資料，目前尚未啟用。\n"
@@ -1460,11 +1483,12 @@ def _send_family_overview(api: MessagingApi, event, user_key: str) -> None:
     members, policies = _family_data(user_key)
     _save_detail(user_key, "family", "家庭保單",
                  detail=family_policies.detail_overview_text(members, policies))
-    _send(api, event, attach_quick_reply([
+    messages = ([TextMessage(text=prefix_text)] if prefix_text else []) + [
         family_policies.build_family_card(members, policies),
         TextMessage(text=to_line_text(
             family_policies.short_overview_text(members, policies))),
-    ]))
+    ]
+    _send(api, event, attach_quick_reply(messages))
 
 
 def _handle_family_text(api: MessagingApi, event: MessageEvent,
@@ -1611,7 +1635,8 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
 
     if user_text in CONSENT_COMMANDS and not _has_consent(user_key):
         _record_consent(user_key)
-        _run_flywheel_actions(flywheel_db.log_event(user_key, "follow"))
+        _run_flywheel_actions(flywheel_db.log_event(user_key, "follow"),
+                              from_event=True)
         _send(api, event, attach_quick_reply([
             TextMessage(text="✅ 感謝您的同意！現在可以使用保單健診、照片建檔、理賠預審等全部功能。"),
             build_insurance_main_menu(),
@@ -1758,7 +1783,8 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
 
     if action == "privacy_consent":
         _record_consent(user_key)
-        _run_flywheel_actions(flywheel_db.log_event(user_key, "follow"))
+        _run_flywheel_actions(flywheel_db.log_event(user_key, "follow"),
+                              from_event=True)
         _send(api, event, attach_quick_reply([
             TextMessage(text="✅ 感謝您的同意！現在可以使用保單健診、照片建檔、理賠預審等全部功能。"),
             build_insurance_main_menu(),
@@ -1924,8 +1950,9 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
         if not ok:
             _send(api, event, [TextMessage(text="歸戶失敗，請輸入「指定保單歸戶」重試。")])
             return
-        _send(api, event, [TextMessage(text="✅ 已完成保單歸戶，以下是更新後的家庭總覽：")])
-        _send_family_overview(api, event, user_key)
+        _send_family_overview(
+            api, event, user_key,
+            prefix_text="✅ 已完成保單歸戶，以下是更新後的家庭總覽：")
         return
 
     if action in ("claim_pack_start", "start_preclaim", "start_claim_assist"):
@@ -2049,10 +2076,10 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
             memory_manager.sync_policy_context(user_key, policy_id)
             pending_question = _pop_pending_clarify(user_key, terms_only=True)
             if pending_question:
-                # 意圖確認後選了商品：直接回答原問題，不用重打
-                _send(api, event, [TextMessage(text=(
-                    f"✅ 已為您鎖定商品：{_policy_label(selected)}"))])
-                _answer_question(api, event, user_key, pending_question)
+                # 意圖確認後選了商品：鎖定提示併入回答同一包，不用重打、不連發
+                _answer_question(
+                    api, event, user_key, pending_question,
+                    prefix_text=f"✅ 已為您鎖定商品：{_policy_label(selected)}")
                 return
             reply_text = (
                 f"✅ 已為您鎖定商品：\n{_policy_label(selected)}\n\n"
@@ -2229,7 +2256,7 @@ def _log_flywheel_event(event) -> None:
                 actions = flywheel_db.log_event(user_key, "question_asked")
         else:
             actions = []
-        _run_flywheel_actions(actions)
+        _run_flywheel_actions(actions, from_event=True)
     except Exception:
         logger.exception("飛輪事件處理失敗")
 
@@ -2244,44 +2271,62 @@ def _action_push_priority(action: dict) -> str:
     return "high"  # R08 核保催補件等服務型通知
 
 
-def _run_flywheel_actions(actions) -> None:
-    """執行飛輪推播。LINE push 免費額度每月 200 則（reply 不計）：
-    低優先接近上限先停，保留額度給繳費提醒與顧問警報（見 _push_message）。"""
+def _run_flywheel_actions(actions, from_event: bool = False) -> None:
+    """執行飛輪推播，一位收件人一包（不連發轟炸）。
+
+    事件觸發（好友剛傳訊息）只通知顧問，不主動 push 好友——回覆已在
+    同一輪送出，送完等好友回覆；好友向通知（歡迎/旅平卡位）只走
+    每日排程評估。排程多個 action 同收件人合併成一則 carousel/文字。
+    LINE push 免費額度每月 200 則（reply 不計），低優先接近上限先停。
+    """
     if not actions:
+        return
+    grouped: Dict[str, dict] = {}
+    for a in actions:
+        if a.get("type") == "welcome_agent_card" and a.get("to"):
+            a = {**a, "type": "send_user", "priority": "low",
+                 "text": f"歡迎加入！您的專屬顧問是 {a.get('agent_name', '顧問')}，"
+                         "有任何保障問題都可以直接在這裡詢問。"}
+        if a.get("type") not in ("notify_agent", "send_user") or not a.get("to"):
+            continue
+        if from_event and a.get("type") == "send_user":
+            continue  # 同一輪已回覆好友，不再主動連發
+        priority = a.get("priority") or _action_push_priority(a)
+        kind = (a.get("flex") or {}).get("kind") or a.get("type", "")
+        # R02：只在此時呼叫 Gemini 產生開場白/缺口摘要，失敗用模板不擋通知
+        if (a.get("flex") or {}).get("kind") == "r02_agent_alert" and "icebreaker" not in a:
+            summary = _preclaim_policy_summary(a.get("user_line_id", "")) or \
+                flywheel_db.user_policy_summary(a.get("user_line_id", ""))
+            a["icebreaker"], a["gap_summary"] = notifications.generate_icebreaker(
+                a.get("event_type", ""), a.get("lead_score", 0), summary)
+        flex_msg = notifications.build_flex_for_action(a)
+        message = flex_msg or (TextMessage(text=a["text"]) if a.get("text") else None)
+        if message is None:
+            continue
+        bucket = grouped.setdefault(a["to"], {"messages": [], "fallback": [],
+                                               "priority": priority, "kind": kind})
+        bucket["messages"].append(message)
+        if flex_msg is not None and a.get("text"):
+            bucket["fallback"].append(TextMessage(text=a["text"]))
+        if priority == "high":
+            bucket["priority"] = "high"
+    if not grouped:
         return
     with ApiClient(configuration) as api_client:
         api = MessagingApi(api_client)
-        for a in actions:
-            if a.get("type") == "welcome_agent_card" and a.get("to"):
-                a = {**a, "type": "send_user", "priority": "low",
-                     "text": f"歡迎加入！您的專屬顧問是 {a.get('agent_name', '顧問')}，"
-                             "有任何保障問題都可以直接在這裡詢問。"}
-            if a.get("type") not in ("notify_agent", "send_user") or not a.get("to"):
-                continue
-            priority = a.get("priority") or _action_push_priority(a)
-            kind = (a.get("flex") or {}).get("kind") or a.get("type", "")
-            # R02：只在此時呼叫 Gemini 產生開場白/缺口摘要，失敗用模板不擋通知
-            if (a.get("flex") or {}).get("kind") == "r02_agent_alert" and "icebreaker" not in a:
-                summary = _preclaim_policy_summary(a.get("user_line_id", "")) or \
-                    flywheel_db.user_policy_summary(a.get("user_line_id", ""))
-                a["icebreaker"], a["gap_summary"] = notifications.generate_icebreaker(
-                    a.get("event_type", ""), a.get("lead_score", 0), summary)
-            flex_msg = notifications.build_flex_for_action(a)
-            sent_ok = False
-            if flex_msg is not None:
-                try:
-                    sent_ok = _push_message(api, a["to"], [flex_msg],
-                                            priority=priority, kind=kind)
-                    if not sent_ok:
-                        continue  # 額度不足：Flex 與文字都不送，避免重複計數
-                except Exception:
-                    logger.exception("Flex 推播失敗，改用純文字")
-            if not sent_ok and a.get("text"):
-                try:
-                    _push_message(api, a["to"], [TextMessage(text=a["text"])],
-                                  priority=priority, kind=kind)
-                except Exception:
-                    logger.exception("飛輪推播失敗")
+        for to, bucket in grouped.items():
+            try:
+                _push_message(api, to, bucket["messages"],
+                              priority=bucket["priority"], kind=bucket["kind"])
+            except Exception:
+                logger.exception("飛輪 Flex 推播失敗，改用純文字備援 to=%s", to)
+                if bucket["fallback"]:
+                    try:
+                        _push_message(api, to, bucket["fallback"],
+                                      priority=bucket["priority"],
+                                      kind=bucket["kind"])
+                    except Exception:
+                        logger.exception("飛輪推播失敗 to=%s", to)
 
 
 def _dispatch(api: MessagingApi, blob_api: MessagingApiBlob, event) -> None:
