@@ -1,0 +1,3405 @@
+[
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽微型個人定期壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽微型個人定期壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/0FD.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽美添增鑽利率變動型美元終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽美添增鑽利率變動型美元終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/ABAABB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽真漾心安住院醫療終身保險(外溢型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "實支實付",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "終身"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "國泰人壽真漾心安住院醫療終身保險(外溢型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/AGH.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽祿美富利率變動型美元終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽祿美富利率變動型美元終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/C64.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽繽利101利率變動型終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽繽利101利率變動型終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CCA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽吉得利101利率變動型終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽吉得利101利率變動型終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CCB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽自由配一年定期身故及完全失能壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽自由配一年定期身故及完全失能壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CFA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽自由配一年定期住院日額醫療健康保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "住院日額",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽自由配一年定期住院日額醫療健康保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CFP.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽自由配一年定期手術醫療健康保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "手術",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽自由配一年定期手術醫療健康保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CFQ.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽自由配一年定期初次罹患重大傷病健康保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型",
+   "重大傷病"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽自由配一年定期初次罹患重大傷病健康保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CFR.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽自由配一年定期長期照顧健康保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型",
+   "長期照顧"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽自由配一年定期長期照顧健康保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CFW.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新iHealth一年期住院醫療健康保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "實支實付",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "一年期"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "國泰人壽新iHealth一年期住院醫療健康保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/CWC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽享保障重大疾病定期健康保險(甲型)(1年期)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "重大疾病"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽享保障重大疾病定期健康保險(甲型)(1年期)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DAA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽享保障重大疾病定期健康保險(甲型)(20年期)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "重大疾病"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽享保障重大疾病定期健康保險(甲型)(20年期)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DAB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽享保障微型個人定期壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽享保障微型個人定期壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DC1.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽樂心安住院醫療定期保險(外溢型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "實支實付",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "國泰人壽樂心安住院醫療定期保險(外溢型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DCCDCD.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽樂無憂防癌定期健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽樂無憂防癌定期健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DP1DP2.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽IN康愛防癌定期健康保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "癌症險",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽IN康愛防癌定期健康保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DQ1.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽樂康愛防癌定期健康保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "癌症險",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽樂康愛防癌定期健康保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DQB_new.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽精準康愛防癌定期健康保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "癌症險",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽精準康愛防癌定期健康保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DR2.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽康泰無憂PLUS住院醫療終身健康保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "實支實付",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "終身"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "國泰人壽康泰無憂PLUS住院醫療終身健康保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DS6.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽倍愛醫靠住院醫療定期保險（外溢型）（A型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "實支實付",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "國泰人壽倍愛醫靠住院醫療定期保險（外溢型）（A型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/FG3.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽倍愛醫靠住院醫療定期保險（外溢型）（B型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "實支實付",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "國泰人壽倍愛醫靠住院醫療定期保險（外溢型）（B型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/FG4.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽好康愛防癌定期保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "癌症險",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽好康愛防癌定期保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/FMC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽真心安住院醫療終身保險(外溢型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "實支實付",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "終身"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "國泰人壽真心安住院醫療終身保險(外溢型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/FV7.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽樂轉人生遞延年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽樂轉人生遞延年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/GK.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽輕漾心安住院醫療終身健康保險(外溢型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "實支實付",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "終身"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "國泰人壽輕漾心安住院醫療終身健康保險(外溢型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/HTA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽OIU指享盈指數連結型美元萬能終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "萬能型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽OIU指享盈指數連結型美元萬能終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/IUA_CH.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽真安安醫療終身保險(外溢型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽真安安醫療終身保險(外溢型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/JW4.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽醫定安心手術醫療終身保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "手術"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽醫定安心手術醫療終身保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/JWI.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新GO心保障100定期壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽新GO心保障100定期壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/K84K93.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新享保障小額終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽新享保障小額終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/KABKACKADKAE.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽微馨福小額終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽微馨福小額終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/KC3KC4.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽真康順手術醫療終身保險(外溢型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "手術",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽真康順手術醫療終身保險(外溢型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/L66.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽樂齡守護長期照顧定期健康保險(外溢型)(實物給付型保險商品)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型",
+   "長期照顧"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽樂齡守護長期照顧定期健康保險(外溢型)(實物給付型保險商品)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/LCCLCD.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽睛智守護特定疾病定期保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽睛智守護特定疾病定期保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/LDALDB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鍾愛守護防癌定期保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鍾愛守護防癌定期保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/M27.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫Money利率變動型年金保險(甲型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫Money利率變動型年金保險(甲型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/main.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽豪康愛防癌定期保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "癌症險",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽豪康愛防癌定期保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/MFB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽心iLife一年期定期壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "一年期",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽心iLife一年期定期壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/MNC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽安心守護B型長期照顧終身健康保險（外溢型）（實物給付型保險商品）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型",
+   "長期照顧"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽安心守護B型長期照顧終身健康保險（外溢型）（實物給付型保險商品）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/VSD.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽iMoney利率變動型年金保險(甲型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽iMoney利率變動型年金保險(甲型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/S0SE.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽樂鍾心特定傷病定期健康保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽樂鍾心特定傷病定期健康保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/SC2.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽定期壽險(GL)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽定期壽險(GL)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/TC1.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽安心守護A型長期照顧終身保險（外溢型）（實物給付型保險商品）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型",
+   "長期照顧"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽安心守護A型長期照顧終身保險（外溢型）（實物給付型保險商品）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/VSC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽祿利威登利率變動型終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽祿利威登利率變動型終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WAU.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽美滿康愛利率變動型美元終身保險(定期給付型)(外溢型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽美滿康愛利率變動型美元終身保險(定期給付型)(外溢型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WDB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽滿福寶利率變動型終身保險(定期給付型)(外溢型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽滿福寶利率變動型終身保險(定期給付型)(外溢型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WE1.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽泰美好利率變動型美元終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽泰美好利率變動型美元終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WEF.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑽美鑫利率變動型美元終身壽險（定期給付型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑽美鑫利率變動型美元終身壽險（定期給付型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WJA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽萬美裕利率變動型美元終身壽險（定期給付型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽萬美裕利率變動型美元終身壽險（定期給付型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WJB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽澳利成雙利率變動型澳幣終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽澳利成雙利率變動型澳幣終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WKA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽祿利澳翔利率變動型澳幣終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽祿利澳翔利率變動型澳幣終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WKB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽祿守澳利利率變動型澳幣終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽祿守澳利利率變動型澳幣終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WKC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽美添增鑫利率變動型美元終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽美添增鑫利率變動型美元終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WQ6WQ7WQ8.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽旭滿鑫利率變動型終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽旭滿鑫利率變動型終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WSHWSI.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫得利利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫得利利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WSJWSK.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽萬得利利率變動型終身壽險（定期給付型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽萬得利利率變動型終身壽險（定期給付型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WSLWSM.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽瓏來發利率變動型美元終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽瓏來發利率變動型美元終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUI.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑽美利利率變動型美元終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑽美利利率變動型美元終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUN.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑽美富利率變動型美元終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑽美富利率變動型美元終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUOWUP.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽億美利利率變動型美元終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽億美利利率變動型美元終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUQWUR.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑽美滿利率變動型美元終身壽險（定期給付型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑽美滿利率變動型美元終身壽險（定期給付型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUS.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽真愛平安防癌定期保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽真愛平安防癌定期保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WRA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽萬美富利率變動型美元終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽萬美富利率變動型美元終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WUZ.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽豪美利101利率變動型美元終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽豪美利101利率變動型美元終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WZC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽吉美利101利率變動型美元終身壽險(定期給付型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽吉美利101利率變動型美元終身壽險(定期給付型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WZD.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽OIU增享盈利率變動型美元終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽OIU增享盈利率變動型美元終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/XU2_CH.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽享保障定期壽險(5年期)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽享保障定期壽險(5年期)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/YQ3.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽享保障定期壽險(20年期及歲滿期)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽享保障定期壽險(20年期及歲滿期)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/YQAYQB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新鍾心滿福重大傷病定期保險(外溢型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型",
+   "重大傷病"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽新鍾心滿福重大傷病定期保險(外溢型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/ZCO.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽倍心守護公教長期照顧終身健康保險（外溢型）（實物給付型保險商品）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型",
+   "長期照顧"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽倍心守護公教長期照顧終身健康保險（外溢型）（實物給付型保險商品）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/ZH8.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽醫護康愛防癌定期健康保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "癌症險",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽醫護康愛防癌定期健康保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DPC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽睛彩萬分手術醫療定期健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "手術"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽睛彩萬分手術醫療定期健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/JWJ條款.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽宅心安一年定期住院日額暨在宅急症照護醫療健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "住院日額"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽宅心安一年定期住院日額暨在宅急症照護醫療健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/JHA條款.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽點實成金住院醫療終身保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "實支實付",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "終身"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "國泰人壽點實成金住院醫療終身保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/FPAFPC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽美添增富利率變動型美元終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽美添增富利率變動型美元終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/ABD.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫安久久防癌定期保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫安久久防癌定期保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/DP6.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽恆美傳世利率變動型美元終身壽險（定期給付型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期",
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽恆美傳世利率變動型美元終身壽險（定期給付型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/WJCWJDWJE.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽滿溢鍾心重大傷病定期保險（外溢型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型",
+   "重大傷病"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽滿溢鍾心重大傷病定期保險（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/ZCQZCR.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月泰利變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月泰利變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/FKE.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月泰利外幣變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月泰利外幣變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/FKF.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽飛揚一生變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽飛揚一生變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SUA_SUC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽飛揚一生外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽飛揚一生外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SUB_SUD.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月永溢變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月永溢變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/ESC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月永溢外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月永溢外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/ESD.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽超飛揚變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽超飛揚變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SFE.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽超飛揚外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽超飛揚外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SFF.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月享安鑫變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月享安鑫變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SRA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月享安鑫外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月享安鑫外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SRB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽樂盈人生變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽樂盈人生變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/STA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽樂盈人生外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽樂盈人生外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/STB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫超澳利富外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫超澳利富外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/GD4.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫超樂享人生變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫超樂享人生變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/GU6.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫超樂享人生外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫超樂享人生外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/ICA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫超樂享人生變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫超樂享人生變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/ID6.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月滿溢變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月滿溢變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/FIA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月滿溢外幣變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月滿溢外幣變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/FIB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月滿溢變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月滿溢變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/FIC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月滿溢外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月滿溢外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/FID.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月泰利變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月泰利變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/FKA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月泰利外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月泰利外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/FKB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月享贏變額萬能壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "萬能型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月享贏變額萬能壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vul/NOA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月享贏外幣變額萬能壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "萬能型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月享贏外幣變額萬能壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vul/NOB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽基優人生變額萬能壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "萬能型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽基優人生變額萬能壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vul/GFB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽基優人生變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽基優人生變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/GFC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽基優人生外幣變額萬能壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "萬能型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽基優人生外幣變額萬能壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vul/GFD.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽基優人生外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽基優人生外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/GFE.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫超樂享人生外幣變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫超樂享人生外幣變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/LX4.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月享贏變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月享贏變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/NOC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月享贏外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月享贏外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/NOD.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽真飛Young人生變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽真飛Young人生變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/R8A.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽真飛Young人生外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽真飛Young人生外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/R8B.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽iFund變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽iFund變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/SAA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫超月得益變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫超月得益變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/TDO.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫超月得益外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫超月得益外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/TDP.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫超月得益變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫超月得益變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/TDM.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫超月得益外幣變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫超月得益外幣變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/TDN.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新豐利888變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽新豐利888變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/MGI.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新豐利888外幣變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽新豐利888外幣變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/MGJ.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新豐利888變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽新豐利888變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/MGK.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新豐利888外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽新豐利888外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/MGL.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月永溢變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月永溢變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/ESA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月永溢外幣變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月永溢外幣變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/ESB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫超月月有利變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫超月月有利變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/XG4.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鑫超月月有利外幣變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鑫超月月有利外幣變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/XG5.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新溢起愛變額萬能壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "萬能型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽新溢起愛變額萬能壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vul/FBC.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新好基利外幣變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽新好基利外幣變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/WC1.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新好基利外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽新好基利外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/WC2.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽飛揚豐收變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽飛揚豐收變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/SQA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽飛揚豐收外幣變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽飛揚豐收外幣變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/investment/SQB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月泰富變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月泰富變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/FQA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月享溢變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月享溢變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-vl/EQA.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月享溢變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月享溢變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/EQB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽月月泰富變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": null,
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽月月泰富變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/investment-va/FQB.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽自由配一年定期意外住院日額傷害保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "ACCIDENT",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "住院日額",
+   "意外傷害"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽自由配一年定期意外住院日額傷害保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/CFJ.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽自由配一年定期特定處置醫療健康保險附約（外溢型）",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽自由配一年定期特定處置醫療健康保險附約（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/CFT.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽自由配一年定期初次罹患癌症健康保險附約（外溢型）",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "癌症險",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽自由配一年定期初次罹患癌症健康保險附約（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/CFU.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽自由配一年定期健康保險附約（外溢型）",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽自由配一年定期健康保險附約（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/CFV.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽真永健PLUS住院日額健康保險附約（外溢型）",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "住院日額",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽真永健PLUS住院日額健康保險附約（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/CQ4.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新實全心意PLUS住院醫療健康保險附約（外溢型）",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "實支實付",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "國泰人壽新實全心意PLUS住院醫療健康保險附約（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/CV4.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽心安PLUS手術醫療定期健康保險附約（外溢型）",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "手術",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽心安PLUS手術醫療定期健康保險附約（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/HT6.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽睛彩人生PLUS手術醫療健康保險附約（外溢型）",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "手術",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽睛彩人生PLUS手術醫療健康保險附約（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/PP2.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽鍾溢祝福重大疾病健康保險附約(乙型)(外溢型)",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "外溢型",
+   "重大疾病"
+  ],
+  "feature_flags": [
+   "外溢型"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽鍾溢祝福重大疾病健康保險附約(乙型)(外溢型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/PX5.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽超實在自負額住院醫療健康保險附約（外溢型）",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "實支實付",
+   "自負額",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型",
+   "自負額"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "國泰人壽超實在自負額住院醫療健康保險附約（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/WV4.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新金骨力傷害暨兒童意外骨折保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "ACCIDENT",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "意外傷害"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽新金骨力傷害暨兒童意外骨折保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/XJ2.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽新真大心PLUS住院醫療健康保險附約（外溢型）",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "實支實付",
+   "外溢型"
+  ],
+  "feature_flags": [
+   "外溢型"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "國泰人壽新真大心PLUS住院醫療健康保險附約（外溢型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accessory-contract/B94條款.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽自由配一年定期意外身故與失能傷害保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ACCIDENT",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "意外傷害"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽自由配一年定期意外身故與失能傷害保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/CFD.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ },
+ {
+  "insurer": "國泰人壽",
+  "raw_name": "國泰人壽意萬平安傷害暨兒童意外骨折定期保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ACCIDENT",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "意外傷害"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "國泰人壽意萬平安傷害暨兒童意外骨折定期保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "approved",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/accident/N65.pdf",
+  "raw_source_url": "https://www.cathaylife.com.tw/official/laws-policies/public-info/info-insurance"
+ }
+]

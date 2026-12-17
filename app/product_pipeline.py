@@ -190,3 +190,31 @@ class ProductPipeline:
     def approve(self, raw_id: int):
         self.conn.execute("UPDATE classified_insurance_products SET publish_status='approved' WHERE raw_product_id=?", (raw_id,))
         self.conn.commit()
+
+APPROVED_PATH = Path(__file__).resolve().parent.parent / "data" / "approved_products.json"
+_approved_cache = None
+
+def load_approved_products(path=None):
+    """部署用已核准商品（Lin 核准上架）；查詢時再過濾一次防呆。"""
+    global _approved_cache
+    if path is None and _approved_cache is not None:
+        return _approved_cache
+    try:
+        data = json.loads((path or APPROVED_PATH).read_text(encoding="utf-8"))
+    except Exception:
+        data = []
+    data = [p for p in data if p.get("publish_status") == "approved"
+            and not p.get("is_group") and p.get("contract_role") in ("MAIN", "RIDER")]
+    if path is None:
+        _approved_cache = data
+    return data
+
+def search_approved_products(keyword: str = "", limit: int = 5):
+    kw = (keyword or "").replace(" ", "").replace("　", "")
+    items = load_approved_products()
+    if not kw:
+        return items[:limit]
+    exact = [p for p in items if kw in p["raw_name"].replace(" ", "")]
+    if exact:
+        return exact[:limit]
+    return [p for p in items if kw in ''.join(p.get('benefit_tags') or [])][:limit]

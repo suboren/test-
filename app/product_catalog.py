@@ -14,7 +14,7 @@ from urllib.parse import urlencode
 
 from linebot.v3.messaging import FlexContainer, FlexMessage, TextMessage
 
-from app import plain_reply
+from app import plain_reply, product_pipeline
 
 logger = logging.getLogger("insurance-line-bot")
 
@@ -101,9 +101,9 @@ def parse_product_command(text: str) -> Optional[dict]:
             return {"kind": "compare", "category": category}
         return {"kind": "categories", "mode": "compare"}
 
-    if compact.startswith(("查商品", "商品查詢", "查找")):
+    if compact.startswith(("查商品條款", "查商品", "商品查詢", "查找")):
         rest = compact
-        for prefix in ("商品查詢", "查商品", "查找"):
+        for prefix in ("查商品條款", "商品查詢", "查商品", "查找"):
             if rest.startswith(prefix):
                 rest = rest[len(prefix):]
                 break
@@ -122,6 +122,10 @@ def parse_product_command(text: str) -> Optional[dict]:
             if len(items) == 1:
                 return {"kind": "detail", "product_id": items[0]["product_id"]}
             return {"kind": "list", "category": category, "insurer": insurer}
+        if rest:
+            hits = product_pipeline.search_approved_products(rest)
+            if hits:
+                return {"kind": "approved", "keyword": rest, "items": hits}
         if insurer:
             return {"kind": "list", "category": None, "insurer": insurer}
         return {"kind": "categories"}
@@ -329,8 +333,23 @@ def build_comparison_card(category: str) -> FlexMessage:
     return FlexMessage(alt_text=f"{label}商品比較", contents=FlexContainer.from_dict(bubble))
 
 
+def approved_products_text(items) -> str:
+    lines = ["🔍 查到這些商品（國泰公開資料）："]
+    for p in items[:5]:
+        tags = "、".join(p.get("benefit_tags") or [])
+        lines.append(f"\n{p['raw_name']}")
+        if tags:
+            lines.append(f"保障重點：{tags}")
+        if p.get("terms_url"):
+            lines.append(f"條款：{p['terms_url']}")
+    lines.append("\n⚠️ 僅供看懂商品，實際以保險公司條款為準。")
+    return "\n".join(lines)
+
+
 def messages_for_command(cmd: dict) -> List:
     kind = cmd.get("kind")
+    if kind == "approved":
+        return [TextMessage(text=approved_products_text(cmd.get("items") or []))]
     if kind == "categories":
         return [build_category_card(cmd.get("mode", "browse"))]
     if kind == "list":
