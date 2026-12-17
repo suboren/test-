@@ -173,11 +173,19 @@ class AgentInvite(Base):
 
 
 class BenefitSummaryRecord(Base):
-    """保障彙總（實際給付）建檔：每位使用者一份，items 存 JSON。"""
+    """保障彙總（實際給付）建檔：每位使用者一份，items 存 JSON。
+
+    annual_premium_twd/policy_count 為報表 meta（健診 KPI 優先採用）；
+    舊表缺欄位時 init() 會 ALTER 補上，不需手動 migration。
+    """
     __tablename__ = "benefit_summaries"
     line_user_id: Mapped[str] = mapped_column(String(64), primary_key=True)
     source: Mapped[str] = mapped_column(String(20), default="manual")
     items_json: Mapped[list] = mapped_column(JSON, default=list)
+    annual_premium_twd: Mapped[Optional[float]] = mapped_column(
+        Float, nullable=True)
+    policy_count: Mapped[Optional[int]] = mapped_column(
+        Integer, nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
@@ -223,10 +231,36 @@ class Database:
     def enabled(self) -> bool:
         return self.engine is not None
 
+    # 舊表補欄位（create_all 不會改既有表）：欄位名 -> SQL 型別
+    _ADD_COLUMNS = {
+        "users": {"display_name": "VARCHAR(100)"},
+        "benefit_summaries": {"annual_premium_twd": "FLOAT",
+                              "policy_count": "INTEGER"},
+    }
+
+    def _ensure_columns(self) -> None:
+        from sqlalchemy import inspect, text
+        inspector = inspect(self.engine)
+        tables = set(inspector.get_table_names())
+        with self.engine.begin() as conn:
+            for table, columns in self._ADD_COLUMNS.items():
+                if table not in tables:
+                    continue
+                existing = {c["name"] for c in inspector.get_columns(table)}
+                for name, sql_type in columns.items():
+                    if name not in existing:
+                        conn.execute(text(
+                            f"ALTER TABLE {table} ADD COLUMN {name} {sql_type}"))
+                        logger.info("已補欄位 %s.%s", table, name)
+
     def init(self) -> None:
         if not self.enabled:
             return
         Base.metadata.create_all(self.engine)
+        try:
+            self._ensure_columns()
+        except Exception:
+            logger.exception("補 DB 欄位失敗（既有功能不受影響）")
         with self.Session() as s:
             for code, name, mode, cooldown in RULE_SEED:
                 if not s.scalar(select(AutomationRule).where(AutomationRule.rule_code == code)):
@@ -239,7 +273,8 @@ class Database:
         logger.info("資料庫初始化完成（9 張表 + 規則/標籤種子）")
 
     # ---------------------------------------------------------------- 使用者/事件
-    def upsert_user(self, line_user_id: str) -> Optional[User]:
+    def upsert_user(self, line_user_id: str,
+                    display_name: Optional[str] = None) -> Optional[User]:
         if not self.enabled or not line_user_id:
             return None
         with self.Session() as s:
@@ -247,9 +282,35 @@ class Database:
             if not user:
                 user = User(line_user_id=line_user_id)
                 s.add(user)
+            if display_name:
+                user.display_name = display_name[:100]
             user.last_active_at = _now()
             s.commit()
             return user
+
+    def set_display_name(self, line_user_id: str, display_name: str) -> bool:
+        """記錄好友 LINE 顯示名稱（辨識健診資料是哪位好友的）。
+
+        users.display_name 欄位既有 schema 已有，不需 migration。
+        只在已同意隱私告知後由呼叫端寫入（同意前不建 users 列）。
+        """
+        if not self.enabled or not line_user_id or not display_name:
+            return False
+        with self.Session() as s:
+            user = s.scalar(select(User).where(User.line_user_id == line_user_id))
+            if not user:
+                user = User(line_user_id=line_user_id)
+                s.add(user)
+            user.display_name = display_name[:100]
+            s.commit()
+            return True
+
+    def get_display_name(self, line_user_id: str) -> Optional[str]:
+        if not self.enabled or not line_user_id:
+            return None
+        with self.Session() as s:
+            user = s.scalar(select(User).where(User.line_user_id == line_user_id))
+            return user.display_name if user else None
 
     def _add_tag(self, s, user: User, code: str, source: str) -> None:
         tag = s.scalar(select(Tag).where(Tag.code == code))
@@ -673,11 +734,15 @@ class Database:
             if row:
                 row.source = summary.source
                 row.items_json = [i.to_dict() for i in summary.items]
+                row.annual_premium_twd = summary.annual_premium_twd
+                row.policy_count = summary.policy_count
                 row.updated_at = _now()
             else:
                 s.add(BenefitSummaryRecord(
                     line_user_id=line_user_id, source=summary.source,
-                    items_json=[i.to_dict() for i in summary.items]))
+                    items_json=[i.to_dict() for i in summary.items],
+                    annual_premium_twd=summary.annual_premium_twd,
+                    policy_count=summary.policy_count))
             s.commit()
             return True
 
@@ -693,6 +758,8 @@ class Database:
             return BenefitSummary.from_dict(
                 {"user_id": line_user_id, "source": row.source,
                  "items": row.items_json,
+                 "annual_premium_twd": row.annual_premium_twd,
+                 "policy_count": row.policy_count,
                  "updated_at": row.updated_at.isoformat() if row.updated_at else ""},
                 user_id=line_user_id)
 

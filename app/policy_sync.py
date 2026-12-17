@@ -170,6 +170,10 @@ def sync_policy_rows(database, rows: List[dict],
                     s.add(user)
                     s.flush()
                 users[line_user_id] = user
+            # Sheets 尾端欄位：好友顯示名稱同步進 DB，方便辨識資料歸屬
+            sheet_name = _cell(row, "LINE 顯示名稱")
+            if sheet_name and user.display_name != sheet_name:
+                user.display_name = sheet_name[:100]
 
             policy_number = _cell(row, "保單號碼") or None
             effective = parse_date(_cell(row, "生效日期"))

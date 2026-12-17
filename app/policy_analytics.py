@@ -34,6 +34,8 @@ class UserPolicySummary:
     coverage_by_category: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     # 保障彙總（實際給付）；有值時健診優先用它判斷，無值才用保額加總
     benefit_summary: Any = None
+    # 好友 LINE 顯示名稱（辨識這份健診是哪位好友的；取不到留空顯示「您」）
+    display_name: str = ""
 
     @property
     def coverage_basis(self) -> str:
@@ -176,8 +178,10 @@ def format_user_summary_text(summary: UserPolicySummary) -> str:
     if summary.matched_rows == 0 and not summary.benefit_summary:
         return "查無您的保單明細紀錄。"
 
+    owner = (summary.display_name or "").strip()
     lines = [
-        "📊 個人保單保費與保障摘要",
+        f"📊 這是{owner}的保單健診" if owner else "📊 這是您的保單健診",
+        "個人保單保費與保障摘要",
         f"• 已建檔保單：{summary.policy_count} 張（{summary.matched_rows} 筆明細）",
         f"• 推估總年繳保費：約 {summary.estimated_annual_premium:,.0f} 元",
         "",

@@ -40,8 +40,11 @@ HEADERS = [
     "繳費年期",
     "單項保費",
     "辨識備註",
+    # 尾端新增（不動既有欄位順序）：辨識這筆資料是哪位好友的；
+    # 唯一鍵仍是第 2 欄 LINE User ID，顯示名稱僅供人工辨識。
+    "LINE 顯示名稱",
 ]
-CONTACT_HEADERS = ["登記時間", "LINE User ID", "諮詢需求內容"]
+CONTACT_HEADERS = ["登記時間", "LINE User ID", "諮詢需求內容", "LINE 顯示名稱"]
 
 
 def _now_str() -> str:
@@ -93,12 +96,23 @@ class PolicySheetsExporter:
             first_row = ws.row_values(1)
             if not first_row:
                 ws.append_row(headers, value_input_option="RAW")
+            elif first_row == headers[: len(first_row)] \
+                    and len(first_row) < len(headers):
+                # 舊表缺尾端新欄位（如 LINE 顯示名稱）：只補標題，不動既有資料
+                try:
+                    for idx in range(len(first_row), len(headers)):
+                        ws.update_cell(1, idx + 1, headers[idx])
+                    logger.info("工作表「%s」已補上新欄位標題 %s",
+                                title, headers[len(first_row):])
+                except Exception:
+                    logger.exception("補工作表「%s」新欄位標題失敗", title)
             elif first_row[: len(headers)] != headers:
                 logger.warning("工作表「%s」的標題列與預期不同，請確認欄位順序", title)
             self._worksheets[title] = ws
             return ws
 
-    def append_policy_extraction(self, extraction: PolicyImageExtraction, user_id: str = "") -> int:
+    def append_policy_extraction(self, extraction: PolicyImageExtraction, user_id: str = "",
+                                 display_name: str = "") -> int:
         if not extraction.is_insurance_document:
             return 0
 
@@ -125,10 +139,12 @@ class PolicySheetsExporter:
                     item.payment_term,
                     item.premium or "",
                     note,
+                    display_name or "",
                 ]
             )
         if not rows:
-            rows.append(common_prefix + ["", "", "", "", "", note or "未偵測到險種明細表格"])
+            rows.append(common_prefix + ["", "", "", "", "", note or "未偵測到險種明細表格",
+                                         display_name or ""])
 
         ws.append_rows(rows, value_input_option="RAW")
         return len(rows)
@@ -138,9 +154,11 @@ class PolicySheetsExporter:
         # 保持字串，避免保單號碼、日期被轉成數字
         return ws.get_all_records(numericise_ignore=["all"])
 
-    def append_contact_request(self, user_id: str, content: str) -> None:
+    def append_contact_request(self, user_id: str, content: str,
+                               display_name: str = "") -> None:
         ws = self._get_worksheet(self.contact_worksheet_name, CONTACT_HEADERS)
-        ws.append_row([_now_str(), user_id, content], value_input_option="RAW")
+        ws.append_row([_now_str(), user_id, content, display_name or ""],
+                      value_input_option="RAW")
 
     def _delete_user_rows_in(self, ws, user_id: str) -> int:
         """刪工作表中 LINE User ID（第 2 欄）符合的列；由下往上刪連續區間。"""

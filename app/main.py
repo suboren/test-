@@ -66,6 +66,7 @@ from app import family_policies
 from app import claim_pack
 from app import deidentify
 from app import benefit_summary as benefit_summary_mod
+from app import personal_query
 from app import plain_reply
 from app import privacy
 from app.db import db as flywheel_db
@@ -94,7 +95,7 @@ SELECT_COMMANDS = {"切換保單", "選擇保單", "保單列表"}
 CLEAR_COMMANDS = {"忘記對話", "清除記憶", "重新開始"}
 CHECKUP_COMMANDS = {"保單健診", "我的保單", "保單摘要", "保費統計"}
 CANCEL_COMMANDS = {"取消", "不用了", "算了"}
-TERMS_COMMANDS = {"條款查詢", "查條款"}
+TERMS_COMMANDS = {"條款查詢", "查條款", "查商品條款"}
 CONTACT_COMMANDS = {"找顧問", "聯絡顧問", "聯絡專人"}
 PRIVACY_COMMANDS = {"隱私權", "隱私告知", "個資告知"}
 DISCLAIMER_COMMANDS = {"免責聲明", "法律聲明", "法律免責聲明"}
@@ -203,6 +204,11 @@ class PendingContactStore:
             expires = self._expires.pop(user_id, None)
         return expires is not None and expires > time.time()
 
+    def is_active(self, user_id: str) -> bool:
+        with self._lock:
+            expires = self._expires.get(user_id)
+        return expires is not None and expires > time.time()
+
 
 pending_contacts = PendingContactStore(CONTACT_WINDOW_SECONDS)
 
@@ -309,8 +315,85 @@ def _chat_id(event) -> Optional[str]:
 
 
 def _user_key(event) -> str:
-    """記憶與鎖定保單的 key：優先用 user_id，群組中未授權時退回聊天室 id。"""
+    """記憶與鎖定保單的 key：優先用 user_id，群組中未授權時退回聊天室 id。
+
+    LINE userId 對每位好友唯一（同一官方帳號下），健診/保障彙總/保單
+    全部以它為鍵隔離：A 好友查不到 B 好友的資料。
+    """
     return getattr(event.source, "user_id", None) or _chat_id(event) or "anonymous"
+
+
+def _is_identified_user(event) -> bool:
+    """事件是否帶好友 userId。群組/聊天室未授權時只有聊天室 id，
+    不能拿來查個人資料（會變成全群共用一份），須請好友私訊 Carol。"""
+    return bool(getattr(event.source, "user_id", None))
+
+
+def _require_identified(api: MessagingApi, event, feature: str) -> bool:
+    if _is_identified_user(event):
+        return True
+    _send(api, event, attach_quick_reply([TextMessage(text=(
+        f"「{feature}」是個人資料，請在一對一聊天室私訊 Carol 使用，"
+        "我才能確認是哪位好友的資料、也不會讓群組其他人看到 🙏"))]))
+    return False
+
+
+# ---------------------------------------------------------------- 顯示名稱
+# 辨識健診資料是哪位好友的：LINE profile 顯示名稱，1 小時快取；
+# 已同意隱私告知才寫入 DB users.display_name（同意前不建 users 列）。
+PROFILE_CACHE_TTL = 60 * 60
+_profile_cache: Dict[str, tuple] = {}
+_profile_cache_lock = threading.Lock()
+
+
+def _cached_display_name(user_key: str) -> str:
+    with _profile_cache_lock:
+        hit = _profile_cache.get(user_key)
+    if hit and time.time() - hit[0] < PROFILE_CACHE_TTL:
+        return hit[1]
+    try:
+        return flywheel_db.get_display_name(user_key) or ""
+    except Exception:
+        return ""
+
+
+def _display_name(api: MessagingApi, event, user_key: str) -> str:
+    """好友 LINE 顯示名稱；取不到回空字串（呈現時用「您」），不擋功能。"""
+    if not _is_identified_user(event):
+        return ""
+    with _profile_cache_lock:
+        hit = _profile_cache.get(user_key)
+    if hit and time.time() - hit[0] < PROFILE_CACHE_TTL:
+        return hit[1]
+    name = ""
+    try:
+        source = event.source
+        if getattr(source, "type", "") == "group" and \
+                getattr(source, "group_id", None) and \
+                hasattr(api, "get_group_member_profile"):
+            profile = api.get_group_member_profile(source.group_id, user_key)
+        elif getattr(source, "type", "") == "room" and \
+                getattr(source, "room_id", None) and \
+                hasattr(api, "get_room_member_profile"):
+            profile = api.get_room_member_profile(source.room_id, user_key)
+        elif hasattr(api, "get_profile"):
+            profile = api.get_profile(user_key)
+        else:
+            profile = None
+        name = (getattr(profile, "display_name", "") or "").strip()
+    except Exception:
+        logger.debug("取得 LINE 顯示名稱失敗 user=%s", user_key, exc_info=True)
+    if not name:
+        name = _cached_display_name(user_key)
+    if name:
+        with _profile_cache_lock:
+            _profile_cache[user_key] = (time.time(), name)
+        if _has_consent(user_key):
+            try:
+                flywheel_db.set_display_name(user_key, name)
+            except Exception:
+                logger.debug("寫入顯示名稱失敗", exc_info=True)
+    return name
 
 
 def _send(api: MessagingApi, event, messages: List) -> None:
@@ -416,10 +499,17 @@ def _load_checkup_summary(user_id: str):
             summary = summarize_user_policies(all_rows, target_user_id=user_id)
             logger.info("健診 Sheets 讀取耗時 %.2fs rows=%s",
                         time.perf_counter() - t0, len(all_rows))
+            for row in all_rows:
+                if str(row.get("LINE User ID", "")).strip() == user_id and \
+                        str(row.get("LINE 顯示名稱", "") or "").strip():
+                    summary.display_name = str(row["LINE 顯示名稱"]).strip()
+                    break
     try:
         summary.benefit_summary = flywheel_db.get_benefit_summary(user_id)
     except Exception:
         logger.exception("讀取保障彙總失敗，健診改用保額加總口徑")
+    if not getattr(summary, "display_name", ""):
+        summary.display_name = _cached_display_name(user_id)
     with _checkup_cache_lock:
         _checkup_cache[user_id] = (now, summary)
     return summary, None
@@ -498,9 +588,11 @@ def _send_detail(api: MessagingApi, event, user_key: str,
 
 def _handle_benefit_summary_text(api, event, user_key: str, user_text: str) -> None:
     """「保障彙總」查看；「保障彙總建檔」+多行「項目 金額」建檔（實際給付口徑）。"""
+    owner = personal_query.owner_label(_display_name(api, event, user_key))
     if user_text == "保障彙總":
         bs = flywheel_db.get_benefit_summary(user_key)
-        text = (benefit_summary_mod.format_benefit_summary_text(bs) if bs else
+        text = ((f"這是{owner}的保障彙總\n"
+                 + benefit_summary_mod.format_benefit_summary_text(bs)) if bs else
                 "尚未建檔保障彙總。直接傳「保障彙總」截圖即可自動建檔（請遮住姓名、身分證字號、保單號碼），或輸入「保障彙總建檔」後換行逐項輸入，例如：\n"
                 "一般身故 500萬\n意外身故 800萬\n醫療實支雜費限額 20萬\n"
                 "疾病住院日額 3000~5000/天\n建檔後健診改依實際給付判斷，不再用保額加總。")
@@ -520,21 +612,31 @@ def _handle_benefit_summary_text(api, event, user_key: str, user_text: str) -> N
     with _checkup_cache_lock:
         _checkup_cache.pop(user_key, None)
     _send(api, event, attach_quick_reply([TextMessage(text=(
-        f"✅ 已建檔保障彙總 {len(bs.items)} 項，健診改依實際給付判斷。\n"
+        f"✅ 已建檔{owner}的保障彙總 {len(bs.items)} 項，健診改依實際給付判斷。\n"
         + benefit_summary_mod.format_benefit_summary_text(bs)))]))
 
 
 def _run_checkup(api: MessagingApi, event, user_id: str) -> None:
     """圖表卡片+問題卡先 reply，AI 建議背景產生後 push，不等 Gemini。"""
+    if not _require_identified(api, event, "保單健診"):
+        return
     _start_loading(api, event)
     t0 = time.perf_counter()
     summary, error = _load_checkup_summary(user_id)
     if error:
         _send(api, event, [TextMessage(text=error)])
         return
+    # 圖表卡/回覆標明是哪位好友的健診（顯示名稱取不到用「您」）
+    display_name = _display_name(api, event, user_id) or \
+        getattr(summary, "display_name", "")
+    try:
+        summary.display_name = display_name
+    except Exception:
+        pass
     if summary.matched_rows == 0 and not summary.benefit_summary:
+        owner = personal_query.owner_label(display_name)
         _send(api, event, [TextMessage(text=(
-            "目前在系統中還找不到您的保單建檔紀錄喔！📋\n\n"
+            f"目前在系統中還找不到{owner}的保單建檔紀錄喔！📋\n\n"
             "您可以先傳送清晰的「保單首頁」或「保障明細表」照片給我，"
             "我會自動幫您整理險種、保額並建檔，之後隨時輸入「保單健診」就能查看分析。"))])
         return
@@ -553,11 +655,13 @@ def _run_checkup(api: MessagingApi, event, user_id: str) -> None:
     _submit_background(_push_checkup_guide, api, _chat_id(event), summary)
 
 
-def _build_checkup_messages(user_id: str) -> List:
+def _build_checkup_messages(user_id: str, display_name: str = "") -> List:
     """相容舊呼叫：同步組裝（圖表、AI 建議、問題卡）。"""
     summary, error = _load_checkup_summary(user_id)
     if error:
         return [TextMessage(text=error)]
+    if display_name:
+        summary.display_name = display_name
     if summary.matched_rows == 0:
         return [TextMessage(text="目前在系統中還找不到您的保單建檔紀錄喔！📋")]
     try:
@@ -685,7 +789,9 @@ def handle_follow(api: MessagingApi, event: FollowEvent) -> None:
 def _record_contact(user_id: str, content: str) -> None:
     if sheets_exporter:
         try:
-            sheets_exporter.append_contact_request(user_id, content)
+            sheets_exporter.append_contact_request(
+                user_id, content,
+                display_name=_cached_display_name(user_id))
             return
         except Exception:
             logger.exception("寫入諮詢需求失敗")
@@ -955,6 +1061,138 @@ def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str,
     return False
 
 
+# ---------------------------------------------------------------- 個人保障直答/意圖確認
+# Lin 2026-12-17：不在主選單的問題不要亂回答，要針對問題解決。
+# 個人保障關鍵字（住院日額等）用該好友建檔資料直答；明確條款問題才進
+# 條款問答/商品選擇；無法判斷先確認意圖（查我的保障/查商品條款/找顧問）。
+CLARIFY_TTL_SECONDS = 10 * 60
+_pending_clarify: Dict[str, tuple] = {}
+_pending_clarify_lock = threading.Lock()
+
+_TERMS_VOCAB_RE = re.compile(
+    r"(等待期|等待期間|給付|賠付|上限|除外|不賠|解約|宣告利率|增值|續保|"
+    r"繳費年期|保障範圍|條款定義|申請文件|理賠文件|生效日|到期)")
+
+
+def _set_pending_clarify(user_key: str, text: str) -> None:
+    with _pending_clarify_lock:
+        _pending_clarify[user_key] = (text, time.time() + CLARIFY_TTL_SECONDS,
+                                      False)
+
+
+def _mark_pending_terms(user_key: str) -> None:
+    """使用者在意圖確認點了「查商品條款」：選好商品後自動回答原問題。
+    未點過就直接選商品（一般條款查詢）不自動回答，避免誤觸舊問題。"""
+    with _pending_clarify_lock:
+        hit = _pending_clarify.get(user_key)
+        if hit and hit[1] > time.time():
+            _pending_clarify[user_key] = (hit[0], hit[1], True)
+
+
+def _pop_pending_clarify(user_key: str, terms_only: bool = False) -> str:
+    with _pending_clarify_lock:
+        hit = _pending_clarify.get(user_key)
+        if not hit or hit[1] <= time.time():
+            _pending_clarify.pop(user_key, None)
+            return ""
+        if terms_only and not hit[2]:
+            return ""
+        _pending_clarify.pop(user_key, None)
+        return hit[0]
+
+
+def _peek_pending_clarify(user_key: str) -> str:
+    with _pending_clarify_lock:
+        hit = _pending_clarify.get(user_key)
+    return hit[0] if hit and hit[1] > time.time() else ""
+
+
+def _mentions_insurer_or_product(question: str) -> bool:
+    q = question.lower()
+    for p in registry.policies.values():
+        insurer = p.get("insurer", "")
+        insurer_short = insurer.replace("人壽", "")
+        if (insurer and insurer.lower() in q) or \
+                (insurer_short and insurer_short.lower() in q) or \
+                p["name"].lower() in q:
+            return True
+    return _explicit_product_mentioned(question)
+
+
+def _is_explicit_terms_question(user_key: str, question: str) -> bool:
+    """明確條款問題：提到條款/商品名/保險公司，或已鎖定商品且問條款用語。"""
+    if "條款" in question or _mentions_insurer_or_product(question):
+        return True
+    return bool(registry.get_user_policy(user_key)
+                and _TERMS_VOCAB_RE.search(question))
+
+
+def _handle_personal_query(api: MessagingApi, event, user_key: str,
+                           query) -> None:
+    """用該好友自己的建檔資料回答個人保障金額（userId 隔離）。"""
+    if not _require_identified(api, event, "查我的保障"):
+        return
+    if not _require_consent(api, event, user_key, "查我的保障"):
+        return
+    _start_loading(api, event)
+    summary, _error = _load_checkup_summary(user_key)
+    bs = getattr(summary, "benefit_summary", None) if summary else None
+    if not bs:
+        try:
+            bs = flywheel_db.get_benefit_summary(user_key)
+        except Exception:
+            logger.exception("讀取保障彙總失敗（個人保障直答）")
+    display_name = _display_name(api, event, user_key) or \
+        getattr(summary, "display_name", "") or ""
+    answer = personal_query.build_personal_answer(
+        query, display_name=display_name, benefit_summary=bs,
+        summary=summary)
+    if not answer.found:
+        # 保障彙總查不到該項 → 再看保單明細（保額口徑，回答會標示）
+        rows = _load_user_policy_rows(user_key)
+        if rows:
+            answer = personal_query.build_personal_answer(
+                query, display_name=display_name, benefit_summary=bs,
+                policy_rows=rows, summary=summary)
+    _save_detail(user_key, "personal", query.title,
+                 reason=answer.short_text, detail=answer.detail_text)
+    _send(api, event, attach_quick_reply([
+        answer.card,
+        TextMessage(text=to_line_text(plain_reply.short_text(
+            answer.short_text, max_lines=6))),
+    ]))
+
+
+def _handle_free_text_intent(api: MessagingApi, event, user_key: str,
+                             user_text: str) -> bool:
+    """自由文字意圖路由。回 True=已處理；False=交給理賠/條款流程。
+
+    順序：個人保障關鍵字直答 > 明確條款問題（放行）> 理賠試算（放行）
+    > 無法判斷先確認意圖，不跳條款商品選單、不亂猜。
+    """
+    if preclaim.is_trigger(user_text) or "旅平" in user_text:
+        return False
+    _pop_pending_clarify(user_key)  # 新問題取代先前未確認的舊問題
+    query = personal_query.classify_personal_query(user_text)
+    explicit_terms = _is_explicit_terms_question(user_key, user_text)
+    possessive = ("我的" in user_text or "我有" in user_text
+                  or user_text == "查我的保障")
+    if query and (not explicit_terms or
+                  (possessive and not _mentions_insurer_or_product(user_text))):
+        _handle_personal_query(api, event, user_key, query)
+        return True
+    if explicit_terms:
+        return False
+    if preclaim_calc.is_amount_question(user_text):
+        return False  # 理賠試算交給理賠協助依實際額度回答
+    _set_pending_clarify(user_key, user_text)
+    _send(api, event, attach_quick_reply([
+        TextMessage(text="我先確認一下您想查哪一種，點下面選項就好 👇"),
+        personal_query.build_clarify_card(user_text),
+    ]))
+    return True
+
+
 def _infer_scenario(text: str) -> str:
     if any(w in text for w in ("癌", "重大傷病")):
         return "其他疾病/意外"
@@ -1100,6 +1338,9 @@ def _handle_agent_commands(api: MessagingApi, event: MessageEvent, user_key: str
 def _clear_user_state(user_key: str) -> None:
     memory_manager.clear(user_key)
     pending_contacts.discard(user_key)
+    _pop_pending_clarify(user_key)
+    with _profile_cache_lock:
+        _profile_cache.pop(user_key, None)
     question_dedupe.clear()
     preclaim.sessions.clear(user_key)
     checkup_guide.sessions.clear(user_key)
@@ -1419,12 +1660,14 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
         return
 
     if user_text == "保障彙總" or user_text.startswith("保障彙總建檔"):
-        if _require_consent(api, event, user_key, "保障彙總"):
+        if _require_identified(api, event, "保障彙總") and \
+                _require_consent(api, event, user_key, "保障彙總"):
             _handle_benefit_summary_text(api, event, user_key, user_text)
         return
 
     if user_text in CHECKUP_COMMANDS:
-        if _require_consent(api, event, user_key, "保單健診"):
+        if _require_identified(api, event, "保單健診") and \
+                _require_consent(api, event, user_key, "保單健診"):
             _run_checkup(api, event, user_key)
         return
 
@@ -1459,6 +1702,26 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
             insurance_education.build_next_step_card(include_detail=True),
         ]))
         return
+
+    # 自由文字意圖路由（理賠流程外）：個人保障直答 > 明確條款/理賠試算放行
+    # > 無法判斷先確認意圖。等待顧問聯絡回覆時，純回覆文字先登記聯絡需求，
+    # 明確問題（個人保障/條款/理賠）不被聯絡登記攔截。
+    if not preclaim.sessions.get(user_key):
+        plain_reply_text = (
+            personal_query.classify_personal_query(user_text) is None
+            and not preclaim.is_trigger(user_text)
+            and not _is_explicit_terms_question(user_key, user_text)
+            and not preclaim_calc.is_amount_question(user_text))
+        if pending_contacts.is_active(user_key) and plain_reply_text:
+            pending_contacts.pop_if_active(user_key)
+            if user_text in CANCEL_COMMANDS:
+                _send(api, event, [TextMessage(text="好的，已取消專人聯絡登記。")])
+            else:
+                _record_contact(user_key, user_text)
+                _send(api, event, [TextMessage(text="✅ 已收到您的諮詢需求，專人會在您方便的時段與您聯繫！")])
+            return
+        if _handle_free_text_intent(api, event, user_key, user_text):
+            return
 
     if (preclaim.is_trigger(user_text) or preclaim.sessions.get(user_key)
             or (preclaim_calc.is_amount_question(user_text)
@@ -1733,6 +1996,30 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
         ]))
         return
 
+    if action == "clarify_intent":
+        intent = params.get("intent", [""])[0]
+        if intent == "personal":
+            question = _pop_pending_clarify(user_key)
+            query = personal_query.classify_personal_query(question) or \
+                personal_query.OVERVIEW_QUERY
+            _handle_personal_query(api, event, user_key, query)
+        elif intent == "terms":
+            _mark_pending_terms(user_key)
+            # 保留原問題，選好商品後自動回答，不用重打一次
+            _send(api, event, attach_quick_reply([
+                TextMessage(text="好，請先點選要查詢的保單商品，選好我直接回答您剛剛的問題："),
+                build_policy_selector_menu(registry.policies.values()),
+            ]))
+        elif intent == "advisor":
+            _pop_pending_clarify(user_key)
+            if _require_consent(api, event, user_key, "找顧問"):
+                _prompt_contact_advisor(api, event)
+        else:
+            _send(api, event, attach_quick_reply(
+                [personal_query.build_clarify_card(
+                    _peek_pending_clarify(user_key))]))
+        return
+
     if action in ("sync_policies", "register_agent", "my_referral"):
         text = {"sync_policies": "同步保單", "register_agent": "顧問註冊",
                 "my_referral": "我的推薦碼"}[action]
@@ -1746,7 +2033,8 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
         return
 
     if action == "checkup_q":
-        if _require_consent(api, event, user_key, "保單健診"):
+        if _require_identified(api, event, "保單健診") and \
+                _require_consent(api, event, user_key, "保單健診"):
             _handle_checkup_question(api, event, user_key, params.get("q", [""])[0])
         return
 
@@ -1759,6 +2047,13 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
         selected = registry.set_user_policy(user_key, policy_id)
         if selected:
             memory_manager.sync_policy_context(user_key, policy_id)
+            pending_question = _pop_pending_clarify(user_key, terms_only=True)
+            if pending_question:
+                # 意圖確認後選了商品：直接回答原問題，不用重打
+                _send(api, event, [TextMessage(text=(
+                    f"✅ 已為您鎖定商品：{_policy_label(selected)}"))])
+                _answer_question(api, event, user_key, pending_question)
+                return
             reply_text = (
                 f"✅ 已為您鎖定商品：\n{_policy_label(selected)}\n\n"
                 "現在您可以直接詢問這張保單的任何條款細節。"
@@ -1886,7 +2181,9 @@ def handle_image_message(api: MessagingApi, blob_api: MessagingApiBlob, event: M
     sheet_failed = False
     if sheets_exporter and extraction.is_insurance_document:
         try:
-            saved_rows = sheets_exporter.append_policy_extraction(extraction=extraction, user_id=user_key)
+            saved_rows = sheets_exporter.append_policy_extraction(
+                extraction=extraction, user_id=user_key,
+                display_name=_display_name(api, event, user_key))
         except Exception:
             logger.exception("Google Sheets 寫入失敗")
             sheet_failed = True

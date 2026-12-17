@@ -247,6 +247,7 @@ def build_checkup_chart_bubble(summary: UserPolicySummary) -> Optional[dict]:
         for note in notes[:4]:
             body.append(_text(f"• {note}", size="xs", color="#5D6D7E"))
 
+    owner = (getattr(summary, "display_name", "") or "").strip()
     return {
         "type": "bubble", "size": "mega",
         "header": {"type": "box", "layout": "vertical",
@@ -254,6 +255,9 @@ def build_checkup_chart_bubble(summary: UserPolicySummary) -> Optional[dict]:
                    "contents": [
                        _text("📊 保單健診", color="#FFFFFF",
                              weight="bold", size="lg"),
+                       _text(f"這是{owner}的保單健診" if owner
+                             else "這是您的保單健診",
+                             color="#FFFFFF", size="sm", weight="bold"),
                        _text("依保障彙總（實際給付）" if summary.benefit_summary else "個人保單保費與保障摘要（保額加總）", color="#D6EAF8",
                              size="sm"),
                    ]},
@@ -273,7 +277,9 @@ def build_checkup_chart_card(summary: UserPolicySummary) -> Optional[FlexMessage
     bubble = build_checkup_chart_bubble(summary)
     if bubble is None:
         return None
-    alt = (f"📊 保單健診：已建檔 {summary.policy_count} 張保單"
+    owner = (getattr(summary, "display_name", "") or "").strip()
+    alt = (f"📊 {'這是' + owner + '的保單健診' if owner else '保單健診'}："
+           f"已建檔 {summary.policy_count} 張保單"
            f"（{summary.matched_rows} 筆明細），"
            f"推估總年繳保費約 {summary.estimated_annual_premium:,.0f} 元")
     return FlexMessage(alt_text=alt[:400],
