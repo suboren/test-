@@ -306,16 +306,17 @@ def build_clarify_card(question: str = "") -> FlexMessage:
                            "data": urlencode({"action": "clarify_intent",
                                               "intent": intent}),
                            "displayText": label.split(" ", 1)[-1]}}
-    body = [_text("我先確認一下，您想查的是哪一種？", weight="bold",
-                  size="md", color="#1B4F72")]
+    body = [_text("不太確定您想查詢哪一項，若需要協助可以點下面選項：",
+                  weight="bold", size="md", color="#1B4F72")]
     if question:
-        body.append(_text(f"您剛剛問：「{question[:60]}」", size="sm",
+        body.append(_text(f"您剛傳的訊息：「{question[:60]}」", size="sm",
                           color="#5D6D7E"))
     body.append(_text("• 查我的保障：用您建檔的資料回答金額\n"
                       "• 查商品條款：看某張商品條款怎麼寫\n"
                       "• 找顧問：真人協助您", size="sm", color="#2C3E50"))
     return FlexMessage(
-        alt_text="請確認您想查我的保障、商品條款，還是找顧問",
+        alt_text=("不太確定您想查詢哪一項：查我的保障、查商品條款，"
+                  "還是找顧問，點卡片按鈕即可"),
         contents=FlexContainer.from_dict({
             "type": "bubble", "size": "mega",
             "body": {"type": "box", "layout": "vertical", "spacing": "sm",
@@ -346,10 +347,10 @@ _GREETING_RE = re.compile(
     r"^(你好|您好|哈囉|hello|hi|早安|午安|晚安|謝謝|感謝|辛苦了|在嗎)[\s!！。~～]*$",
     re.IGNORECASE)
 
-NO_INFO_TEXT = ("這方面我沒有資訊 🙏 我是保險助理，可以幫您查保障、"
-                "查商品條款，或找顧問聊聊。點下方按鈕，或輸入「主選單」看全部功能。")
-GREETING_TEXT = ("您好！我是保險助理 Carol，可以幫您查保障、查商品條款，"
-                 "或找顧問聊聊。點下方按鈕，或輸入「主選單」看全部功能。")
+NO_INFO_TEXT = ("這方面我沒有資訊 🙏 目前我主要協助查詢個人保障與商品條款，"
+                "若您有需要，也可以直接點選下方選單或輸入問題喔。")
+GREETING_TEXT = ("您好！我是保險助理 Carol 😊 有保單保障或商品條款想查，"
+                 "隨時跟我說喔。")
 
 
 def is_insurance_related(text: str) -> bool:

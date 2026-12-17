@@ -92,6 +92,45 @@ def ask_insurance_question_with_history(
     return answer
 
 
+INTENT_CLASSIFIER_PROMPT = """你是保險客服 LINE Bot 的意圖分類器。請判斷使用者最新訊息的意圖，只能輸出 JSON，不要加任何說明。
+
+意圖定義：
+- POLICY_COVERAGE：明確要查「自己已投保的保單／保障金額／建檔資料」。
+- PRODUCT_TERMS：明確要查「特定保險商品的條款內容／理賠規定」。
+- HUMAN_ADVISOR：明確想找真人顧問／業務員／客服聯絡。
+- CHITCHAT：打招呼、道謝、情緒抒發（例如「我很開心」、「哈哈」、「早安」）、簡短附和。
+- OUT_OF_SCOPE：與保險完全無關的提問或指令（例如天氣、美食、寫程式、新聞）。
+- UNCLEAR_INSURANCE：明確在談論保險、保障、理賠、保費或查詢需求，但資訊不足，無法分辨是要查個人保障還是商品條款。
+
+重要防呆原則：
+1. 不要預設把未知訊息丟進 UNCLEAR_INSURANCE。
+2. 只要訊息與保險無關，一律歸類為 CHITCHAT 或 OUT_OF_SCOPE。
+
+輸出格式：
+{"intent": "標籤名稱", "confidence": 0.0到1.0之間的數值, "reply": "若為 CHITCHAT 或 OUT_OF_SCOPE 時直接回傳的簡短繁中回覆，否則為空字串"}"""
+
+
+def classify_intent_llm(text: str) -> dict:
+    """Gemini 六分類（僅模糊保險訊息呼叫）；失敗拋例外由閘門退回規則。"""
+    import json as _json
+
+    response = generate_content(
+        contents=[types.Content(role="user", parts=[
+            types.Part.from_text(text=(text or "")[:500])])],
+        config=types.GenerateContentConfig(
+            system_instruction=INTENT_CLASSIFIER_PROMPT,
+            temperature=0.0,
+            response_mime_type="application/json",
+        ),
+    )
+    raw = (response.text or "").strip()
+    raw = re.sub(r"^```(?:json)?|```$", "", raw, flags=re.MULTILINE).strip()
+    data = _json.loads(raw)
+    if not isinstance(data, dict):
+        raise ValueError("intent classifier non-dict")
+    return data
+
+
 def _detect_mime_type(image_bytes: bytes) -> str:
     try:
         fmt = (Image.open(io.BytesIO(image_bytes)).format or "").upper()

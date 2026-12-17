@@ -130,9 +130,8 @@ def test_unrelated_question_single_no_info(api):
     msg = api.replies[0][0]
     assert isinstance(msg, TextMessage)
     assert "這方面我沒有資訊" in msg.text
-    assert "保險助理" in msg.text
-    assert "查我的保障" not in msg.text or "查保障" in msg.text
-    assert msg.quick_reply is not None  # 附選單按鈕
+    assert "下方選單" in msg.text  # 引導 rich menu，不跳三選一卡
+    assert msg.quick_reply is None
 
 
 @pytest.mark.parametrize("q", ["今天天氣如何", "推薦一家拉麵店", "幫我寫一首詩"])

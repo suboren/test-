@@ -66,6 +66,7 @@ from app import family_policies
 from app import claim_pack
 from app import deidentify
 from app import benefit_summary as benefit_summary_mod
+from app import intent_gate
 from app import personal_query
 from app import plain_reply
 from app.reply_pack import coalesce_messages
@@ -1081,6 +1082,17 @@ def _handle_preclaim_text(api: MessagingApi, event: MessageEvent, user_key: str,
 CLARIFY_TTL_SECONDS = 10 * 60
 _pending_clarify: Dict[str, tuple] = {}
 _pending_clarify_lock = threading.Lock()
+# 防連續彈卡冷卻：剛彈過意圖卡、好友沒點又傳訊息，不重彈同卡
+_last_clarify_card_at: Dict[str, float] = {}
+
+
+def _llm_classify_intent(text: str):
+    """模糊保險訊息才呼叫 Gemini 六分類；逾時/未設定回 None 退回規則。"""
+    if not config.gemini_configured():
+        return None
+    from app.insurance_ai import classify_intent_llm
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        return pool.submit(classify_intent_llm, text).result(timeout=4)
 
 _TERMS_VOCAB_RE = re.compile(
     r"(等待期|等待期間|給付|賠付|上限|除外|不賠|解約|宣告利率|增值|續保|"
@@ -1185,33 +1197,54 @@ def _handle_free_text_intent(api: MessagingApi, event, user_key: str,
     """
     if preclaim.is_trigger(user_text) or "旅平" in user_text:
         return False
-    _pop_pending_clarify(user_key)  # 新問題取代先前未確認的舊問題
     query = personal_query.classify_personal_query(user_text)
     explicit_terms = _is_explicit_terms_question(user_key, user_text)
     possessive = ("我的" in user_text or "我有" in user_text
                   or user_text == "查我的保障")
     if query and (not explicit_terms or
                   (possessive and not _mentions_insurer_or_product(user_text))):
+        _pop_pending_clarify(user_key)
         _handle_personal_query(api, event, user_key, query)
         return True
     if explicit_terms:
+        _pop_pending_clarify(user_key)
         return False
     if preclaim_calc.is_amount_question(user_text):
         return False  # 理賠試算交給理賠協助依實際額度回答
-    if personal_query.is_greeting(user_text):
-        _send(api, event, attach_quick_reply(
-            [TextMessage(text=personal_query.GREETING_TEXT)]))
+    # 六分類閘門：閒聊/超出範圍單則友善文字跳過選單；只有模糊保險跳卡。
+    # 已鎖定商品時無關判定放寬（可能是條款追問），交給條款流程。
+    result = intent_gate.classify_intent(user_text, _llm_classify_intent)
+    if result.intent == intent_gate.CHITCHAT:
+        _send(api, event, [TextMessage(
+            text=result.reply or intent_gate.chitchat_reply(user_text))])
         return True
-    if not personal_query.is_insurance_related(user_text) \
-            and not registry.get_user_policy(user_key):
-        # 與保險無關：明說無此資訊一則，不硬套意圖確認卡、不文不對題
-        _send(api, event, attach_quick_reply(
-            [TextMessage(text=personal_query.NO_INFO_TEXT)]))
+    if result.intent == intent_gate.OUT_OF_SCOPE:
+        if registry.get_user_policy(user_key):
+            return False
+        _send(api, event, [TextMessage(
+            text=result.reply or intent_gate.OUT_OF_SCOPE_TEXT)])
+        return True
+    if result.intent == intent_gate.HUMAN_ADVISOR:
+        _pop_pending_clarify(user_key)
+        if _require_consent(api, event, user_key, "找顧問"):
+            _prompt_contact_advisor(api, event)
+        return True
+    if result.intent == intent_gate.POLICY_COVERAGE:
+        _handle_personal_query(api, event, user_key,
+                               personal_query.OVERVIEW_QUERY)
+        return True
+    if result.intent == intent_gate.PRODUCT_TERMS:
+        return False
+    # UNCLEAR_INSURANCE：唯一跳三選一卡；冷卻期內不重彈同卡
+    last_card = _last_clarify_card_at.get(user_key, 0)
+    if time.time() - last_card < CLARIFY_TTL_SECONDS and \
+            _peek_pending_clarify(user_key):
+        _set_pending_clarify(user_key, user_text)
+        _send(api, event, [TextMessage(text=intent_gate.COOLDOWN_TEXT)])
         return True
     _set_pending_clarify(user_key, user_text)
-    # 模糊問題只回意圖確認卡一則，等好友點選再繼續
-    _send(api, event, attach_quick_reply(
-        [personal_query.build_clarify_card(user_text)]))
+    _last_clarify_card_at[user_key] = time.time()
+    _send(api, event, [personal_query.build_clarify_card(user_text)])
     return True
 
 
