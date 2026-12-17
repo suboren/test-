@@ -1,4 +1,4 @@
-"""健診速度優化：圖表先送、摘要快取、Gemini 逾時 fallback。"""
+"""健診速度優化：摘要快取、Gemini 逾時 fallback；一輪一包不背景連發。"""
 import time
 from types import SimpleNamespace
 
@@ -50,11 +50,3 @@ def test_gemini_fast_path_returns_ai_text(monkeypatch):
                         lambda summary: "AI 建議")
     assert main._checkup_guide_with_timeout(_summary()) == "AI 建議"
 
-
-def test_push_guide_uses_push_message(monkeypatch):
-    monkeypatch.setattr(main, "generate_policy_checkup_guide",
-                        lambda summary: "AI 建議內容")
-    pushed = []
-    api = SimpleNamespace(push_message=lambda req: pushed.append(req))
-    main._push_checkup_guide(api, "U1", _summary())
-    assert pushed and "AI 建議內容" in pushed[0].messages[0].text

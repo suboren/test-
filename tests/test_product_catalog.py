@@ -183,7 +183,7 @@ def test_text_flow_browse_detail_compare(sent):
     assert "新實全心意" in texts
     run(sent, text_event("比較醫療險"))
     assert isinstance(sent[2][0], FlexMessage)
-    assert "先看結論" in sent[2][1].text
+    assert len(sent[2]) == 1 and "先看結論" in " ".join(_flex_text(sent[2][0].to_dict(), []))
     # Quick Reply 精簡 4 顆
     qr = sent[2][-1].quick_reply
     assert [i.action.text for i in qr.items] == ["保單健診", "理賠協助", "保單規劃", "主選單"]
@@ -195,7 +195,7 @@ def test_postback_flow_and_terms_lock(sent):
     run(sent, postback_event("action=product_detail&id=cathay_usd_life_2026"))
     run(sent, postback_event("action=product_compare&cat=usd_life"))
     assert all(isinstance(m[0], FlexMessage) for m in sent)
-    assert "先看結論" in sent[3][1].text
+    assert len(sent[3]) == 1 and "先看結論" in " ".join(_flex_text(sent[3][0].to_dict(), []))
     # 特色卡「問這款條款」鎖定商品供條款問答
     run(sent, postback_event("action=product_terms&id=cathay_usd_life_2026"))
     assert "已鎖定商品" in sent[4][0].text

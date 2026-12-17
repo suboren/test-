@@ -70,7 +70,8 @@ def test_menu_and_selector(sent):
 def test_question_without_policy_asks_to_select(sent):
     # 三份條款皆上架時，泛問先請使用者選保單，不猜測
     run(text_event("等待期幾天？"))
-    assert "查詢依據" not in sent[0][0].text
+    assert len(sent[0]) == 1  # 一輪一包：提示文字併入選單卡
+    assert "查詢依據" not in str(sent[0][0].to_dict())
 
 
 def test_select_then_ask_shows_basis_and_records_memory(sent):

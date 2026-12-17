@@ -223,10 +223,11 @@ def test_clarify_terms_intent_then_select_auto_answers(sent):
     run(postback_event("action=clarify_intent&intent=terms"))
     assert "請選擇要查詢的保單商品" in all_text(sent[1])
     run(postback_event("action=select_policy&policy_id=cathay_med_2025"))
-    # 鎖定訊息 + 自動回答原問題，不用重打
+    # 鎖定提示併入自動回答同一包，不用重打、不連發兩則
+    assert len(sent) == 3
     assert "已為您鎖定商品" in sent[2][0].text
-    assert sent[3][0].text.startswith("📌 查詢依據：【國泰人壽")
-    assert "等待期幾天" in sent[3][0].text
+    assert "📌 查詢依據：【國泰人壽" in sent[2][0].text
+    assert "等待期幾天" in sent[2][0].text
 
 
 def test_clarify_advisor_intent(sent):
@@ -313,7 +314,6 @@ def test_checkup_card_fallback_you():
 def test_display_name_from_line_profile(sent, monkeypatch):
     monkeypatch.setattr(main, "_load_checkup_summary",
                         lambda uid: (summary_with_bs(uid), None))
-    monkeypatch.setattr(main, "_submit_background", lambda fn, *a: None)
     api = SimpleNamespace(
         get_profile=lambda uid: SimpleNamespace(display_name="小明"))
     run(text_event("保單健診"), api=api)
@@ -323,7 +323,6 @@ def test_display_name_from_line_profile(sent, monkeypatch):
 def test_display_name_profile_failure_fallback(sent, monkeypatch):
     monkeypatch.setattr(main, "_load_checkup_summary",
                         lambda uid: (summary_with_bs(uid), None))
-    monkeypatch.setattr(main, "_submit_background", lambda fn, *a: None)
 
     def boom(uid):
         raise RuntimeError("profile unavailable")

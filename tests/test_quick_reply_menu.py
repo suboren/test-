@@ -148,10 +148,9 @@ def test_main_menu_buttons_complete():
 # ---------------------------------------------------------------- 雙模式：點選與打字
 def test_menu_reply_has_quick_reply(sent):
     run(sent, text_event("主選單"))
-    # 主選單 Flex + 網頁選單連結文字（平板/電腦用），QR 附在最後一則
-    assert any(isinstance(m, FlexMessage) for m in sent[0])
-    assert isinstance(sent[0][-1], TextMessage)
-    assert main.WEB_MENU_URL in sent[0][-1].text
+    # 一輪一包：主選單卡含網頁選單連結（平板/電腦用），QR 附在同一則
+    assert len(sent[0]) == 1 and isinstance(sent[0][0], FlexMessage)
+    assert main.WEB_MENU_URL in str(sent[0][0].to_dict())
     assert qr_texts(sent[0][-1]) == EXPECTED_QR_TEXTS
 
 
@@ -194,7 +193,6 @@ def test_checkup_reply_has_quick_reply(sent, monkeypatch):
     monkeypatch.setattr(main, "_load_checkup_summary", lambda uid: (summary, None))
     monkeypatch.setattr(main, "build_checkup_chart_card",
                         lambda s: TextMessage(text="圖表"))
-    monkeypatch.setattr(main, "_submit_background", lambda fn, *a: None)
     run(sent, text_event("保單健診"))
     assert qr_texts(sent[0][-1]) == EXPECTED_QR_TEXTS
 

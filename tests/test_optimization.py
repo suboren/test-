@@ -196,7 +196,7 @@ def test_agent_commands_flow(sent, monkeypatch):
     d = make_db()
     monkeypatch.setattr(main, "flywheel_db", d)
     pushed = []
-    monkeypatch.setattr(main, "_run_flywheel_actions", lambda a: pushed.extend(a))
+    monkeypatch.setattr(main, "_run_flywheel_actions", lambda a, **kw: pushed.extend(a))
     run(text_event("顧問註冊 小明", user="A1"))
     assert "推薦碼" in sent[-1][0].text and "line.me" in sent[-1][0].text
     code = d.get_agent("A1")["referral_code"]
@@ -230,7 +230,7 @@ def test_sync_command_reports_counts(sent, monkeypatch):
 def test_redelivery_does_not_double_log_flywheel(sent, monkeypatch):
     d = make_db()
     monkeypatch.setattr(main, "flywheel_db", d)
-    monkeypatch.setattr(main, "_run_flywheel_actions", lambda a: None)
+    monkeypatch.setattr(main, "_run_flywheel_actions", lambda a, **kw: None)
     event = text_event("選單")
     run(event)
     run(event)  # redelivery：相同 webhook_event_id
@@ -310,7 +310,7 @@ def test_cron_syncs_before_rules(monkeypatch):
     monkeypatch.setattr(main, "sheets_exporter",
                         SimpleNamespace(fetch_all_records=lambda: [sheet_row()]))
     pushed = []
-    monkeypatch.setattr(main, "_run_flywheel_actions", lambda a: pushed.extend(a))
+    monkeypatch.setattr(main, "_run_flywheel_actions", lambda a, **kw: pushed.extend(a))
     # 生效 12/22 年繳 → 同步後 next_billing 12/22；以真實 today 跑只驗證同步有發生
     result = asyncio.run(main.cron_automation(x_cron_token="tok"))
     assert result["synced"]["created"] == 1

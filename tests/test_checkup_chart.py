@@ -228,18 +228,15 @@ ROWS = [
 
 
 def test_checkup_sends_chart_ai_and_question_card(sent, monkeypatch):
-    # 速度優化後：圖表+問題卡先 reply，AI 建議背景 push（不擋圖表）
+    # 一輪一包：圖表卡+問題卡同一包送出，不背景 push 第二包
     monkeypatch.setattr(main, "sheets_exporter",
                         SimpleNamespace(fetch_all_records=lambda: ROWS))
-    pushed = []
-    monkeypatch.setattr(main, "_submit_background",
-                        lambda fn, *a: pushed.append((fn, a)))
     main._invalidate_checkup_cache()
     run(text_event("保單健診"))
     msgs = sent[0]
     assert isinstance(msgs[0], FlexMessage)          # 圖表卡片先送
     assert isinstance(msgs[1], FlexMessage)          # 問題點選卡
-    assert pushed and pushed[0][0] is main._push_checkup_guide  # AI 背景 push
+    assert len(sent) == 1  # 只送一包，等好友點選
     labels = [c["action"]["label"]
               for c in msgs[1].contents.to_dict()["footer"]["contents"]]
     assert "我的保障缺口在哪？" in labels
@@ -251,7 +248,6 @@ def test_checkup_chart_failure_falls_back_to_text(sent, monkeypatch):
     def boom(summary):
         raise RuntimeError("flex invalid")
     monkeypatch.setattr(main, "build_checkup_chart_card", boom)
-    monkeypatch.setattr(main, "_submit_background", lambda fn, *a: None)
     main._invalidate_checkup_cache()
     run(text_event("保單健診"))
     assert isinstance(sent[0][0], TextMessage)
@@ -271,7 +267,6 @@ def test_checkup_empty_keeps_guidance(sent, monkeypatch):
 def test_guided_question_flow_no_repeat_recommendation(sent, monkeypatch):
     monkeypatch.setattr(main, "sheets_exporter",
                         SimpleNamespace(fetch_all_records=lambda: ROWS))
-    monkeypatch.setattr(main, "_submit_background", lambda fn, *a: None)
     main._invalidate_checkup_cache()
     run(text_event("保單健診"))
     run(postback_event("action=checkup_q&q=cancer"))

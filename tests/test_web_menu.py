@@ -58,9 +58,8 @@ def test_main_menu_reply_includes_web_menu_link():
     out = []
     main.handle_text_message(FakeApi(out), _text_event("主選單"))
     messages = out[0]
-    assert any(isinstance(m, FlexMessage) for m in messages)
-    texts = [m.text for m in messages if isinstance(m, TextMessage)]
-    assert any(main.WEB_MENU_URL in t for t in texts)
+    assert len(messages) == 1 and isinstance(messages[0], FlexMessage)
+    assert main.WEB_MENU_URL in str(messages[0].to_dict())
     assert main.WEB_MENU_URL == \
         "https://insurance-line-bot-awf53zwipa-de.a.run.app/menu"
 
@@ -76,5 +75,5 @@ def test_follow_welcome_includes_web_menu_link():
         follow={"isUnblocked": False},
     )
     main.handle_follow(FakeApi(out), ev)
-    texts = [m.text for m in out[0] if isinstance(m, TextMessage)]
-    assert any(main.WEB_MENU_URL in t for t in texts)
+    assert len(out[0]) == 1  # 一輪一包
+    assert main.WEB_MENU_URL in str(out[0][0].to_dict())
