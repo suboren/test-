@@ -1,0 +1,47 @@
+name: Deploy tmf-api to Cloud Run
+on:
+  push:
+    branches: [main]
+    paths: ["tmf-api/**", ".github/workflows/deploy-tmf-api.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+env:
+  SERVICE_NAME: tmf-api
+  AR_REPO: insurance-line-bot
+jobs:
+  deploy:
+    if: ${{ vars.GCP_PROJECT_ID != '' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r tmf-api/requirements.txt pytest httpx && cd tmf-api && python -m pytest tests -q
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Build and push
+        env:
+          IMAGE: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}:${{ github.sha }}
+        run: |
+          gcloud auth configure-docker "${{ vars.GCP_REGION }}-docker.pkg.dev" --quiet
+          docker build -t "${IMAGE}" tmf-api
+          docker push "${IMAGE}"
+          echo "IMAGE=${IMAGE}" >> "${GITHUB_ENV}"
+      - name: Deploy
+        run: |
+          gcloud run deploy "${SERVICE_NAME}" --image "${IMAGE}" --region "${{ vars.GCP_REGION }}" --project "${{ vars.GCP_PROJECT_ID }}" --service-account "${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}" --allow-unauthenticated --min-instances 0 --max-instances 1 --memory 512Mi --timeout 60 --set-env-vars "ALLOWED_ORIGINS=https://suboren.github.io" --quiet
+          url="$(gcloud run services describe "${SERVICE_NAME}" --region "${{ vars.GCP_REGION }}" --project "${{ vars.GCP_PROJECT_ID }}" --format='value(status.url)')"
+          echo "URL=${url}"
+          curl -fsS "${url}/health"
+          echo "${url}" > tmf-api/SERVICE_URL.txt
+      - name: Record service URL
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add tmf-api/SERVICE_URL.txt
+          git diff --cached --quiet || git commit -m "tmf-api service URL [skip ci]" && git push
