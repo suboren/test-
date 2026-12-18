@@ -35,13 +35,21 @@ _seed()
 SUPABASE_URL=os.environ.get("SUPABASE_URL","").rstrip("/")
 SUPABASE_KEY=os.environ.get("SUPABASE_SECRET_KEY","")
 _cache={}
+def _sb_headers(key):
+    # New sb_publishable_/sb_secret_ keys are not JWTs: Supabase accepts them
+    # only in the apikey header; sending one as Bearer returns 403.
+    # Legacy service_role/anon JWTs (eyJ...) go in both headers.
+    headers={"apikey":key,"Range":"0-9999","Prefer":"count=exact"}
+    if key.startswith("eyJ"):
+        headers["Authorization"]="Bearer "+key
+    return headers
 def _sb(path, params=None):
     if not SUPABASE_URL or not SUPABASE_KEY: raise RuntimeError("supabase not configured")
     key=(path,tuple(sorted((params or {}).items())))
     if key in _cache and time.time()-_cache[key][0]<60: return _cache[key][1]
     url=SUPABASE_URL+"/rest/v1/"+path
     if params: url+="?"+urllib.parse.urlencode(params)
-    req=urllib.request.Request(url,headers={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Range":"0-9999","Prefer":"count=exact"})
+    req=urllib.request.Request(url,headers=_sb_headers(SUPABASE_KEY))
     with urllib.request.urlopen(req,timeout=10) as r:
         data=json.loads(r.read()); cr=r.headers.get("Content-Range","")
     out=(data,cr); _cache[key]=(time.time(),out); return out
@@ -74,6 +82,7 @@ def dates(response: Response, contract: str = Query(None), session: str = Query(
         if contract: params["contract"]="eq."+contract
         if session: params["session"]="eq."+session
         rows,_=_sb("bars",params)
+        if not rows: raise RuntimeError("supabase empty; seed fallback")
         c=Counter((r["contract"],r["trade_date"],r["session"]) for r in rows)
         response.headers["X-Data-Source"]="supabase"
         return [{"contract":k[0],"trade_date":k[1],"session":k[2],"n":v} for k,v in sorted(c.items(),key=lambda x:(x[0][1],x[0][2]))]
@@ -90,6 +99,7 @@ def dates(response: Response, contract: str = Query(None), session: str = Query(
 def bars(contract: str, trade_date: str, session: str = "day"):
     try:
         rows,_=_sb("bars",{"select":"contract,interval,session,trade_date,bar_end_utc,open,high,low,close,volume,source","contract":"eq."+contract,"trade_date":"eq."+trade_date,"session":"eq."+session,"order":"bar_end_utc.asc","limit":"1000"})
+        if not rows: raise RuntimeError("supabase empty; seed fallback")
         for r in rows:
             for f in ("open","high","low","close"): r[f]=float(r[f])
         try:
