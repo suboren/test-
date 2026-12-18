@@ -32,9 +32,12 @@ jobs:
           docker build -t "${IMAGE}" tmf-api
           docker push "${IMAGE}"
           echo "IMAGE=${IMAGE}" >> "${GITHUB_ENV}"
+      - name: Grant secret access
+        run: |
+          gcloud secrets add-iam-policy-binding SUPABASE_SECRET_KEY --project "${{ vars.GCP_PROJECT_ID }}" --member "serviceAccount:${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}" --role roles/secretmanager.secretAccessor --quiet
       - name: Deploy
         run: |
-          gcloud run deploy "${SERVICE_NAME}" --image "${IMAGE}" --region "${{ vars.GCP_REGION }}" --project "${{ vars.GCP_PROJECT_ID }}" --service-account "${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}" --allow-unauthenticated --min-instances 0 --max-instances 1 --memory 512Mi --timeout 60 --set-env-vars "ALLOWED_ORIGINS=https://suboren.github.io" --quiet
+          gcloud run deploy "${SERVICE_NAME}" --image "${IMAGE}" --region "${{ vars.GCP_REGION }}" --project "${{ vars.GCP_PROJECT_ID }}" --service-account "${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}" --allow-unauthenticated --min-instances 0 --max-instances 1 --memory 512Mi --timeout 60 --set-env-vars "ALLOWED_ORIGINS=https://suboren.github.io,SUPABASE_URL=https://zdtofjtnesxoaruknnoj.supabase.co" --set-secrets "SUPABASE_SECRET_KEY=SUPABASE_SECRET_KEY:3" --quiet
           url="$(gcloud run services describe "${SERVICE_NAME}" --region "${{ vars.GCP_REGION }}" --project "${{ vars.GCP_PROJECT_ID }}" --format='value(status.url)')"
           echo "URL=${url}"
           curl -fsS "${url}/health"
