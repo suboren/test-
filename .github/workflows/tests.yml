@@ -1,0 +1,35 @@
+name: tests
+
+on:
+  push:
+    paths:
+      - 'tmf-api/**'
+      - '.github/workflows/tests.yml'
+  pull_request:
+    paths:
+      - 'tmf-api/**'
+      - '.github/workflows/tests.yml'
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r tmf-api/requirements.txt pytest httpx pytest-json-report
+      - name: Run tests
+        working-directory: tmf-api
+        run: python -m pytest tests -q --json-report --json-report-file=test-report.json
+      - name: Upload test report
+        if: always() && github.ref == 'refs/heads/main' && env.SUPABASE_URL != ''
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python tmf-api/scripts/upload_test_report.py tmf-api/test-report.json ${{ github.sha }}
