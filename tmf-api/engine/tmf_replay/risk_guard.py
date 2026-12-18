@@ -11,6 +11,6 @@ def entry_block_reason(cfg: Config, entries_today: int, realized_net_today: Deci
         return "MAX_CONSECUTIVE_LOSSES"
     if entries_today >= cfg.max_entries_per_day:
         return "MAX_ENTRIES_PER_DAY"
-    if realized_net_today <= -cfg.max_daily_net_loss:
+    if cfg.max_daily_net_loss > 0 and realized_net_today <= -cfg.max_daily_net_loss:
         return "MAX_DAILY_NET_LOSS"
     return None

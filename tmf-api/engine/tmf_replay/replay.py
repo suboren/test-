@@ -1,12 +1,12 @@
 from __future__ import annotations
 import hashlib, json
 from datetime import datetime, timedelta, timezone
-from decimal import Decimal
+from decimal import Decimal, ROUND_FLOOR
 from pathlib import Path
 from .config import Config, InputError
 from .ledger import Ledger
 from .market_data import Bar, Signal, TAIPEI, load_bars, load_signals
-from .paper_broker import fill_price, pnl, pnl_detail
+from .paper_broker import entry_tax, exit_tax, fill_price, pnl, pnl_detail
 from .risk_guard import entry_block_reason
 from .trading_calendar import Session, load_calendar
 
@@ -41,6 +41,8 @@ class Engine:
         self.manual_stop_new = start_stop_new
         self.manual_flatten = False
         self.consecutive_losses = 0
+        self.daily_loss_flatten = False  # MTM guard tripped; flatten next open
+        self.daily_loss_lock = False     # no re-entry for the rest of the day
         self._ev, self._tr = [], []
 
     # ---- state io ----
@@ -52,7 +54,9 @@ class Engine:
                 "halted": self.halted, "prev_expected_end": self.prev_expected_end,
                 "stats": {f"{k[0]}|{k[1]}": v for k, v in self.stats.items()},
                 "manual_stop_new": self.manual_stop_new, "manual_flatten": self.manual_flatten,
-                "consecutive_losses": self.consecutive_losses}
+                "consecutive_losses": self.consecutive_losses,
+                "daily_loss_flatten": self.daily_loss_flatten,
+                "daily_loss_lock": self.daily_loss_lock}
 
     def restore(self, s):
         self.seq = s["seq"]; self.position = s["position"]; self.pending_entry = s["pending_entry"]
@@ -64,6 +68,8 @@ class Engine:
         self.manual_stop_new = s.get("manual_stop_new", False)
         self.manual_flatten = s.get("manual_flatten", False)
         self.consecutive_losses = s.get("consecutive_losses", 0)
+        self.daily_loss_flatten = s.get("daily_loss_flatten", False)
+        self.daily_loss_lock = s.get("daily_loss_lock", False)
 
     def stat(self, date_iso, contract):
         return self.stats.setdefault((date_iso, contract),
@@ -116,6 +122,8 @@ class Engine:
             return reject("ENTRY_CUTOFF")
         if self.manual_stop_new:
             return reject("MANUAL_STOP_NEW")
+        if self.daily_loss_lock:
+            return reject("MAX_DAILY_NET_LOSS")
         block = entry_block_reason(self.cfg, self.entries_today, self.realized_net_today,
                                    self.data_anomaly_today, self.consecutive_losses)
         if block:
@@ -129,6 +137,10 @@ class Engine:
             if stop is not None and not stop > base: return reject("STOP_NOT_ABOVE_ENTRY")
             if target is not None and not target < base: return reject("TARGET_NOT_BELOW_ENTRY")
         fill = fill_price(base, "BUY" if direction == 1 else "SELL", self.cfg)
+        if stop is None and self.cfg.auto_stop_from_daily_loss:
+            stop = self.auto_stop_price(direction, fill)
+            if stop is None:
+                return reject("MAX_DAILY_NET_LOSS")
         self.seq += 1
         self.position = {"trade_id": f"T{self.seq:06d}", "direction": direction,
                          "trade_date": date_iso, "entry_bar_end_utc": _iso(bar.bar_end_utc),
@@ -140,6 +152,44 @@ class Engine:
         self._ev.append((f"E{self.seq:06d}", _iso(bar.bar_end_utc), _iso(open_dt),
                          date_iso, bar.contract, "ENTRY_FILL",
                          "LONG" if direction == 1 else "SHORT", "OPEN"))
+
+    def unrealized_net_at(self, close: Decimal) -> Decimal:
+        """Net if exited at `close` (exit slippage/fees/taxes included)."""
+        pos = self.position
+        side = "SELL" if pos["direction"] == 1 else "BUY"
+        fill = fill_price(close, side, self.cfg)
+        return pnl_detail(pos["direction"], Decimal(pos["entry_fill"]), fill, self.cfg)["net"]
+
+    def check_daily_loss_mtm(self, bar):
+        """1-A: at bar close, realized+unrealized <= -limit -> flatten next
+        open and lock entries for the day. Uses only close-known prices."""
+        if (not self.position or self.daily_loss_flatten
+                or not self.cfg.daily_loss_mtm_guard
+                or self.cfg.max_daily_net_loss <= 0):
+            return
+        mtm = self.realized_net_today + self.unrealized_net_at(bar.close)
+        if mtm <= -self.cfg.max_daily_net_loss:
+            self.daily_loss_flatten = True
+            self.daily_loss_lock = True
+            if self.pending_entry:
+                self.pending_entry = None
+            self.event(bar, bar.bar_end_utc, "RISK_FLATTEN_SCHEDULED",
+                       f"DAILY_LOSS_MTM {mtm}", "BAR")
+
+    def auto_stop_price(self, direction, entry_fill):
+        """1-B: stop from remaining daily-loss budget; None if budget cannot
+        cover round-trip costs (entry then rejected, never unprotected)."""
+        if self.cfg.max_daily_net_loss <= 0:
+            return None
+        budget = self.cfg.max_daily_net_loss + self.realized_net_today
+        costs = (self.cfg.entry_fee + self.cfg.exit_fee
+                 + entry_tax(entry_fill, self.cfg) + exit_tax(entry_fill, self.cfg)
+                 + self.cfg.slippage_points * self.cfg.multiplier)
+        pts = ((budget - costs) / self.cfg.multiplier / self.cfg.tick_size).to_integral_value(
+            rounding=ROUND_FLOOR) * self.cfg.tick_size
+        if pts < self.cfg.tick_size:
+            return None
+        return entry_fill - pts if direction == 1 else entry_fill + pts
 
     def apply_controls(self, bar):
         for action in self.controls.get(bar.bar_end_utc, []):
@@ -252,6 +302,8 @@ class Engine:
             self.entries_today = 0
             self.realized_net_today = Decimal("0")
             self.data_anomaly_today = False
+            self.daily_loss_flatten = False
+            self.daily_loss_lock = False
             self.prev_expected_end = None
             if self.pending_entry:
                 self.pending_entry = None
@@ -284,6 +336,10 @@ class Engine:
             self.close_position(bar, bar.open, "MANUAL_FLATTEN_HALT", "OPEN", open_dt)
             exited_at_open = True
             self.halted = True
+        elif self.position and self.daily_loss_flatten:
+            self.close_position(bar, bar.open, "DAILY_LOSS_LIMIT", "OPEN", open_dt)
+            self.daily_loss_flatten = False
+            exited_at_open = True
         elif self.position and open_dt >= session.dt(session.liquidation_at):
             reason = "FORCED_LIQUIDATION" + ("_DELAYED_BY_GAP" if gap else "")
             self.close_position(bar, bar.open, reason, "OPEN", open_dt)
@@ -303,6 +359,8 @@ class Engine:
             self.event(bar, open_dt, "ENTRY_IGNORED", "ALREADY_IN_POSITION", "OPEN")
         # 3) intrabar stop/target
         self.check_stop_target(bar, open_dt)
+        # 3b) MTM daily-loss guard at close (next-open flatten)
+        self.check_daily_loss_mtm(bar)
         # 4) close: read signal
         sig = self.signals.get((bar.contract, bar.bar_end_utc))
         if sig and sig.action != "HOLD":

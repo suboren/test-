@@ -19,7 +19,9 @@ class Config:
     tax_rate: Decimal = Decimal("0.00002")
     max_consecutive_losses: int = 0  # 0=disabled
     max_entries_per_day: int = 5
-    max_daily_net_loss: Decimal = Decimal("1500")
+    max_daily_net_loss: Decimal = Decimal("1500")  # 0=disabled
+    daily_loss_mtm_guard: bool = True   # 1-A: MTM daily loss -> flatten next open
+    auto_stop_from_daily_loss: bool = False  # 1-B: opt-in auto stop from remaining budget
     preload_bars: int = 0
     spec_version: str = "TMF-V1"
 
@@ -58,7 +60,10 @@ def load_config(path: str | None) -> Config:
             raise InputError(f"unknown config key: {k}")
         cur = getattr(cfg, k)
         try:
-            if isinstance(cur, Decimal):
+            if isinstance(cur, bool):
+                if not isinstance(v, bool):
+                    raise InputError(f"bad type for config {k}: {v!r}")
+            elif isinstance(cur, Decimal):
                 v = Decimal(str(v))
             elif isinstance(cur, int):
                 v = int(v)

@@ -15,11 +15,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
-from fastapi import FastAPI, HTTPException, Query, Response
+from fastapi import Depends, FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from jobs.repair_bars import normalize_bars, normalize_gaps, is_settlement
+from app.auth import auth_enabled, rate_limit, require_owner
 from engine.tmf_replay.config import Config
 from engine.tmf_replay.ledger import Ledger
 from engine.tmf_replay.market_data import Bar
@@ -178,7 +179,8 @@ def _with_ma(bars):
 def health():
     try:
         data = load_data()
-        return {"status": "ok", "bars": len(data["bars"]), "source": data["source"]}
+        return {"status": "ok", "bars": len(data["bars"]), "source": data["source"],
+                "auth": "enabled" if auth_enabled() else "disabled"}
     except Exception as e:
         return {"status": "degraded", "error": str(e)[:200], "source": "none"}
 
@@ -272,7 +274,7 @@ def _day_calendar(trade_date, contract):
     return {(d, contract): Session(d, contract, dtime(8, 45), dtime(13, 45),
                                     dtime(13, 30), dtime(13, 40))}
 
-def compute_replay(rows, cursor, controls, session):
+def compute_replay(rows, cursor, controls, session, auto_stop=False):
     """Recompute from scratch with only the first `cursor` bars visible."""
     visible = rows[:cursor]
     base = {"cursor": cursor, "total_bars": len(rows), "bars": _with_ma(visible),
@@ -282,7 +284,7 @@ def compute_replay(rows, cursor, controls, session):
                 "pending_entry": None, "realized_net": "0", "halted": False,
                 "mode": "observe", "night_observe_only": True,
                 "unrealized": None, "fees_taxes": None}
-    cfg = Config()
+    cfg = Config(auto_stop_from_daily_loss=auto_stop)
     ebars = _to_engine_bars(visible)
     signals = day_direction_signals(ebars)
     ctrl = {}
@@ -339,6 +341,7 @@ class ReplayCreate(BaseModel):
     trade_date: str
     session: str = "day"
     preset_id: str = PRESET_ID
+    auto_stop: bool = False
 
 class Advance(BaseModel):
     n: int = 1
@@ -353,38 +356,58 @@ def _replay_state(state):
         raise HTTPException(404, "該日無資料，不補造")
     state = dict(state)
     state["cursor"] = max(0, min(state.get("cursor", 0), len(rows)))
-    result = compute_replay(rows, state["cursor"], state.get("controls", []), state["session"])
+    result = compute_replay(rows, state["cursor"], state.get("controls", []), state["session"],
+                            auto_stop=state.get("auto_stop", False))
     return {"id": _token(state), "contract": state["contract"],
             "trade_date": state["trade_date"], "session": state["session"],
             "preset_id": PRESET_ID, "preset_name": PRESET_NAME,
             **result, **_meta(data, rows)}
 
 @app.post("/replay")
-def replay_create(body: ReplayCreate):
+def replay_create(body: ReplayCreate, user=Depends(require_owner)):
+    rate_limit(f"replay:{user}", 120)
     if body.session not in ("day", "night"):
         raise HTTPException(422, "session must be day or night")
     if body.preset_id != PRESET_ID:
         raise HTTPException(422, f"unknown preset_id {body.preset_id}")
     return _replay_state({"contract": body.contract, "trade_date": body.trade_date,
-                          "session": body.session, "cursor": 0, "controls": []})
+                          "session": body.session, "cursor": 0, "controls": [],
+                          "auto_stop": body.auto_stop, "owner": user})
+
+def _check_owner(state, user):
+    if auth_enabled() and state.get("owner") != user:
+        raise HTTPException(404, "replay/backtest id 無效")
 
 @app.get("/replay/{rid}")
-def replay_get(rid: str):
-    return _replay_state(_untoken(rid))
+def replay_get(rid: str, user=Depends(require_owner)):
+    state = _untoken(rid); _check_owner(state, user)
+    return _replay_state(state)
 
 @app.post("/replay/{rid}/advance")
-def replay_advance(rid: str, body: Advance):
-    state = _untoken(rid)
+def replay_advance(rid: str, body: Advance, user=Depends(require_owner)):
+    rate_limit(f"replay:{user}", 120)
+    state = _untoken(rid); _check_owner(state, user)
     state["cursor"] = state.get("cursor", 0) + max(0, body.n)
     return _replay_state(state)
 
 @app.post("/replay/{rid}/control")
-def replay_control(rid: str, body: Control):
+def replay_control(rid: str, body: Control, user=Depends(require_owner)):
+    rate_limit(f"replay:{user}", 120)
     if body.action not in ("STOP_NEW", "RESUME", "FLATTEN_HALT"):
         raise HTTPException(422, "action must be STOP_NEW, RESUME or FLATTEN_HALT")
-    state = _untoken(rid)
+    state = _untoken(rid); _check_owner(state, user)
     if state.get("cursor", 0) < 1:
         raise HTTPException(422, "尚未揭露任何 K 棒，控制按鈕停用")
+    mode = "observe"
+    for c in state.get("controls", []):
+        mode = {"RESUME": "paper", "STOP_NEW": "observe",
+                "FLATTEN_HALT": "halted"}[c["action"]]
+    if mode == "halted":
+        raise HTTPException(409, "已停機，不能再操作")
+    if body.action == "RESUME" and mode == "paper":
+        raise HTTPException(409, "已在紙上演練中")
+    if body.action == "STOP_NEW" and mode == "observe":
+        raise HTTPException(409, "已在觀察模式（停新倉）")
     data = load_data()
     _, rows = _session_bars(data, state["trade_date"], state["session"], state["contract"])
     at = rows[min(state["cursor"], len(rows)) - 1]["bar_end_utc"]
@@ -400,13 +423,14 @@ class BacktestCreate(BaseModel):
     date_to: str
     preset_id: str = PRESET_ID
     split: str = "all"
+    auto_stop: bool = False
 
-def run_backtest(data, date_from, date_to, split):
+def run_backtest(data, date_from, date_to, split, auto_stop=False):
     all_dates = sorted({b["trade_date"] for b in data["bars"] if b["session"] == "day"})
     tune, validate = time_split(all_dates)
     allowed = {"tune": set(tune), "validate": set(validate), "all": set(all_dates)}[split]
     dates_run = [d for d in all_dates if date_from <= d <= date_to and d in allowed]
-    cfg = Config()
+    cfg = Config(auto_stop_from_daily_loss=auto_stop)
     trades, daily_rows = [], []
     for td in dates_run:
         contract, rows = _session_bars(data, td, "day")
@@ -454,27 +478,30 @@ def run_backtest(data, date_from, date_to, split):
                 f"樣本不足：{len(dates_run)} 個交易日 < 60，結果僅供功能驗證"}
 
 @app.post("/backtest")
-def backtest_create(body: BacktestCreate):
+def backtest_create(body: BacktestCreate, user=Depends(require_owner)):
+    rate_limit(f"backtest:{user}", 5)
     if body.split not in ("tune", "validate", "all"):
         raise HTTPException(422, "split must be tune, validate or all")
     if body.preset_id != PRESET_ID:
         raise HTTPException(422, f"unknown preset_id {body.preset_id}")
     data = load_data()
-    result = run_backtest(data, body.date_from, body.date_to, body.split)
+    result = run_backtest(data, body.date_from, body.date_to, body.split, body.auto_stop)
     if body.split == "validate":
         _validate_views[body.preset_id] += 1
     views = _validate_views[body.preset_id]
-    state = {"date_from": body.date_from, "date_to": body.date_to, "split": body.split}
+    state = {"date_from": body.date_from, "date_to": body.date_to, "split": body.split,
+             "auto_stop": body.auto_stop, "owner": user}
     return {"id": _token(state), "status": "done",
             "validate_views": views,
             "validate_warning": "已查看驗證結果多次，結果可信度下降" if views > 1 else None,
             **result, **_meta(data, data["bars"])}
 
 @app.get("/backtest/{bid}")
-def backtest_get(bid: str):
-    state = _untoken(bid)
+def backtest_get(bid: str, user=Depends(require_owner)):
+    state = _untoken(bid); _check_owner(state, user)
     data = load_data()
-    result = run_backtest(data, state["date_from"], state["date_to"], state["split"])
+    result = run_backtest(data, state["date_from"], state["date_to"], state["split"],
+                          state.get("auto_stop", False))
     views = _validate_views[PRESET_ID]
     return {"id": bid, "status": "done", "validate_views": views,
             "validate_warning": "已查看驗證結果多次，結果可信度下降" if views > 1 else None,
@@ -506,16 +533,59 @@ def data_quality():
                            [{"at_bar_end_utc": rows[0]["bar_end_utc"], "action": "RESUME"}], "day")
         got = r["trades"][0]["net_pnl"] if r["trades"] else None
         selfcheck = {"ok": got == "1631", "expected_net": "1631", "got": got, "note": ""}
-    test_report = ROOT / "test-report.json"
-    tests = {"passed": None, "total": None, "run_at": None,
-             "note": "尚無 CI test-report.json"}
-    if test_report.exists():
-        try:
-            tests = json.loads(test_report.read_text())
-        except Exception:
-            pass
-    red = bool(bad_count or weekend_night or has_1500 or selfcheck["ok"] is False)
-    yellow = bool(data["gaps"] or tests["passed"] is None or selfcheck["ok"] is None)
+    tests = {"passed": None, "total": None, "run_at": None, "commit_sha": None,
+             "note": "尚無 CI 紀錄（ci_runs 空或未建表）"}
+    try:
+        ci = _sb_all("ci_runs", {"select": "run_at,commit_sha,passed,failed,total",
+                                 "order": "run_at.desc", "limit": "1"})
+        if ci:
+            tests = {"passed": ci[0]["passed"], "failed": ci[0]["failed"],
+                     "total": ci[0]["total"], "run_at": ci[0]["run_at"],
+                     "commit_sha": (ci[0]["commit_sha"] or "")[:7], "note": ""}
+    except Exception:
+        test_report = ROOT / "test-report.json"
+        if test_report.exists():
+            try:
+                tests = json.loads(test_report.read_text())
+            except Exception:
+                pass
+    ingest = {}
+    for sess in ("day", "night"):
+        ingest[sess] = {"last_run": None, "bars": None, "ok": None, "status": None,
+                        "trade_date": None, "stale": None,
+                        "note": "尚無 ingest_runs 紀錄（排程未部署或未跑）"}
+    try:
+        runs = _sb_all("ingest_runs",
+                       {"select": "run_at,session,trade_date,status,bars_written,gaps,ok",
+                        "order": "run_at.desc", "limit": "50"})
+        today = datetime.now(TAIPEI).date()
+        for sess in ("day", "night"):
+            mine = [r for r in runs if r["session"] == sess]
+            if not mine:
+                continue
+            last = mine[0]
+            last_ok = next((r for r in mine if r["status"] in ("ok", "holiday")
+                            or r.get("ok")), None)
+            stale = None
+            if last_ok:
+                d0 = date.fromisoformat(str(last_ok["trade_date"])[:10])
+                biz, d = 0, d0
+                while d < today:
+                    d += timedelta(days=1)
+                    if d.weekday() < 5:
+                        biz += 1
+                stale = biz > 2
+            ingest[sess] = {"last_run": last["run_at"], "bars": last["bars_written"],
+                            "ok": last.get("ok"), "status": last.get("status"),
+                            "trade_date": str(last["trade_date"])[:10],
+                            "stale": stale, "note": ""}
+    except Exception:
+        pass
+    red = bool(bad_count or weekend_night or has_1500 or selfcheck["ok"] is False
+               or (tests.get("failed") or 0) > 0
+               or any(v["stale"] for v in ingest.values()))
+    yellow = bool(data["gaps"] or tests["passed"] is None or selfcheck["ok"] is None
+                  or any(v["last_run"] is None for v in ingest.values()))
     return {"status": "red" if red else ("yellow" if yellow else "green"),
             "data_source": data["source"], "source_label": SOURCE_LABEL,
             "data_as_of": _as_of(data["bars"]),
@@ -524,8 +594,5 @@ def data_quality():
             "sessions": {"checked": len(c), "bad_count": bad_count,
                          "weekend_night": weekend_night, "has_1500_bar": has_1500},
             "gaps": data["gaps"],
-            "ingest": {"day": {"last_run": None, "bars": None, "ok": None,
-                               "note": "ingest_runs 表尚未建立/匯入排程未自動化"},
-                       "night": {"last_run": None, "bars": None, "ok": None,
-                                 "note": "ingest_runs 表尚未建立/匯入排程未自動化"}},
+            "ingest": ingest,
             "engine_selfcheck": selfcheck}

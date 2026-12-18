@@ -41,7 +41,7 @@ def summarize(trades, sample_days: int | None = None):
         "win_rate": (wins / len(nets)) if nets else 0.0,
         "avg_win": str(sum(gains, Decimal(0)) / len(gains)) if gains else "0",
         "avg_loss": str(sum(losses, Decimal(0)) / len(losses)) if losses else "0",
-        "max_drawdown": str(max_dd), "max_consecutive_losses": max_streak,
+        "max_drawdown": str(max_dd), "max_drawdown_recovered": equity >= peak, "max_consecutive_losses": max_streak,
         "equity_curve": curve, "sample_days": days or 0,
         "sufficient_sample": bool(days and days >= 60),
     }

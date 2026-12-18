@@ -81,8 +81,9 @@ def test_backtest_sample_warning_and_metrics():
                                   "split": "all"}).json()
     assert b["sample_warning"] and "31" in b["sample_warning"]
     s = b["summary"]
-    assert s["total_net"] == "13436" and s["max_drawdown"] == "17467"
-    assert s["profit_factor"] == "1.27" and len(s["drawdown_curve"]) == s["trades"]
+    # round-3 MTM daily-loss guard (limit 1500) changed results; old 13436 void
+    assert s["total_net"] == "7937" and s["max_drawdown"] == "11966"
+    assert s["profit_factor"] == "1.18" and len(s["drawdown_curve"]) == s["trades"]
     assert all(t["contract"] for t in b["trades"])
 
 def test_backtest_split_chronological():
