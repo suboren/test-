@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Import TAIFEX tick zips -> 5m bars (day+night) into SQLite (local) or Postgres (DATABASE_URL).
-Night session 15:00-05:00 belongs to next trade_date. Gaps recorded, never filled.
+Night session 15:00-05:00 (168 bars, first ends 15:05) belongs to next trading day. Gaps recorded, never filled.
 Usage: python jobs/import_bars.py --raw-dir DIR [--download] [--days 30]
 Download: TAIFEX Daily_YYYY_MM_DD.zip (free, last ~30 trading days)."""
 import argparse, csv, hashlib, io, os, sqlite3, sys, urllib.request, zipfile
@@ -10,6 +10,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 TAIPEI = timezone(timedelta(hours=8))
+
+def next_trading_day(d):
+    """Next weekday (Mon-Fri). Holiday calendar unknown: a holiday Monday would
+    still be flagged by data-quality checks rather than silently assumed."""
+    d = d + timedelta(days=1)
+    while d.weekday() >= 5:
+        d += timedelta(days=1)
+    return d
+
+def prev_weekday(d):
+    d = d - timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d
 
 def bar_end_min(t):
     hh, mm, ss = int(t[:2]), int(t[2:4]), int(t[4:])
@@ -38,14 +52,18 @@ def cut(zpath, cal_day):
         if "084500" <= t <= "134500":
             session, trade_date = "day", day
         elif t >= "150000":
-            session, trade_date = "night", day + timedelta(days=1)
+            # Evening session belongs to the NEXT trading day (Fri -> Mon).
+            session, trade_date = "night", next_trading_day(day)
         elif t <= "050000":
-            session, trade_date = "night", day
+            # Early-morning tail: session started the previous calendar day
+            # (Sat 00:00-05:00 is Friday night -> Monday trade_date).
+            session, trade_date = "night", next_trading_day(day - timedelta(days=1))
         else:
             continue
         end_min = bar_end_min(t)
         end_dt = datetime(day.year, day.month, day.day, tzinfo=TAIPEI) + timedelta(minutes=end_min)
         if t == "084500": end_dt = datetime(day.year, day.month, day.day, 8, 50, tzinfo=TAIPEI)
+        if t == "150000": end_dt = datetime(day.year, day.month, day.day, 15, 5, tzinfo=TAIPEI)
         price, qty = int(r[4]), int(r[5])
         agg = out.setdefault((contract, session, trade_date.isoformat()), OrderedDict())
         a = agg.setdefault(end_dt, [price, price, price, price, 0])
@@ -57,8 +75,8 @@ def expected_ends(session, trade_date):
     if session == "day":
         start = datetime(d.year, d.month, d.day, 8, 50, tzinfo=TAIPEI); n = 60
     else:
-        prev = d - timedelta(days=1)
-        start = datetime(prev.year, prev.month, prev.day, 15, 0, tzinfo=TAIPEI); n = 169
+        prev = prev_weekday(d)  # Monday trade_date -> Friday 15:05 first bar
+        start = datetime(prev.year, prev.month, prev.day, 15, 5, tzinfo=TAIPEI); n = 168
     return [start + timedelta(minutes=5*i) for i in range(n)]
 
 def init_sqlite(path):
