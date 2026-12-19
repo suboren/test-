@@ -90,3 +90,10 @@ def test_ingest_collect_day_and_holiday(tmp_path):
     assert r["status"] == "partial" and r["bars_written"] == 2
     r = run_once("day", date(2026,12,17), tmp_path, dry_run=True)
     assert r["status"] == "holiday" and r["ok"] is True
+
+def test_night_ingest_target_saturday_is_monday():
+    from datetime import date
+    from jobs.ingest import night_target
+    assert night_target(date(2026, 12, 18)) == date(2026, 12, 18)  # Fri 06:00 -> Fri
+    assert night_target(date(2026, 12, 19)) == date(2026, 12, 21)  # Sat 06:00 -> Mon
+    assert night_target(date(2026, 12, 22)) == date(2026, 12, 22)  # Tue 06:00 -> Tue

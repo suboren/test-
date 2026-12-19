@@ -121,6 +121,14 @@ def run_once(session, target_date, raw_dir, dry_run=False):
         sb_post("ingest_runs", [result], key)
     return result
 
+def night_target(today):
+    """Trade date of the night session that just ended (06:00 run).
+    Tue-Fri morning: belongs to today. Saturday morning: Friday night
+    belongs to next Monday. (Bug fixed 2026-12-19: main() derived the
+    target from the last weekday, so Saturday re-ingested Friday's
+    night session and never fetched Friday-night/Monday bars.)"""
+    return today if today.weekday() < 5 else next_trading_day(today)
+
 def notify(result):
     url = os.environ.get("NOTIFY_WEBHOOK_URL")
     if not url:
@@ -158,9 +166,7 @@ def main():
         for td in dates:
             target = td
             if session == "night" and not a.date and a.days == 1:
-                # 06:00 run: session that just ended belongs to today if
-                # today is a trading day, else next trading day (Sat->Mon)
-                target = td if td.weekday() < 5 else next_trading_day(td)
+                target = night_target(today)
             last_err = None
             for attempt in range(a.attempts):
                 try:
