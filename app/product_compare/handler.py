@@ -161,8 +161,19 @@ def _premium_messages(s: dict, params: dict) -> list:
     elif q["status"] == "over_age":
         text = f"「{p.name}」已超過承保年齡上限（最高 {q.get('age_max')} 歲），無法試算。"
     else:
+        band_range = {"20-29": (20, 29), "30-39": (30, 39),
+                      "40-49": (40, 49), "50-59": (50, 59)}.get(band, (60, 120))
+        ex = premium_rates.example_text(p.rate_product_id or pid,
+                                        gender=gender, age_band=band_range)
         text = (f"「{p.name}」暫無官方費率表，需試算，請洽業務員或保險公司官網。"
                 "（不顯示估計值）")
+        if ex:
+            text += "\n" + ex
+        if p.official_quote_url:
+            text += f"\n到官網試算：{p.official_quote_url}"
+    _stale = premium_rates.stale_note(p.rate_product_id or pid)
+    if _stale:
+        text += "\n" + _stale
     return [to_line(_qr(text, [("回到比較", "action=compare_nav&to=compare"),
                                ("重新選擇", "action=compare_nav&to=menu")]))]
 
@@ -279,7 +290,43 @@ def handle(user_key: str, params: dict, llm="auto") -> list:
             return _compare_messages(s, new.type, uniq)
         if action == "compare_premium":
             return _premium_messages(s, params)
+        if action == "compare_user_premium":
+            p = BY_ID.get(params.get("id", [""])[0])
+            if not p:
+                return entry_messages(user_key)
+            s["awaiting_user_premium"] = p.product_id
+            return [TextMessage(text=(
+                f"請輸入業務員報給你的「{p.name}」年繳金額（只要數字，"
+                "例如 23500）。只用於當次並排顯示、不會儲存，"
+                "也不要傳建議書照片，避免姓名等個資。"))]
         return entry_messages(user_key)
     except Exception:
         logger.exception("compare handler failed")
         return [to_line(error_message())]
+
+
+def user_premium_text(user_key: str, text: str):
+    """方案4-B：使用者自行輸入金額並排顯示；只用當次、不儲存、不收照片。"""
+    import re as _re
+    s = _session(user_key)
+    pid = s.get("awaiting_user_premium")
+    if not pid:
+        return None
+    m = _re.search(r"([\d,]{3,})", text or "")
+    if not m:
+        return [TextMessage(text="請直接輸入業務員報的年繳金額數字（例如 23500），"
+                                 "不要傳建議書照片，避免個資。")]
+    amount = int(m.group(1).replace(",", ""))
+    s.pop("awaiting_user_premium", None)  # 金額不寫入 session/DB
+    p = BY_ID.get(pid)
+    name = p.name if p else pid
+    picks = [BY_ID[i] for i in s.get("picks", []) if i in BY_ID]
+    lines = [f"「{name}」年繳 NT$ {amount:,}（使用者自行輸入，非官方費率，僅供當次並排比較）"]
+    for o in picks:
+        if o.product_id != pid:
+            lines.append(f"「{o.name}」參考保費：點卡片「看我的參考保費」試算，"
+                         "或同樣自行輸入業務員報價。")
+    lines.append(DISCLAIMER)
+    return [to_line(_qr("\n".join(lines), [
+        ("回到比較", "action=compare_nav&to=compare"),
+        ("重新選擇", "action=compare_nav&to=menu")]))]

@@ -31,7 +31,8 @@
   "clause_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-reimbursement-benefits/CV4.pdf",
   "pain_point": "擋住院手術自費帳單",
   "note": "參數以計劃M20為基準（附表一）",
-  "rate_product_id": "國泰人壽|國泰人壽新實全心意PLUS住院醫療健康保險附約(外溢型)"
+  "rate_product_id": "國泰人壽|國泰人壽新實全心意PLUS住院醫療健康保險附約(外溢型)",
+  "official_quote_url": "https://www.cathaylife.com.tw/official/products/health-reimbursement-benefits/cv4"
  },
  {
   "clause_version": "2025-12",
@@ -64,7 +65,8 @@
   "clause_url": "https://www.fubon.com/life/api/v1/files/12786/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%91%AB%E5%AE%89%E5%AF%A6%E5%9C%A8%E4%BD%8F%E9%99%A2%E9%86%AB%E7%99%82%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
   "pain_point": "終身擋住院自費帳單",
   "note": "上限為每投保單位累計總額，非單次上限；試算以累計上限呈現",
-  "rate_product_id": "富邦人壽|富邦人壽鑫安實在住院醫療終身健康保險"
+  "rate_product_id": "富邦人壽|富邦人壽鑫安實在住院醫療終身健康保險",
+  "official_quote_url": ""
  },
  {
   "clause_version": "2025-12",
@@ -99,7 +101,8 @@
   "clause_url": "https://www.fubon.com/life/api/v1/files/12613/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%84%9B%E5%AF%A6%E5%9C%A8%E4%B8%80%E5%B9%B4%E6%9C%9F%E9%98%B2%E7%99%8C%E9%86%AB%E7%99%82%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
   "pain_point": "擋癌症治療自費",
   "note": "參數以計劃2為基準；自負額未扣入試算上限呈現，見key_limits",
-  "rate_product_id": "富邦人壽|富邦人壽愛實在一年期防癌醫療健康保險附約"
+  "rate_product_id": "富邦人壽|富邦人壽愛實在一年期防癌醫療健康保險附約",
+  "official_quote_url": ""
  },
  {
   "clause_version": "2025-12",
@@ -131,7 +134,8 @@
   "clause_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/AGH.pdf",
   "pain_point": "補貼請假沒收入",
   "note": "住院日額型（原誤標實支實付已修正）；daily_amount為DM範例投保日額1,000元",
-  "rate_product_id": "國泰人壽|國泰人壽真漾心安住院醫療終身保險(外溢型)"
+  "rate_product_id": "國泰人壽|國泰人壽真漾心安住院醫療終身保險(外溢型)",
+  "official_quote_url": "https://www.cathaylife.com.tw/official/products/health-surgery/agh"
  },
  {
   "clause_version": "2025-12",
@@ -154,7 +158,8 @@
    "payout_mode": "第九條"
   },
   "clause_url": "data/pdfs/XDD_1_CT.pdf",
-  "pain_point": "補門診手術自費"
+  "pain_point": "補門診手術自費",
+  "official_quote_url": ""
  },
  {
   "clause_version": "2025-12",
@@ -177,7 +182,8 @@
    "payout_mode": "條款第4-5頁"
   },
   "clause_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-surgery/L67.pdf",
-  "pain_point": "手術定額給付"
+  "pain_point": "手術定額給付",
+  "official_quote_url": ""
  },
  {
   "clause_version": "2025-12",
@@ -200,7 +206,8 @@
    "payout_mode": "條款第5-6頁"
   },
   "clause_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WQ6WQ7WQ8.pdf",
-  "pain_point": "美元資產配置"
+  "pain_point": "美元資產配置",
+  "official_quote_url": ""
  },
  {
   "clause_version": "2025-12",
@@ -223,6 +230,7 @@
    "payout_mode": "條款第5頁"
   },
   "clause_url": "https://www.fubon.com/life/api/v1/files/12716/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%88%A9%E5%A4%A7%E9%81%8B%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
-  "pain_point": "美元資產配置"
+  "pain_point": "美元資產配置",
+  "official_quote_url": ""
  }
 ]

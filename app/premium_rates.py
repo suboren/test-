@@ -319,3 +319,89 @@ def build_quote_card(category: str, age: int, gender: str,
     return FlexMessage(
         alt_text=f"{label}保費試算比較（{age_note}・{gender_label}）",
         contents=FlexContainer.from_dict(bubble))
+
+
+# ---------- 方案6：生效/取得日期與過期提醒 ----------
+EXAMPLES_PATH = BASE_DIR / "data" / "premium_examples.json"
+_examples_cache: Optional[dict] = None
+STALE_NOTE = "費率可能已更新，請以官方為準。"
+
+
+def doc_for_product(product_id: str) -> Optional[dict]:
+    for d in load_rate_documents():
+        if d.get("product_id") == product_id:
+            return d
+    return None
+
+
+def rate_dates(product_id: str) -> dict:
+    """effective_date 未知標 None（不編日期）；source_date 為取得日。"""
+    d = doc_for_product(product_id) or {}
+    return {"effective_date": d.get("effective_date"),
+            "source_date": d.get("source_date")
+            or (d.get("fetched_at") or "")[:10] or None}
+
+
+def is_stale(source_date: Optional[str], today: Optional[date] = None) -> bool:
+    """取得超過 12 個月視為可能過期。"""
+    if not source_date:
+        return False
+    try:
+        got = date.fromisoformat(str(source_date)[:10])
+    except ValueError:
+        return False
+    today = today or date.today()
+    months = (today.year - got.year) * 12 + (today.month - got.month)
+    if today.day < got.day:
+        months -= 1
+    return months > 12
+
+
+def stale_note(product_id: str, today: Optional[date] = None) -> str:
+    dates = rate_dates(product_id)
+    return STALE_NOTE if is_stale(dates["source_date"], today) else ""
+
+
+# ---------- 方案2：投保範例照原樣顯示（不推算） ----------
+def load_examples() -> dict:
+    global _examples_cache
+    if _examples_cache is None:
+        try:
+            data = json.loads(EXAMPLES_PATH.read_text(encoding="utf-8"))
+            _examples_cache = data if isinstance(data, dict) else {}
+        except Exception:
+            _examples_cache = {}
+    return _examples_cache
+
+
+def example_for(product_id: str) -> Optional[dict]:
+    return load_examples().get(product_id)
+
+
+def example_text(product_id: str, age: Optional[int] = None,
+                 gender: Optional[str] = None,
+                 age_band: Optional[tuple] = None) -> Optional[str]:
+    """條件一致才顯示範例金額；不一致只說明、不顯示金額；無範例回 None。"""
+    ex = example_for(product_id)
+    if not ex or not ex.get("examples"):
+        return None
+    date_note = f"（DM {ex['source_date']}）" if ex.get("source_date") else "（官方 DM）"
+    for e in ex["examples"]:
+        sex_ok = gender is None or e.get("sex") in (gender, "ALL", None)
+        if age_band:
+            age_ok = age_band[0] <= (e.get("age") or -1) <= age_band[1]
+        elif age is not None:
+            age_ok = e.get("age") == age
+        else:
+            age_ok = True
+        if sex_ok and age_ok and e.get("annual"):
+            sex_label = {"M": "男性", "F": "女性"}.get(e.get("sex"), "")
+            term = f"，{e['premium_term']}" if e.get("premium_term") else ""
+            cur = e.get("currency") or "元"
+            basis = f"（{e['basis']}）" if e.get("basis") else ""
+            return (f"官方投保範例：{e.get('age')} 歲{sex_label}{term}{basis}，"
+                    f"年繳約 {e['annual']:,} {cur} {date_note}")
+    first = ex["examples"][0]
+    sex_label = {"M": "男性", "F": "女性"}.get(first.get("sex"), "")
+    return (f"官方只提供 {first.get('age')} 歲{sex_label}的投保範例，"
+            f"其他條件需試算{date_note}")

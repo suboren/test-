@@ -10,7 +10,9 @@
   "content_hash": "fad3b73b87cb22a1505fc7d0ea9f28e986e770e6040790deb377468de6353d64",
   "fetched_at": "2026-12-19T11:44:06.995085+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-2",
@@ -23,7 +25,9 @@
   "content_hash": "7cc4c68b7d3c21a1c5307fe6ec6edce3735cc906aa21c2cf4e5633f8d6d37ce8",
   "fetched_at": "2026-12-19T11:44:07.132078+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-3",
@@ -36,7 +40,9 @@
   "content_hash": "3ad9affd67e262952958e6a6128844ea873dbe56a065118d55403ee4c0678422",
   "fetched_at": "2026-12-19T11:44:07.343852+00:00",
   "parse_status": "parsed",
-  "note": ""
+  "note": "",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-4",
@@ -49,7 +55,9 @@
   "content_hash": "2414c06dfd21873eb6e59a61b6d19dbb3f044c19934d86ad93dfb3c4071ee4c1",
   "fetched_at": "2026-12-19T11:44:07.680987+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-5",
@@ -62,7 +70,9 @@
   "content_hash": "55161c055562c499c30a7dc179eae509071939d52f72cb1ca341ed6f20364c63",
   "fetched_at": "2026-12-19T11:44:08.021252+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-6",
@@ -75,7 +85,9 @@
   "content_hash": "90e91bd87a3a3affb60296cb1fe287457258fa91392c81ff4a8324db12b29a23",
   "fetched_at": "2026-12-19T11:44:08.217820+00:00",
   "parse_status": "needs_review",
-  "note": "第4頁可解析年齡列僅0"
+  "note": "第4頁可解析年齡列僅0",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-7",
@@ -88,7 +100,9 @@
   "content_hash": "3c3d8899f40845fd2d17436e87a9101e4fd754c33fd3e5ba3ded5080aab55c37",
   "fetched_at": "2026-12-19T11:44:08.379637+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-8",
@@ -101,7 +115,9 @@
   "content_hash": "dde740e2cea9edfa32ae14b3c3e98bdeb05707b9a15669389175c470ab125275",
   "fetched_at": "2026-12-19T11:44:08.642816+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-9",
@@ -116,7 +132,9 @@
   "content_hash": "4980fc868430f4cdf7000f3206062175daba38c9e227b9632c2c17880df46ced",
   "fetched_at": "2026-12-19T11:44:09.094108+00:00",
   "parse_status": "parsed",
-  "note": ""
+  "note": "",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-10",
@@ -129,7 +147,9 @@
   "content_hash": "17ef73f2c14ddf8d683b271452e8803942d94f297c7e02acb5eaf7807af1db5f",
   "fetched_at": "2026-12-19T11:44:09.186964+00:00",
   "parse_status": "needs_review",
-  "note": "第3頁欄位規格不明（計劃/職業別）"
+  "note": "第3頁欄位規格不明（計劃/職業別）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-11",
@@ -142,7 +162,9 @@
   "content_hash": "34f8ae45508fde289ed34d2ae68680a4701c16cb3e7fbb06afc7e688e50b26d5",
   "fetched_at": "2026-12-19T11:44:09.302023+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-12",
@@ -155,7 +177,9 @@
   "content_hash": "dc0b9f2f73949cc66c957c7c83561bc9606596ea1f7219f6df29e7234eec25af",
   "fetched_at": "2026-12-19T11:44:09.496677+00:00",
   "parse_status": "needs_review",
-  "note": "第3頁欄位規格不明（計劃/職業別）"
+  "note": "第3頁欄位規格不明（計劃/職業別）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-13",
@@ -168,7 +192,9 @@
   "content_hash": "50e1202d5e1afeca6625d77ed76f2ae40807e972f7533bee1406f02f3a1b6c74",
   "fetched_at": "2026-12-19T11:44:09.683186+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-14",
@@ -185,7 +211,9 @@
   "content_hash": "8252d293e951237bf667a16ed67a18ee15a0768f6a6c5a9acc9f6adf3000ca6d",
   "fetched_at": "2026-12-19T11:44:09.914169+00:00",
   "parse_status": "needs_review",
-  "note": "第2頁欄位規格不明（計劃/職業別）"
+  "note": "第2頁欄位規格不明（計劃/職業別）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-15",
@@ -202,7 +230,9 @@
   "content_hash": "d3fb57fb6a18b88b2a3eb78aaf70328ee7c675c4f0b28be81de2656ee6ed0cf1",
   "fetched_at": "2026-12-19T11:44:10.109562+00:00",
   "parse_status": "parsed",
-  "note": ""
+  "note": "",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-16",
@@ -215,7 +245,9 @@
   "content_hash": "b8ab574acab050ba91302b7c6bbc08f0c9f75e2158b99e93b8454740377fb3e0",
   "fetched_at": "2026-12-19T11:44:10.292656+00:00",
   "parse_status": "needs_review",
-  "note": "第3頁可解析年齡列僅0"
+  "note": "第3頁可解析年齡列僅0",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-17",
@@ -228,7 +260,9 @@
   "content_hash": "85645c48edac2c1b7a2ce79908d025b948461095b313223f91099e7e6a5a6941",
   "fetched_at": "2026-12-19T11:44:10.395147+00:00",
   "parse_status": "parsed",
-  "note": ""
+  "note": "",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-18",
@@ -241,7 +275,9 @@
   "content_hash": "18a3ab71aa5e0e6053156b6d4bd3a5db768842abbb4b559620d8548d0d412d22",
   "fetched_at": "2026-12-19T11:44:10.497518+00:00",
   "parse_status": "parsed",
-  "note": ""
+  "note": "",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-19",
@@ -258,7 +294,9 @@
   "content_hash": "f43e8c02bed51796b2f02498464a1732e2bfa2b9d03ff1898d9c5d422cd6b442",
   "fetched_at": "2026-12-19T11:44:10.837634+00:00",
   "parse_status": "parsed",
-  "note": ""
+  "note": "",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-20",
@@ -271,7 +309,9 @@
   "content_hash": "1ff60ea41312e07b307d925f20861071cb2f921383e00a088e432f44cfa77c93",
   "fetched_at": "2026-12-19T11:44:11.160858+00:00",
   "parse_status": "needs_review",
-  "note": "第4頁可解析年齡列僅0"
+  "note": "第4頁可解析年齡列僅0",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-21",
@@ -284,7 +324,9 @@
   "content_hash": "6dde4b6a3c4253a1055c0f40651b4853d836f751bdd9e14d8af21d807c29728b",
   "fetched_at": "2026-12-19T11:44:11.447598+00:00",
   "parse_status": "needs_review",
-  "note": "第4頁可解析年齡列僅0"
+  "note": "第4頁可解析年齡列僅0",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-22",
@@ -297,7 +339,9 @@
   "content_hash": "40a3f38be82030f55737f5a8c07f38cfd6c6ec0aec1966f4ecbf3c644e5750b1",
   "fetched_at": "2026-12-19T11:44:11.710041+00:00",
   "parse_status": "needs_review",
-  "note": "第4頁可解析年齡列僅0"
+  "note": "第4頁可解析年齡列僅0",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-23",
@@ -310,7 +354,9 @@
   "content_hash": "545265cf0099d8a134b0b48818dffe951eff4facdd76542b2ee95bce3e274c8a",
   "fetched_at": "2026-12-19T11:44:11.913288+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-24",
@@ -323,7 +369,9 @@
   "content_hash": "d5c97af939fb2b18698cb2b68008762743f408172200d919ee545072649c00a6",
   "fetched_at": "2026-12-19T11:44:12.245645+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-25",
@@ -336,7 +384,9 @@
   "content_hash": "ff481ad1bf7b93ccca7c0c9b97904bf6f2217e5f1c14cf17ffab118f52a56657",
   "fetched_at": "2026-12-19T11:44:12.512519+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-26",
@@ -349,7 +399,9 @@
   "content_hash": "a79a139b649caf0992fb3992dc58a9af219d635b9008a0f625de3ff5e00e576f",
   "fetched_at": "2026-12-19T11:44:12.735399+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-27",
@@ -362,7 +414,9 @@
   "content_hash": "fc4b1d71f3f57a7c88cbe59c2117b802d45e495ac51b7e5f3e40c0e31ed8456e",
   "fetched_at": "2026-12-19T11:44:12.914636+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-28",
@@ -375,7 +429,9 @@
   "content_hash": "ea72a6cfb6e156d946aff7f8260e09d047d19cc74951ed254ca788a54ab7a65f",
   "fetched_at": "2026-12-19T11:44:13.106712+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-29",
@@ -388,7 +444,9 @@
   "content_hash": "06aa77f020141426fe1d7c8a5e05676ec8b8082ac44f88f556f7230c96aa62cb",
   "fetched_at": "2026-12-19T11:44:13.342217+00:00",
   "parse_status": "needs_review",
-  "note": "第3頁可解析年齡列僅0"
+  "note": "第3頁可解析年齡列僅0",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-30",
@@ -401,7 +459,9 @@
   "content_hash": "349ae895ef6096564fd17466125e6f470c88f4cb48e5d0af21dea50d44c8c383",
   "fetched_at": "2026-12-19T11:44:13.479126+00:00",
   "parse_status": "parsed",
-  "note": ""
+  "note": "",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-31",
@@ -414,7 +474,9 @@
   "content_hash": "1678a64be0c054658c4aae5786d13084f4e389497f71752237be95871100c071",
   "fetched_at": "2026-12-19T11:44:13.686909+00:00",
   "parse_status": "parsed",
-  "note": ""
+  "note": "",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-32",
@@ -427,7 +489,9 @@
   "content_hash": "2423a1e49ac8a0725b4451353ea2d9b1c5e481cc9cf8c3a80d8f818dd89f2e8b",
   "fetched_at": "2026-12-19T11:44:13.834510+00:00",
   "parse_status": "parsed",
-  "note": ""
+  "note": "",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-33",
@@ -440,7 +504,9 @@
   "content_hash": "e64d4b4a67930bca3ecd4f8816d6c5cea4d5a23cddc33f8bba40f348e9882531",
   "fetched_at": "2026-12-19T11:44:14.067845+00:00",
   "parse_status": "needs_review",
-  "note": "第2頁可解析年齡列僅0"
+  "note": "第2頁可解析年齡列僅0",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-34",
@@ -453,7 +519,9 @@
   "content_hash": "6742ed322340e64d8e9aaa642fdebe029889f6e78ae50fe363ba6d0705f77648",
   "fetched_at": "2026-12-19T11:44:14.345834+00:00",
   "parse_status": "needs_review",
-  "note": "第4頁異常列10過多"
+  "note": "第4頁異常列10過多",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-35",
@@ -466,7 +534,9 @@
   "content_hash": "736b0f34ad9dbe16a7f4bbc0151d12b42e3d0a5144d83d53882925abe406f5d3",
   "fetched_at": "2026-12-19T11:44:14.618064+00:00",
   "parse_status": "needs_review",
-  "note": "第4頁可解析年齡列僅0"
+  "note": "第4頁可解析年齡列僅0",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-36",
@@ -479,7 +549,9 @@
   "content_hash": "b019d783a27ca2ddd5cbea71490d3fbfca16f4d75ddb2fe822d7d8721c8754c9",
   "fetched_at": "2026-12-19T11:44:14.921194+00:00",
   "parse_status": "parsed",
-  "note": ""
+  "note": "",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-37",
@@ -492,7 +564,9 @@
   "content_hash": "0ab52b89ac14b96f74421b1600c2e231df1d6ed4b04a19c5d4f43ccbb95347e0",
   "fetched_at": "2026-12-19T11:44:15.142125+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-38",
@@ -505,7 +579,9 @@
   "content_hash": "0ab52b89ac14b96f74421b1600c2e231df1d6ed4b04a19c5d4f43ccbb95347e0",
   "fetched_at": "2026-12-19T11:44:15.365346+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-39",
@@ -518,7 +594,9 @@
   "content_hash": "5336c977a19fb82bd009e9998613c5c61c99670fb53c07f4125c4853993ee116",
   "fetched_at": "2026-12-19T11:44:15.581865+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-40",
@@ -531,7 +609,9 @@
   "content_hash": "8ca75121ad554961a5370e8697b09414a23741b60023b875eabf1b8f3e20adcc",
   "fetched_at": "2026-12-19T11:44:15.772109+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-41",
@@ -548,7 +628,9 @@
   "content_hash": "1559ab58708117f0c3c29680a1d8c09c60742ddc7727ab948110b7ce4fe9b3fd",
   "fetched_at": "2026-12-19T11:44:15.892293+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-42",
@@ -561,7 +643,9 @@
   "content_hash": "35a8b2f0616a98e67945764180d2387abd25d432c3dcbc643fa67d81c9080f92",
   "fetched_at": "2026-12-19T11:44:16.087279+00:00",
   "parse_status": "needs_review",
-  "note": "第3頁可解析年齡列僅0"
+  "note": "第3頁可解析年齡列僅0",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-43",
@@ -574,7 +658,9 @@
   "content_hash": "cef5a1b726b10450036f96bd85a3f145332586f74cc5bbeb838e118f5c840862",
   "fetched_at": "2026-12-19T11:44:16.171512+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-44",
@@ -587,7 +673,9 @@
   "content_hash": "a25084a3936c5da406080bbf933c6b5aa943f64af012ce5d93a0a5e01b30cf4e",
   "fetched_at": "2026-12-19T11:44:16.252830+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-45",
@@ -600,7 +688,9 @@
   "content_hash": "cef5a1b726b10450036f96bd85a3f145332586f74cc5bbeb838e118f5c840862",
   "fetched_at": "2026-12-19T11:44:16.324528+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-46",
@@ -613,7 +703,9 @@
   "content_hash": "a25084a3936c5da406080bbf933c6b5aa943f64af012ce5d93a0a5e01b30cf4e",
   "fetched_at": "2026-12-19T11:44:16.390916+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-47",
@@ -626,7 +718,9 @@
   "content_hash": "54509c2c12770d009dfae19470ec490df9f82841ed4c78bbb0c3671becb55663",
   "fetched_at": "2026-12-19T11:44:23.107860+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-48",
@@ -639,7 +733,9 @@
   "content_hash": "7e29aba2450883e4b94409b6b40e8e29093793471dbc422713a74fde10d0fea0",
   "fetched_at": "2026-12-19T11:44:23.332097+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-49",
@@ -652,7 +748,9 @@
   "content_hash": "e016cdc4632cd66e2899acca3a60bb87e9388484053ffa3dc2baf2f07e6e0bea",
   "fetched_at": "2026-12-19T11:44:23.505954+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-50",
@@ -665,7 +763,9 @@
   "content_hash": "862d517fc4cbb2237c42d10e17aad338e8d04e705690d4355023a7e673e68fe8",
   "fetched_at": "2026-12-19T11:44:23.592366+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-51",
@@ -678,7 +778,9 @@
   "content_hash": "2c5abfacf5a665350b03733164a2408bedbd2457eaf75cb293423dac52310f8f",
   "fetched_at": "2026-12-19T11:44:23.760879+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-52",
@@ -691,7 +793,9 @@
   "content_hash": "0874ec5e756ae8a98888bdeaff6c1fe980ba0ce4d58fb45d148ca4d6cea46d9d",
   "fetched_at": "2026-12-19T11:44:23.967219+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-53",
@@ -704,7 +808,9 @@
   "content_hash": "d6d4fa68a4be2ba0831badc5591b726e00784270f3289f5d0b1a96f7d5347d32",
   "fetched_at": "2026-12-19T11:44:24.094209+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-54",
@@ -721,7 +827,9 @@
   "content_hash": "66dda47812a69945676df877cda9dbdcc5dbec7183339845fae82f1a910f68a2",
   "fetched_at": "2026-12-19T11:44:24.323311+00:00",
   "parse_status": "needs_review",
-  "note": "第3頁可解析年齡列僅0"
+  "note": "第3頁可解析年齡列僅0",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-55",
@@ -734,7 +842,9 @@
   "content_hash": "f9c4dfc411cee6b4e7e7d9723f0862d082ebf1274f3b7c818fd3fab656225272",
   "fetched_at": "2026-12-19T11:44:24.436772+00:00",
   "parse_status": "needs_review",
-  "note": "第2頁可解析年齡列僅0"
+  "note": "第2頁可解析年齡列僅0",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-56",
@@ -747,7 +857,9 @@
   "content_hash": "98c31776500de5296190858a5e7b5ae4dc686def90c4249998d850a5721b318b",
   "fetched_at": "2026-12-19T11:44:24.785781+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-57",
@@ -760,7 +872,9 @@
   "content_hash": "4050ce64c74003f2e6b44386ea380e7174433375eb6946733de3487461453679",
   "fetched_at": "2026-12-19T11:44:24.853166+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-58",
@@ -773,7 +887,9 @@
   "content_hash": "6a69105d80f7dbf959b16a5dec311b0cd22cb0bda38c7840f3ccf89fc5c6a29c",
   "fetched_at": "2026-12-19T11:44:24.976340+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-59",
@@ -786,7 +902,9 @@
   "content_hash": "e6f6f3d1b5a8c65d6169376c465c42c815a9230a7a31bc8d0a263ba75196e35a",
   "fetched_at": "2026-12-19T11:44:25.336386+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-60",
@@ -799,7 +917,9 @@
   "content_hash": "ae96c9b1c89c196404b3f38ba0f861341e6f94485107f760bab2642ae106223c",
   "fetched_at": "2026-12-19T11:44:25.403554+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-61",
@@ -812,7 +932,9 @@
   "content_hash": "ff442578d5981cae0b3545edcd557141ee9b8d4c12b3fa8c2944e81ce5abc323",
   "fetched_at": "2026-12-19T11:44:25.981808+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-62",
@@ -825,7 +947,9 @@
   "content_hash": "9d86bdce874227fc2c1ed41f553294e1fb39825a910d5e667712d859d9afb499",
   "fetched_at": "2026-12-19T11:44:26.097562+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-63",
@@ -838,7 +962,9 @@
   "content_hash": "ba890c569b76d2a685392b5baa35dd5c9bc229ef98864a46dc704ba91cd428aa",
   "fetched_at": "2026-12-19T11:44:26.279999+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-64",
@@ -851,7 +977,9 @@
   "content_hash": "d911d96a2b8798b99d285938866319ec75aff29643fc58d0b7ba8ce9723bac23",
   "fetched_at": "2026-12-19T11:44:27.609286+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-65",
@@ -864,7 +992,9 @@
   "content_hash": "530946616907c5e2912dcab6a9ea1c94fef203e73fb477f5bb00e5bf44ec6d09",
   "fetched_at": "2026-12-19T11:44:27.760653+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-66",
@@ -877,7 +1007,9 @@
   "content_hash": "1838b05ac4e358ca10975e6d4c29cd5f1c647891c6328296614f118f751003c2",
   "fetched_at": "2026-12-19T11:44:27.946543+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-67",
@@ -890,7 +1022,9 @@
   "content_hash": "6e9b774a5b71778f496fc6d784d71a4655aefacda74be7122f7482d9de76c9ea",
   "fetched_at": "2026-12-19T11:44:28.135291+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-68",
@@ -903,7 +1037,9 @@
   "content_hash": "e5803b073118e9d87c554dc874b15223333770439351697076b844884284efb5",
   "fetched_at": "2026-12-19T11:44:28.587840+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-69",
@@ -916,7 +1052,9 @@
   "content_hash": "2a983287851dc9bc54e5c3faf1f659b7c197ec28b97db9b97ec7359ebb1651bc",
   "fetched_at": "2026-12-19T11:44:28.656941+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-70",
@@ -929,7 +1067,9 @@
   "content_hash": "97a1e5d120c21b66f59c2c3011a0afbc4f3e71c23cf5a2a9307bbcbbb1d1a479",
   "fetched_at": "2026-12-19T11:44:28.710088+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-71",
@@ -942,7 +1082,9 @@
   "content_hash": "296d855e2d27a0daa4b502e480bca51f4f2498d8b3861fd94717d3768c0fa075",
   "fetched_at": "2026-12-19T11:44:28.930008+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-72",
@@ -955,7 +1097,9 @@
   "content_hash": "b2e1ce7e4c2248b2d49c30059470fd1d646b2910150a5f9a586377b7891ae8e4",
   "fetched_at": "2026-12-19T11:44:28.992928+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-73",
@@ -968,7 +1112,9 @@
   "content_hash": "823be522f126384ae1e3e53c0ccd45136066b3d406842ff9cd551062a1041e95",
   "fetched_at": "2026-12-19T11:44:29.063710+00:00",
   "parse_status": "needs_review",
-  "note": "僅投保範例，無完整費率表"
+  "note": "僅投保範例，無完整費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-74",
@@ -985,7 +1131,9 @@
   "content_hash": "5b618cf16f1fb0ed490204c370eb79773463d43f661091ec8ea31587f9e9ab26",
   "fetched_at": "2026-12-19T11:44:29.104786+00:00",
   "parse_status": "parsed",
-  "note": ""
+  "note": "",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-75",
@@ -998,7 +1146,9 @@
   "content_hash": "02f8ce324b8d4ee9dd5df507593f8ba19b6f54c93e55fd8e8633a92a7eab8c08",
   "fetched_at": "2026-12-19T11:44:39.992238+00:00",
   "parse_status": "needs_review",
-  "note": "DM 無費率表"
+  "note": "DM 無費率表",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-76",
@@ -1011,7 +1161,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992285+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-77",
@@ -1024,7 +1176,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992304+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-78",
@@ -1037,7 +1191,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992310+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-79",
@@ -1050,7 +1206,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992314+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-80",
@@ -1063,7 +1221,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992317+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-81",
@@ -1076,7 +1236,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992321+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-82",
@@ -1089,7 +1251,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992329+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-83",
@@ -1102,7 +1266,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992333+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-84",
@@ -1115,7 +1281,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992336+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-85",
@@ -1128,7 +1296,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992341+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-86",
@@ -1141,7 +1311,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992347+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-87",
@@ -1154,7 +1326,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992350+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-88",
@@ -1167,7 +1341,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992353+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-89",
@@ -1180,7 +1356,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992357+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-90",
@@ -1193,7 +1371,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992361+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-91",
@@ -1206,7 +1386,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992367+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-92",
@@ -1219,7 +1401,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992370+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-93",
@@ -1232,7 +1416,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992378+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-94",
@@ -1245,7 +1431,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992383+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-95",
@@ -1258,7 +1446,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992386+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-96",
@@ -1271,7 +1461,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992391+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-97",
@@ -1284,7 +1476,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992394+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-98",
@@ -1297,7 +1491,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992397+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-99",
@@ -1310,7 +1506,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992403+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-100",
@@ -1323,7 +1521,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992408+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-101",
@@ -1336,7 +1536,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992413+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-102",
@@ -1349,7 +1551,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992416+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-103",
@@ -1362,7 +1566,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992420+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-104",
@@ -1375,7 +1581,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992423+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-105",
@@ -1388,7 +1596,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992425+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-106",
@@ -1401,7 +1611,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992428+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-107",
@@ -1414,7 +1626,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992431+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-108",
@@ -1427,7 +1641,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992434+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-109",
@@ -1440,7 +1656,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992437+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-110",
@@ -1453,7 +1671,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992440+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-111",
@@ -1466,7 +1686,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992443+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-112",
@@ -1479,7 +1701,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992446+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-113",
@@ -1492,7 +1716,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992449+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-114",
@@ -1505,7 +1731,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992452+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-115",
@@ -1518,7 +1746,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992455+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-116",
@@ -1531,7 +1761,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992457+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-117",
@@ -1544,7 +1776,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992460+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-118",
@@ -1557,7 +1791,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992462+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-119",
@@ -1570,7 +1806,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992465+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-120",
@@ -1583,7 +1821,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992479+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-121",
@@ -1596,7 +1836,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992482+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-122",
@@ -1609,7 +1851,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992484+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-123",
@@ -1622,7 +1866,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992487+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-124",
@@ -1635,7 +1881,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992490+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-125",
@@ -1648,7 +1896,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992495+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-126",
@@ -1661,7 +1911,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992498+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-127",
@@ -1674,7 +1926,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992501+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-128",
@@ -1687,7 +1941,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992504+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-129",
@@ -1700,7 +1956,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992507+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-130",
@@ -1713,7 +1971,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992511+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-131",
@@ -1726,7 +1986,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992514+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-132",
@@ -1739,7 +2001,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992517+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-133",
@@ -1752,7 +2016,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992520+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-134",
@@ -1765,7 +2031,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992523+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-135",
@@ -1778,7 +2046,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992525+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-136",
@@ -1791,7 +2061,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992528+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-137",
@@ -1804,7 +2076,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992533+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-138",
@@ -1817,7 +2091,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992536+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-139",
@@ -1830,7 +2106,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992539+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-140",
@@ -1843,7 +2121,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992542+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-141",
@@ -1856,7 +2136,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992545+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-142",
@@ -1869,7 +2151,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992548+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-143",
@@ -1882,7 +2166,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992551+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-144",
@@ -1895,7 +2181,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992553+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-145",
@@ -1908,7 +2196,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992556+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-146",
@@ -1921,7 +2211,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992559+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-147",
@@ -1934,7 +2226,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992562+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-148",
@@ -1947,7 +2241,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992565+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-149",
@@ -1960,7 +2256,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992568+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-150",
@@ -1973,7 +2271,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992571+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-151",
@@ -1986,7 +2286,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992582+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-152",
@@ -1999,7 +2301,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992585+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-153",
@@ -2012,7 +2316,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992589+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-154",
@@ -2025,7 +2331,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992592+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-155",
@@ -2038,7 +2346,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992598+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-156",
@@ -2051,7 +2361,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992601+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-157",
@@ -2064,7 +2376,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992604+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-158",
@@ -2077,7 +2391,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992607+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-159",
@@ -2090,7 +2406,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992610+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-160",
@@ -2103,7 +2421,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992613+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-161",
@@ -2116,7 +2436,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992617+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-162",
@@ -2129,7 +2451,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992620+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-163",
@@ -2142,7 +2466,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992622+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-164",
@@ -2155,7 +2481,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992626+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-165",
@@ -2168,7 +2496,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992629+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-166",
@@ -2181,7 +2511,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992632+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-167",
@@ -2194,7 +2526,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992635+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-168",
@@ -2207,7 +2541,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992638+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-169",
@@ -2220,7 +2556,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992641+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-170",
@@ -2233,7 +2571,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992646+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-171",
@@ -2246,7 +2586,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992650+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-172",
@@ -2259,7 +2601,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992653+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-173",
@@ -2272,7 +2616,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992658+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-174",
@@ -2285,7 +2631,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992662+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-175",
@@ -2298,7 +2646,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992665+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-176",
@@ -2311,7 +2661,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992668+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-177",
@@ -2324,7 +2676,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992671+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-178",
@@ -2337,7 +2691,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992674+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-179",
@@ -2350,7 +2706,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992677+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-180",
@@ -2363,7 +2721,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992682+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-181",
@@ -2376,7 +2736,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992685+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-182",
@@ -2389,7 +2751,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992688+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-183",
@@ -2402,7 +2766,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992691+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-184",
@@ -2415,7 +2781,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992694+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-185",
@@ -2428,7 +2796,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992697+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-186",
@@ -2441,7 +2811,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992700+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-187",
@@ -2454,7 +2826,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992703+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-188",
@@ -2467,7 +2841,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992706+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-189",
@@ -2480,7 +2856,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992709+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-190",
@@ -2493,7 +2871,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992714+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-191",
@@ -2506,7 +2886,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992717+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-192",
@@ -2519,7 +2901,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992720+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-193",
@@ -2532,7 +2916,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992724+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-194",
@@ -2545,7 +2931,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992728+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-195",
@@ -2558,7 +2946,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992731+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-196",
@@ -2571,7 +2961,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992735+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-197",
@@ -2584,7 +2976,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992738+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-198",
@@ -2597,7 +2991,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992741+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-199",
@@ -2610,7 +3006,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992744+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-200",
@@ -2623,7 +3021,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992750+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-201",
@@ -2636,7 +3036,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992752+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-202",
@@ -2649,7 +3051,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992756+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-203",
@@ -2662,7 +3066,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992759+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-204",
@@ -2675,7 +3081,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992762+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-205",
@@ -2688,7 +3096,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992766+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-206",
@@ -2701,7 +3111,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992769+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-207",
@@ -2714,7 +3126,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992771+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-208",
@@ -2727,7 +3141,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992774+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-209",
@@ -2740,7 +3156,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992777+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-210",
@@ -2753,7 +3171,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992783+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-211",
@@ -2766,7 +3186,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992786+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-212",
@@ -2779,7 +3201,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992789+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-213",
@@ -2792,7 +3216,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992794+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-214",
@@ -2805,7 +3231,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992797+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-215",
@@ -2818,7 +3246,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992800+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-216",
@@ -2831,7 +3261,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992803+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-217",
@@ -2844,7 +3276,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992806+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-218",
@@ -2857,7 +3291,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992809+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-219",
@@ -2870,7 +3306,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992812+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-220",
@@ -2883,7 +3321,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992818+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-221",
@@ -2896,7 +3336,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992821+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-222",
@@ -2909,7 +3351,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992824+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-223",
@@ -2922,7 +3366,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992827+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-224",
@@ -2935,7 +3381,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992831+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-225",
@@ -2948,7 +3396,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992834+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-226",
@@ -2961,7 +3411,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992837+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-227",
@@ -2974,7 +3426,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992843+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-228",
@@ -2987,7 +3441,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992846+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-229",
@@ -3000,7 +3456,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992849+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-230",
@@ -3013,7 +3471,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992854+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-231",
@@ -3026,7 +3486,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992860+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-232",
@@ -3039,7 +3501,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992863+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-233",
@@ -3052,7 +3516,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992867+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-234",
@@ -3065,7 +3531,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992870+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-235",
@@ -3078,7 +3546,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992873+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-236",
@@ -3091,7 +3561,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992876+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-237",
@@ -3104,7 +3576,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992879+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-238",
@@ -3117,7 +3591,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992882+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-239",
@@ -3130,7 +3606,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992885+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-240",
@@ -3143,7 +3621,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992890+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-241",
@@ -3156,7 +3636,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992894+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-242",
@@ -3169,7 +3651,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992897+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-243",
@@ -3182,7 +3666,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992900+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-244",
@@ -3195,7 +3681,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992903+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-245",
@@ -3208,7 +3696,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992906+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-246",
@@ -3221,7 +3711,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992909+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-247",
@@ -3234,7 +3726,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992911+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-248",
@@ -3247,7 +3741,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992914+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-249",
@@ -3260,7 +3756,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992917+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-250",
@@ -3273,7 +3771,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992922+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-251",
@@ -3286,7 +3786,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992927+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-252",
@@ -3299,7 +3801,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992930+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-253",
@@ -3312,7 +3816,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992933+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-254",
@@ -3325,7 +3831,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992936+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-255",
@@ -3338,7 +3846,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992939+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-256",
@@ -3351,7 +3861,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992942+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-257",
@@ -3364,7 +3876,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992945+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-258",
@@ -3377,7 +3891,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992948+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-259",
@@ -3390,7 +3906,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.992951+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-260",
@@ -3403,7 +3921,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993104+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-261",
@@ -3416,7 +3936,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993107+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-262",
@@ -3429,7 +3951,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993111+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-263",
@@ -3442,7 +3966,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993114+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-264",
@@ -3455,7 +3981,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993117+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-265",
@@ -3468,7 +3996,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993119+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-266",
@@ -3481,7 +4011,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993122+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-267",
@@ -3494,7 +4026,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993125+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-268",
@@ -3507,7 +4041,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993128+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-269",
@@ -3520,7 +4056,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993131+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-270",
@@ -3533,7 +4071,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993136+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-271",
@@ -3546,7 +4086,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993142+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-272",
@@ -3559,7 +4101,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993145+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-273",
@@ -3572,7 +4116,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993150+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-274",
@@ -3585,7 +4131,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993153+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-275",
@@ -3598,7 +4146,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993156+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-276",
@@ -3611,7 +4161,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993158+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-277",
@@ -3624,7 +4176,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993163+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-278",
@@ -3637,7 +4191,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993166+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-279",
@@ -3650,7 +4206,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993169+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-280",
@@ -3663,7 +4221,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993174+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-281",
@@ -3676,7 +4236,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993177+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-282",
@@ -3689,7 +4251,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993180+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-283",
@@ -3702,7 +4266,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993183+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-284",
@@ -3715,7 +4281,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993186+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-285",
@@ -3728,7 +4296,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993189+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-286",
@@ -3741,7 +4311,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993193+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-287",
@@ -3754,7 +4326,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993196+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-288",
@@ -3767,7 +4341,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993199+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-289",
@@ -3780,7 +4356,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993201+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-290",
@@ -3793,7 +4371,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993207+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-291",
@@ -3806,7 +4386,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993212+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-292",
@@ -3819,7 +4401,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993215+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-293",
@@ -3832,7 +4416,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993217+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-294",
@@ -3845,7 +4431,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993233+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-295",
@@ -3858,7 +4446,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993236+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-296",
@@ -3871,7 +4461,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993240+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-297",
@@ -3884,7 +4476,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993243+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-298",
@@ -3897,7 +4491,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993247+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-299",
@@ -3910,7 +4506,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993252+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-300",
@@ -3923,7 +4521,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993257+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-301",
@@ -3936,7 +4536,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993260+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-302",
@@ -3949,7 +4551,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993263+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-303",
@@ -3962,7 +4566,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993266+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-304",
@@ -3975,7 +4581,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993269+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-305",
@@ -3988,7 +4596,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993272+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-306",
@@ -4001,7 +4611,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993275+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-307",
@@ -4014,7 +4626,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993278+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-308",
@@ -4027,7 +4641,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993280+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-309",
@@ -4040,7 +4656,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993283+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-310",
@@ -4053,7 +4671,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993292+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-311",
@@ -4066,7 +4686,9 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993298+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  },
  {
   "id": "rate-doc-312",
@@ -4079,6 +4701,8 @@
   "content_hash": null,
   "fetched_at": "2026-12-19T11:44:39.993301+00:00",
   "parse_status": "needs_review",
-  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）"
+  "note": "官方公開資料未取得完整費率表（條款 PDF 無費率表；揭露頁僅預定附加費用率/說明書）",
+  "effective_date": null,
+  "source_date": "2026-12-19"
  }
 ]

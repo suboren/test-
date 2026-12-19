@@ -76,7 +76,14 @@ def comparison_bubble(p: Product, premium_text: str = "需試算") -> dict:
                 {"type": "button", "style": "primary", "action": _pb("看白話理賠範例", f"action=compare_claim&id={p.product_id}")},
                 {"type": "button", "style": "secondary", "action": _pb("挑另一款來比", f"action=compare_swap&id={p.product_id}")},
                 {"type": "button", "style": "link", "height": "sm",
-                 "action": _pb("看我的參考保費", f"action=compare_premium&id={p.product_id}")}]}}
+                 "action": _pb("看我的參考保費", f"action=compare_premium&id={p.product_id}")},
+                *([{"type": "button", "style": "link", "height": "sm",
+                    "action": {"type": "uri", "label": "到官網試算",
+                               "uri": p.official_quote_url}}]
+                  if getattr(p, "official_quote_url", "") else []),
+                {"type": "button", "style": "link", "height": "sm",
+                 "action": _pb("我有業務員報的保費",
+                               f"action=compare_user_premium&id={p.product_id}")}]}}
 
 
 def action_bubble(liff_url: str | None) -> dict:

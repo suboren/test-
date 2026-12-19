@@ -1,0 +1,322 @@
+{
+ "國泰人壽|國泰人壽IN康愛防癌定期健康保險（外溢型）": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-10",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-illness/DQ1_DM.pdf",
+  "examples": [
+   {
+    "age": 30,
+    "sex": "M",
+    "premium_term": "10年期",
+    "annual": 2680,
+    "currency": "元",
+    "basis": "保額100萬元"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽點實成金住院醫療終身保險（外溢型）": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": null,
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-reimbursement-benefits/FPAFPC_DM.pdf",
+  "examples": [
+   {
+    "age": 35,
+    "sex": "F",
+    "premium_term": "30年期",
+    "annual": 83413,
+    "currency": "元",
+    "basis": "計畫別30萬，實繳（應繳84,256）"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽心安PLUS手術醫療定期健康保險附約（外溢型）": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": null,
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-surgery/HTBHT5HT6_DM.pdf",
+  "examples": [
+   {
+    "age": 35,
+    "sex": "M",
+    "premium_term": "20年期",
+    "annual": 4531,
+    "currency": "元",
+    "basis": "日額500元，實際年繳（年繳保費4,720）"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽輕漾心安住院醫療終身健康保險(外溢型)": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": null,
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-surgery/HTBHT5HT6_DM.pdf",
+  "examples": [
+   {
+    "age": 35,
+    "sex": "M",
+    "premium_term": "20年期",
+    "annual": 6547,
+    "currency": "元",
+    "basis": "日額1,000元，實際年繳（年繳保費6,820）"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽真安安醫療終身保險(外溢型)": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-10",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-surgery/JW4_DM.pdf",
+  "examples": [
+   {
+    "age": 30,
+    "sex": "M",
+    "premium_term": "20年期",
+    "annual": 26362,
+    "currency": "元",
+    "basis": "日額1,000元，實繳（應繳26,900）"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽真康順手術醫療終身保險(外溢型)": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-10",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-surgery/L67_DM.pdf",
+  "examples": [
+   {
+    "age": 30,
+    "sex": "M",
+    "premium_term": "20年期",
+    "annual": 11750,
+    "currency": "元",
+    "basis": "保額1,000元，年繳（含折減）"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽祿美富利率變動型美元終身壽險(定期給付型)": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-07",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/C64_DM.pdf",
+  "examples": [
+   {
+    "age": 40,
+    "sex": "M",
+    "premium_term": "6年期",
+    "annual": 5513,
+    "currency": "美元",
+    "basis": "基本保額6.8萬美元，實繳"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽繽利101利率變動型終身壽險(定期給付型)": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-01",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/CCA_DM.pdf",
+  "examples": [
+   {
+    "age": 40,
+    "sex": "M",
+    "premium_term": "6年期",
+    "annual": 166920,
+    "currency": "元",
+    "basis": "基本保額171萬元，實繳"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽吉得利101利率變動型終身壽險(定期給付型)": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-01",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/CCB_DM.pdf",
+  "examples": [
+   {
+    "age": 40,
+    "sex": "M",
+    "premium_term": "7年期",
+    "annual": 142996,
+    "currency": "元",
+    "basis": "基本保額184萬元，實繳"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽祿利威登利率變動型終身壽險(定期給付型)": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-01",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WAU_DM.pdf",
+  "examples": [
+   {
+    "age": 40,
+    "sex": "M",
+    "premium_term": "6年期",
+    "annual": 168109,
+    "currency": "元",
+    "basis": "基本保額180萬元，實繳"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽滿福寶利率變動型終身保險(定期給付型)(外溢型)": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-07",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WE1_DM.pdf",
+  "examples": [
+   {
+    "age": 40,
+    "sex": "M",
+    "premium_term": "6年期",
+    "annual": 295025,
+    "currency": "元",
+    "basis": "基本保額350萬元，實繳"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽澳利成雙利率變動型澳幣終身壽險": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-01",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WKA_DM.pdf",
+  "examples": [
+   {
+    "age": 40,
+    "sex": "M",
+    "premium_term": "2年期",
+    "annual": 49230,
+    "currency": "澳幣",
+    "basis": "基本保額85千澳幣，實繳"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽祿利澳翔利率變動型澳幣終身壽險": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-01",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WKB_DM.pdf",
+  "examples": [
+   {
+    "age": 40,
+    "sex": "M",
+    "premium_term": "6年期",
+    "annual": 8346,
+    "currency": "澳幣",
+    "basis": "基本保額6萬澳幣，實繳"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽祿守澳利利率變動型澳幣終身壽險(定期給付型)": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-01",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WKC_DM.pdf",
+  "examples": [
+   {
+    "age": 40,
+    "sex": "M",
+    "premium_term": "6年期",
+    "annual": 8068,
+    "currency": "澳幣",
+    "basis": "基本保額125千澳幣，實繳"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽美添增鑫利率變動型美元終身壽險": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-07",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WQ6WQ7WQ8_DM.pdf",
+  "examples": [
+   {
+    "age": 40,
+    "sex": "M",
+    "premium_term": "6年期",
+    "annual": 15847,
+    "currency": "美元",
+    "basis": "基本保額10萬美元，實繳"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽旭滿鑫利率變動型終身壽險(定期給付型)": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-01",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WSHWSI_DM.pdf",
+  "examples": [
+   {
+    "age": 40,
+    "sex": "M",
+    "premium_term": "躉繳",
+    "annual": 2561625,
+    "currency": "元",
+    "basis": "基本保額500萬元，躉繳實繳（應繳2,587,500）"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽萬得利利率變動型終身壽險（定期給付型）": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": null,
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WSLWSM_DM.pdf",
+  "examples": [
+   {
+    "age": 40,
+    "sex": "M",
+    "premium_term": "6年期",
+    "annual": 162756,
+    "currency": "元",
+    "basis": "保額200萬元，實繳（應繳164,400）"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽億美利利率變動型美元終身壽險(定期給付型)": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": null,
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WUQWUR_DM.pdf",
+  "examples": [
+   {
+    "age": 40,
+    "sex": "M",
+    "premium_term": "7年期",
+    "annual": 12760,
+    "currency": "美元",
+    "basis": "保額30萬美元，實繳（應繳13,020）"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽豪美利101利率變動型美元終身壽險(定期給付型)": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-07",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WZC_DM.pdf",
+  "examples": [
+   {
+    "age": 30,
+    "sex": "M",
+    "premium_term": "6年期",
+    "annual": 5497,
+    "currency": "美元",
+    "basis": "基本保額8.8萬美元，實繳"
+   }
+  ]
+ },
+ "國泰人壽|國泰人壽吉美利101利率變動型美元終身壽險(定期給付型)": {
+  "kind": "example",
+  "source": "官方 DM",
+  "source_date": "2026-07",
+  "source_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WZD_DM.pdf",
+  "examples": [
+   {
+    "age": 40,
+    "sex": "M",
+    "premium_term": "7年期",
+    "annual": 30118,
+    "currency": "美元",
+    "basis": "基本保額50萬美元，實繳"
+   }
+  ]
+ }
+}

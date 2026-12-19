@@ -1,0 +1,3268 @@
+{
+ "國泰人壽|國泰人壽醫護康愛防癌定期健康保險（外溢型）": {
+  "source": "ocr_unreviewed",
+  "status": "needs_review",
+  "rows": [
+   {
+    "age_min": 10,
+    "age_max": 10,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 12688
+   },
+   {
+    "age_min": 10,
+    "age_max": 10,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 18229
+   },
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 14115
+   },
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 20265
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 15683
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 22502
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 17408
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 24940
+   },
+   {
+    "age_min": 30,
+    "age_max": 30,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 19301
+   },
+   {
+    "age_min": 30,
+    "age_max": 30,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 27569
+   },
+   {
+    "age_min": 35,
+    "age_max": 35,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 21370
+   },
+   {
+    "age_min": 35,
+    "age_max": 35,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 28910
+   },
+   {
+    "age_min": 40,
+    "age_max": 40,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 22596
+   },
+   {
+    "age_min": 40,
+    "age_max": 40,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 30242
+   },
+   {
+    "age_min": 45,
+    "age_max": 45,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 23635
+   },
+   {
+    "age_min": 45,
+    "age_max": 45,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 31796
+   },
+   {
+    "age_min": 50,
+    "age_max": 50,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 24482
+   },
+   {
+    "age_min": 50,
+    "age_max": 50,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 32940
+   },
+   {
+    "age_min": 55,
+    "age_max": 55,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 25109
+   },
+   {
+    "age_min": 55,
+    "age_max": 55,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 33757
+   },
+   {
+    "age_min": 60,
+    "age_max": 60,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 25343
+   },
+   {
+    "age_min": 60,
+    "age_max": 60,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 34246
+   },
+   {
+    "age_min": 65,
+    "age_max": 65,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 25581
+   },
+   {
+    "age_min": 65,
+    "age_max": 65,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 34432
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": true,
+    "detail": "24 列遞增檢查"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 12 列、女 12 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": false,
+    "detail": "年齡 10~65，缺口 [(10, 15), (15, 20), (20, 25), (25, 30), (30, 35), (35, 40), (40, 45), (45, 50), (50, 55), (55, 60), (60, 65)]"
+   }
+  },
+  "note": "第4頁可解析年齡列僅0",
+  "pdf": "cathay_health-illness_dpc_DM.pdf"
+ },
+ "國泰人壽|國泰人壽好康愛防癌定期保險（外溢型）": {
+  "source": "ocr_reviewed",
+  "status": "ocr_reviewed_待人工審核",
+  "rows": [
+   {
+    "age_min": 10,
+    "age_max": 10,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 184
+   },
+   {
+    "age_min": 10,
+    "age_max": 10,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 350
+   },
+   {
+    "age_min": 11,
+    "age_max": 11,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 189
+   },
+   {
+    "age_min": 11,
+    "age_max": 11,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 358
+   },
+   {
+    "age_min": 12,
+    "age_max": 12,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 193
+   },
+   {
+    "age_min": 12,
+    "age_max": 12,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 366
+   },
+   {
+    "age_min": 13,
+    "age_max": 13,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 196
+   },
+   {
+    "age_min": 13,
+    "age_max": 13,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 374
+   },
+   {
+    "age_min": 14,
+    "age_max": 14,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 202
+   },
+   {
+    "age_min": 14,
+    "age_max": 14,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 382
+   },
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 207
+   },
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 391
+   },
+   {
+    "age_min": 16,
+    "age_max": 16,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 212
+   },
+   {
+    "age_min": 16,
+    "age_max": 16,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 400
+   },
+   {
+    "age_min": 17,
+    "age_max": 17,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 217
+   },
+   {
+    "age_min": 17,
+    "age_max": 17,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 409
+   },
+   {
+    "age_min": 18,
+    "age_max": 18,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 222
+   },
+   {
+    "age_min": 18,
+    "age_max": 18,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 418
+   },
+   {
+    "age_min": 19,
+    "age_max": 19,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 224
+   },
+   {
+    "age_min": 19,
+    "age_max": 19,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 421
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 226
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 424
+   },
+   {
+    "age_min": 21,
+    "age_max": 21,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 228
+   },
+   {
+    "age_min": 21,
+    "age_max": 21,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 429
+   },
+   {
+    "age_min": 22,
+    "age_max": 22,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 230
+   },
+   {
+    "age_min": 22,
+    "age_max": 22,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 434
+   },
+   {
+    "age_min": 23,
+    "age_max": 23,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 233
+   },
+   {
+    "age_min": 23,
+    "age_max": 23,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 440
+   },
+   {
+    "age_min": 24,
+    "age_max": 24,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 236
+   },
+   {
+    "age_min": 24,
+    "age_max": 24,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 446
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 240
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 453
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": true,
+    "detail": "32 列遞增檢查"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 16 列、女 16 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": true,
+    "detail": "年齡 10~25，缺口 []"
+   }
+  },
+  "note": "第3頁欄位規格不明（計劃/職業別）",
+  "pdf": "cathay_health-illness_fmc_DM.pdf"
+ },
+ "國泰人壽|國泰人壽豪康愛防癌定期保險（外溢型）": {
+  "source": "ocr_reviewed",
+  "status": "ocr_reviewed_待人工審核",
+  "rows": [
+   {
+    "age_min": 10,
+    "age_max": 10,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 177
+   },
+   {
+    "age_min": 10,
+    "age_max": 10,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 343
+   },
+   {
+    "age_min": 11,
+    "age_max": 11,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 181
+   },
+   {
+    "age_min": 11,
+    "age_max": 11,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 351
+   },
+   {
+    "age_min": 12,
+    "age_max": 12,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 185
+   },
+   {
+    "age_min": 12,
+    "age_max": 12,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 359
+   },
+   {
+    "age_min": 13,
+    "age_max": 13,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 191
+   },
+   {
+    "age_min": 13,
+    "age_max": 13,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 367
+   },
+   {
+    "age_min": 14,
+    "age_max": 14,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 195
+   },
+   {
+    "age_min": 14,
+    "age_max": 14,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 375
+   },
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 200
+   },
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 384
+   },
+   {
+    "age_min": 16,
+    "age_max": 16,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 204
+   },
+   {
+    "age_min": 16,
+    "age_max": 16,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 393
+   },
+   {
+    "age_min": 17,
+    "age_max": 17,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 208
+   },
+   {
+    "age_min": 17,
+    "age_max": 17,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 402
+   },
+   {
+    "age_min": 18,
+    "age_max": 18,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 214
+   },
+   {
+    "age_min": 18,
+    "age_max": 18,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 412
+   },
+   {
+    "age_min": 19,
+    "age_max": 19,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 219
+   },
+   {
+    "age_min": 19,
+    "age_max": 19,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 421
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 224
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 431
+   },
+   {
+    "age_min": 21,
+    "age_max": 21,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 230
+   },
+   {
+    "age_min": 21,
+    "age_max": 21,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 441
+   },
+   {
+    "age_min": 22,
+    "age_max": 22,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 235
+   },
+   {
+    "age_min": 22,
+    "age_max": 22,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 451
+   },
+   {
+    "age_min": 23,
+    "age_max": 23,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 241
+   },
+   {
+    "age_min": 23,
+    "age_max": 23,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 462
+   },
+   {
+    "age_min": 24,
+    "age_max": 24,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 247
+   },
+   {
+    "age_min": 24,
+    "age_max": 24,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 473
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 253
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 484
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": true,
+    "detail": "32 列遞增檢查"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 16 列、女 16 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": true,
+    "detail": "年齡 10~25，缺口 []"
+   }
+  },
+  "note": "第3頁欄位規格不明（計劃/職業別）",
+  "pdf": "cathay_health-illness_mfb_DM.pdf"
+ },
+ "國泰人壽|國泰人壽樂鍾心特定傷病定期健康保險（外溢型）": {
+  "source": "ocr_unreviewed",
+  "status": "needs_review",
+  "rows": [
+   {
+    "age_min": 42,
+    "age_max": 42,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 445
+   },
+   {
+    "age_min": 42,
+    "age_max": 42,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1120
+   },
+   {
+    "age_min": 46,
+    "age_max": 46,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 620
+   },
+   {
+    "age_min": 46,
+    "age_max": 46,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1010
+   },
+   {
+    "age_min": 47,
+    "age_max": 47,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1580
+   },
+   {
+    "age_min": 47,
+    "age_max": 47,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1100
+   },
+   {
+    "age_min": 48,
+    "age_max": 48,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1680
+   },
+   {
+    "age_min": 48,
+    "age_max": 48,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1190
+   },
+   {
+    "age_min": 49,
+    "age_max": 49,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1800
+   },
+   {
+    "age_min": 49,
+    "age_max": 49,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1290
+   },
+   {
+    "age_min": 50,
+    "age_max": 50,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1920
+   },
+   {
+    "age_min": 50,
+    "age_max": 50,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1390
+   },
+   {
+    "age_min": 52,
+    "age_max": 52,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1040
+   },
+   {
+    "age_min": 52,
+    "age_max": 52,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1590
+   },
+   {
+    "age_min": 54,
+    "age_max": 54,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1220
+   },
+   {
+    "age_min": 54,
+    "age_max": 54,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1810
+   },
+   {
+    "age_min": 55,
+    "age_max": 55,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1320
+   },
+   {
+    "age_min": 55,
+    "age_max": 55,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1220
+   },
+   {
+    "age_min": 58,
+    "age_max": 58,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1550
+   },
+   {
+    "age_min": 58,
+    "age_max": 58,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2250
+   },
+   {
+    "age_min": 59,
+    "age_max": 59,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1615
+   },
+   {
+    "age_min": 59,
+    "age_max": 59,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2830
+   },
+   {
+    "age_min": 62,
+    "age_max": 62,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1820
+   },
+   {
+    "age_min": 62,
+    "age_max": 62,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3060
+   },
+   {
+    "age_min": 63,
+    "age_max": 63,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3120
+   },
+   {
+    "age_min": 63,
+    "age_max": 63,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2810
+   },
+   {
+    "age_min": 64,
+    "age_max": 64,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3180
+   },
+   {
+    "age_min": 64,
+    "age_max": 64,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2910
+   },
+   {
+    "age_min": 65,
+    "age_max": 65,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1680
+   },
+   {
+    "age_min": 65,
+    "age_max": 65,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3000
+   },
+   {
+    "age_min": 70,
+    "age_max": 70,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2100
+   },
+   {
+    "age_min": 70,
+    "age_max": 70,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3390
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": false,
+    "detail": "('M', 'DEFAULT', None) 54歲 1810 → 55歲 1220 大幅下降"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 16 列、女 16 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": false,
+    "detail": "年齡 42~70，缺口 [(42, 46), (50, 52), (52, 54), (55, 58), (59, 62), (65, 70)]"
+   }
+  },
+  "note": "第2頁欄位規格不明（計劃/職業別）",
+  "pdf": "cathay_health-illness_sc2_DM.pdf"
+ },
+ "國泰人壽|國泰人壽滿溢鍾心重大傷病定期保險（外溢型）": {
+  "source": "ocr_reviewed",
+  "status": "ocr_reviewed_待人工審核",
+  "rows": [
+   {
+    "age_min": 10,
+    "age_max": 10,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 394
+   },
+   {
+    "age_min": 10,
+    "age_max": 10,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 409
+   },
+   {
+    "age_min": 11,
+    "age_max": 11,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 400
+   },
+   {
+    "age_min": 11,
+    "age_max": 11,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 415
+   },
+   {
+    "age_min": 12,
+    "age_max": 12,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 405
+   },
+   {
+    "age_min": 12,
+    "age_max": 12,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 423
+   },
+   {
+    "age_min": 13,
+    "age_max": 13,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 411
+   },
+   {
+    "age_min": 13,
+    "age_max": 13,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 429
+   },
+   {
+    "age_min": 14,
+    "age_max": 14,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 418
+   },
+   {
+    "age_min": 14,
+    "age_max": 14,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 434
+   },
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 423
+   },
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 441
+   },
+   {
+    "age_min": 16,
+    "age_max": 16,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 428
+   },
+   {
+    "age_min": 16,
+    "age_max": 16,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 447
+   },
+   {
+    "age_min": 17,
+    "age_max": 17,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 432
+   },
+   {
+    "age_min": 17,
+    "age_max": 17,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 453
+   },
+   {
+    "age_min": 18,
+    "age_max": 18,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 437
+   },
+   {
+    "age_min": 18,
+    "age_max": 18,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 457
+   },
+   {
+    "age_min": 19,
+    "age_max": 19,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 442
+   },
+   {
+    "age_min": 19,
+    "age_max": 19,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 461
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 447
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 465
+   },
+   {
+    "age_min": 21,
+    "age_max": 21,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 452
+   },
+   {
+    "age_min": 21,
+    "age_max": 21,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 470
+   },
+   {
+    "age_min": 22,
+    "age_max": 22,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 457
+   },
+   {
+    "age_min": 22,
+    "age_max": 22,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 474
+   },
+   {
+    "age_min": 23,
+    "age_max": 23,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 462
+   },
+   {
+    "age_min": 23,
+    "age_max": 23,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 476
+   },
+   {
+    "age_min": 24,
+    "age_max": 24,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 468
+   },
+   {
+    "age_min": 24,
+    "age_max": 24,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 478
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 473
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 480
+   },
+   {
+    "age_min": 26,
+    "age_max": 26,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 476
+   },
+   {
+    "age_min": 26,
+    "age_max": 26,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 490
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": true,
+    "detail": "34 列遞增檢查"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 17 列、女 17 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": true,
+    "detail": "年齡 10~26，缺口 []"
+   }
+  },
+  "note": "第3頁可解析年齡列僅0",
+  "pdf": "cathay_health-illness_zcqzcr_DM.pdf"
+ },
+ "國泰人壽|國泰人壽安心守護A型長期照顧終身保險（外溢型）（實物給付型保險商品）": {
+  "source": "ocr_unreviewed",
+  "status": "needs_review",
+  "rows": [
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 900
+   },
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1650
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 995
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1833
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1120
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2058
+   },
+   {
+    "age_min": 30,
+    "age_max": 30,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1274
+   },
+   {
+    "age_min": 30,
+    "age_max": 30,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2280
+   },
+   {
+    "age_min": 35,
+    "age_max": 35,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1438
+   },
+   {
+    "age_min": 35,
+    "age_max": 35,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2585
+   },
+   {
+    "age_min": 40,
+    "age_max": 40,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1672
+   },
+   {
+    "age_min": 40,
+    "age_max": 40,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2960
+   },
+   {
+    "age_min": 45,
+    "age_max": 45,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2023
+   },
+   {
+    "age_min": 45,
+    "age_max": 45,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3645
+   },
+   {
+    "age_min": 50,
+    "age_max": 50,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2411
+   },
+   {
+    "age_min": 50,
+    "age_max": 50,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 4324
+   },
+   {
+    "age_min": 60,
+    "age_max": 60,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 4139
+   },
+   {
+    "age_min": 60,
+    "age_max": 60,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 7224
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": true,
+    "detail": "18 列遞增檢查"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 9 列、女 9 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": false,
+    "detail": "年齡 15~60，缺口 [(15, 20), (20, 25), (25, 30), (30, 35), (35, 40), (40, 45), (45, 50), (50, 60)]"
+   }
+  },
+  "note": "第4頁可解析年齡列僅0",
+  "pdf": "cathay_health-long-term-care_vsc_DM.pdf"
+ },
+ "國泰人壽|國泰人壽安心守護B型長期照顧終身健康保險（外溢型）（實物給付型保險商品）": {
+  "source": "ocr_unreviewed",
+  "status": "needs_review",
+  "rows": [
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 701
+   },
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1341
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 777
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1485
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 862
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1646
+   },
+   {
+    "age_min": 30,
+    "age_max": 30,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 958
+   },
+   {
+    "age_min": 30,
+    "age_max": 30,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1825
+   },
+   {
+    "age_min": 35,
+    "age_max": 35,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1069
+   },
+   {
+    "age_min": 35,
+    "age_max": 35,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2029
+   },
+   {
+    "age_min": 40,
+    "age_max": 40,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1200
+   },
+   {
+    "age_min": 40,
+    "age_max": 40,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2264
+   },
+   {
+    "age_min": 45,
+    "age_max": 45,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1337
+   },
+   {
+    "age_min": 45,
+    "age_max": 45,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2495
+   },
+   {
+    "age_min": 50,
+    "age_max": 50,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1510
+   },
+   {
+    "age_min": 50,
+    "age_max": 50,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2748
+   },
+   {
+    "age_min": 55,
+    "age_max": 55,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1697
+   },
+   {
+    "age_min": 55,
+    "age_max": 55,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3161
+   },
+   {
+    "age_min": 60,
+    "age_max": 60,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2068
+   },
+   {
+    "age_min": 60,
+    "age_max": 60,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3464
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": true,
+    "detail": "20 列遞增檢查"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 10 列、女 10 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": false,
+    "detail": "年齡 15~60，缺口 [(15, 20), (20, 25), (25, 30), (30, 35), (35, 40), (40, 45), (45, 50), (50, 55), (55, 60)]"
+   }
+  },
+  "note": "第4頁可解析年齡列僅0",
+  "pdf": "cathay_health-long-term-care_vsd_DM.pdf"
+ },
+ "國泰人壽|國泰人壽倍心守護公教長期照顧終身健康保險（外溢型）（實物給付型保險商品）": {
+  "source": "ocr_unreviewed",
+  "status": "needs_review",
+  "rows": [
+   {
+    "age_min": 10,
+    "age_max": 10,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 648
+   },
+   {
+    "age_min": 10,
+    "age_max": 10,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1203
+   },
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 709
+   },
+   {
+    "age_min": 15,
+    "age_max": 15,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1314
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 739
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1418
+   },
+   {
+    "age_min": 30,
+    "age_max": 30,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 874
+   },
+   {
+    "age_min": 30,
+    "age_max": 30,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1672
+   },
+   {
+    "age_min": 35,
+    "age_max": 35,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 959
+   },
+   {
+    "age_min": 35,
+    "age_max": 35,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1825
+   },
+   {
+    "age_min": 40,
+    "age_max": 40,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1054
+   },
+   {
+    "age_min": 40,
+    "age_max": 40,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1990
+   },
+   {
+    "age_min": 60,
+    "age_max": 60,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1805
+   },
+   {
+    "age_min": 60,
+    "age_max": 60,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3021
+   },
+   {
+    "age_min": 65,
+    "age_max": 65,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2217
+   },
+   {
+    "age_min": 65,
+    "age_max": 65,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3411
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": true,
+    "detail": "16 列遞增檢查"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 8 列、女 8 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": false,
+    "detail": "年齡 10~65，缺口 [(10, 15), (15, 20), (20, 30), (30, 35), (35, 40), (40, 60), (60, 65)]"
+   }
+  },
+  "note": "第4頁可解析年齡列僅0",
+  "pdf": "cathay_health-long-term-care_zh8_DM.pdf"
+ },
+ "國泰人壽|國泰人壽新真大心PLUS住院醫療健康保險附約（外溢型）": {
+  "source": "ocr_unreviewed",
+  "status": "needs_review",
+  "rows": [
+   {
+    "age_min": 0,
+    "age_max": 19,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 143
+   },
+   {
+    "age_min": 0,
+    "age_max": 19,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 188
+   },
+   {
+    "age_min": 60,
+    "age_max": 64,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1040
+   },
+   {
+    "age_min": 60,
+    "age_max": 64,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1485
+   },
+   {
+    "age_min": 65,
+    "age_max": 69,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1430
+   },
+   {
+    "age_min": 65,
+    "age_max": 69,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2060
+   },
+   {
+    "age_min": 70,
+    "age_max": 74,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1875
+   },
+   {
+    "age_min": 70,
+    "age_max": 74,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2650
+   },
+   {
+    "age_min": 75,
+    "age_max": 79,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2330
+   },
+   {
+    "age_min": 75,
+    "age_max": 79,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3365
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": false,
+    "detail": "('M', 'DEFAULT', None) 0歲 188 → 60歲 1485 跳升逾3倍，疑似OCR多一位數"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 5 列、女 5 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": false,
+    "detail": "年齡 0~79，缺口 [(19, 60)]"
+   }
+  },
+  "note": "第3頁可解析年齡列僅0",
+  "pdf": "cathay_health-surgery_b94_DM.pdf"
+ },
+ "國泰人壽|國泰人壽真永健PLUS住院日額健康保險附約（外溢型）": {
+  "source": "ocr_unreviewed",
+  "status": "needs_review",
+  "rows": [
+   {
+    "age_min": 0,
+    "age_max": 4,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 260
+   },
+   {
+    "age_min": 0,
+    "age_max": 4,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 290
+   },
+   {
+    "age_min": 5,
+    "age_max": 9,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 105
+   },
+   {
+    "age_min": 5,
+    "age_max": 9,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 121
+   },
+   {
+    "age_min": 10,
+    "age_max": 14,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 105
+   },
+   {
+    "age_min": 10,
+    "age_max": 14,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 121
+   },
+   {
+    "age_min": 15,
+    "age_max": 19,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 88
+   },
+   {
+    "age_min": 15,
+    "age_max": 19,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 110
+   },
+   {
+    "age_min": 20,
+    "age_max": 24,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 138
+   },
+   {
+    "age_min": 20,
+    "age_max": 24,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 150
+   },
+   {
+    "age_min": 25,
+    "age_max": 29,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 232
+   },
+   {
+    "age_min": 25,
+    "age_max": 29,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 160
+   },
+   {
+    "age_min": 30,
+    "age_max": 34,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 272
+   },
+   {
+    "age_min": 30,
+    "age_max": 34,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 189
+   },
+   {
+    "age_min": 35,
+    "age_max": 39,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 273
+   },
+   {
+    "age_min": 35,
+    "age_max": 39,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 265
+   },
+   {
+    "age_min": 40,
+    "age_max": 44,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 284
+   },
+   {
+    "age_min": 40,
+    "age_max": 44,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 334
+   },
+   {
+    "age_min": 45,
+    "age_max": 49,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 324
+   },
+   {
+    "age_min": 45,
+    "age_max": 49,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 389
+   },
+   {
+    "age_min": 50,
+    "age_max": 54,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 367
+   },
+   {
+    "age_min": 50,
+    "age_max": 54,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 439
+   },
+   {
+    "age_min": 55,
+    "age_max": 59,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 433
+   },
+   {
+    "age_min": 55,
+    "age_max": 59,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 517
+   },
+   {
+    "age_min": 60,
+    "age_max": 64,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 580
+   },
+   {
+    "age_min": 60,
+    "age_max": 64,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 679
+   },
+   {
+    "age_min": 65,
+    "age_max": 69,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 777
+   },
+   {
+    "age_min": 65,
+    "age_max": 69,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 879
+   },
+   {
+    "age_min": 70,
+    "age_max": 74,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1091
+   },
+   {
+    "age_min": 70,
+    "age_max": 74,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1199
+   },
+   {
+    "age_min": 80,
+    "age_max": 80,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1999
+   },
+   {
+    "age_min": 80,
+    "age_max": 80,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2314
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": false,
+    "detail": "('M', 'DEFAULT', None) 0歲 290 → 5歲 121 大幅下降"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 16 列、女 16 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": false,
+    "detail": "年齡 0~80，缺口 [(74, 80)]"
+   }
+  },
+  "note": "第2頁可解析年齡列僅0",
+  "pdf": "cathay_health-surgery_cq4_DM.pdf"
+ },
+ "國泰人壽|國泰人壽樂心安住院醫療定期保險(外溢型)": {
+  "source": "ocr_unreviewed",
+  "status": "needs_review",
+  "rows": [
+   {
+    "age_min": 55,
+    "age_max": 55,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1383
+   },
+   {
+    "age_min": 55,
+    "age_max": 55,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1168
+   },
+   {
+    "age_min": 56,
+    "age_max": 56,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1434
+   },
+   {
+    "age_min": 56,
+    "age_max": 56,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1191
+   },
+   {
+    "age_min": 57,
+    "age_max": 57,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1485
+   },
+   {
+    "age_min": 57,
+    "age_max": 57,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1216
+   },
+   {
+    "age_min": 58,
+    "age_max": 58,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1536
+   },
+   {
+    "age_min": 58,
+    "age_max": 58,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1241
+   },
+   {
+    "age_min": 59,
+    "age_max": 59,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1588
+   },
+   {
+    "age_min": 59,
+    "age_max": 59,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1268
+   },
+   {
+    "age_min": 60,
+    "age_max": 60,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1640
+   },
+   {
+    "age_min": 60,
+    "age_max": 60,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1294
+   },
+   {
+    "age_min": 61,
+    "age_max": 61,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1785
+   },
+   {
+    "age_min": 61,
+    "age_max": 61,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1343
+   },
+   {
+    "age_min": 62,
+    "age_max": 62,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1930
+   },
+   {
+    "age_min": 62,
+    "age_max": 62,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1393
+   },
+   {
+    "age_min": 63,
+    "age_max": 63,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2075
+   },
+   {
+    "age_min": 63,
+    "age_max": 63,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1445
+   },
+   {
+    "age_min": 64,
+    "age_max": 64,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2220
+   },
+   {
+    "age_min": 64,
+    "age_max": 64,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1495
+   },
+   {
+    "age_min": 65,
+    "age_max": 65,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 23
+   },
+   {
+    "age_min": 65,
+    "age_max": 65,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1547
+   },
+   {
+    "age_min": 66,
+    "age_max": 66,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2569
+   },
+   {
+    "age_min": 66,
+    "age_max": 66,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1624
+   },
+   {
+    "age_min": 67,
+    "age_max": 67,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2808
+   },
+   {
+    "age_min": 67,
+    "age_max": 67,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1706
+   },
+   {
+    "age_min": 68,
+    "age_max": 68,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3099
+   },
+   {
+    "age_min": 68,
+    "age_max": 68,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1792
+   },
+   {
+    "age_min": 69,
+    "age_max": 69,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3451
+   },
+   {
+    "age_min": 69,
+    "age_max": 69,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1884
+   },
+   {
+    "age_min": 70,
+    "age_max": 70,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3880
+   },
+   {
+    "age_min": 70,
+    "age_max": 70,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1984
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": false,
+    "detail": "('F', 'DEFAULT', None) 65歲 23 → 66歲 2569 跳升逾3倍，疑似OCR多一位數"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 16 列、女 16 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": true,
+    "detail": "年齡 55~70，缺口 []"
+   }
+  },
+  "note": "第4頁異常列10過多",
+  "pdf": "cathay_health-surgery_dcc_DM.pdf"
+ },
+ "國泰人壽|國泰人壽康泰無憂PLUS住院醫療終身健康保險（外溢型）": {
+  "source": "ocr_unreviewed",
+  "status": "needs_review",
+  "rows": [
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1650
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3068
+   },
+   {
+    "age_min": 21,
+    "age_max": 21,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1664
+   },
+   {
+    "age_min": 21,
+    "age_max": 21,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3093
+   },
+   {
+    "age_min": 22,
+    "age_max": 22,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1682
+   },
+   {
+    "age_min": 22,
+    "age_max": 22,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3132
+   },
+   {
+    "age_min": 23,
+    "age_max": 23,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1690
+   },
+   {
+    "age_min": 23,
+    "age_max": 23,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3150
+   },
+   {
+    "age_min": 24,
+    "age_max": 24,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1705
+   },
+   {
+    "age_min": 24,
+    "age_max": 24,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3173
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1720
+   },
+   {
+    "age_min": 25,
+    "age_max": 25,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3187
+   },
+   {
+    "age_min": 26,
+    "age_max": 26,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1800
+   },
+   {
+    "age_min": 26,
+    "age_max": 26,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3200
+   },
+   {
+    "age_min": 27,
+    "age_max": 27,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1750
+   },
+   {
+    "age_min": 27,
+    "age_max": 27,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2964
+   },
+   {
+    "age_min": 28,
+    "age_max": 28,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1830
+   },
+   {
+    "age_min": 28,
+    "age_max": 28,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3226
+   },
+   {
+    "age_min": 29,
+    "age_max": 29,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1850
+   },
+   {
+    "age_min": 29,
+    "age_max": 29,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3232
+   },
+   {
+    "age_min": 30,
+    "age_max": 30,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1875
+   },
+   {
+    "age_min": 30,
+    "age_max": 30,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3237
+   },
+   {
+    "age_min": 31,
+    "age_max": 31,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 1890
+   },
+   {
+    "age_min": 31,
+    "age_max": 31,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3244
+   },
+   {
+    "age_min": 39,
+    "age_max": 39,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 2115
+   },
+   {
+    "age_min": 39,
+    "age_max": 39,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 3503
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": true,
+    "detail": "26 列遞增檢查"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 13 列、女 13 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": false,
+    "detail": "年齡 20~39，缺口 [(31, 39)]"
+   }
+  },
+  "note": "第4頁可解析年齡列僅0",
+  "pdf": "cathay_health-surgery_ds6_DM.pdf"
+ },
+ "國泰人壽|國泰人壽睛彩人生PLUS手術醫療健康保險附約（外溢型）": {
+  "source": "ocr_unreviewed",
+  "status": "needs_review",
+  "rows": [
+   {
+    "age_min": 40,
+    "age_max": 44,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 68
+   },
+   {
+    "age_min": 40,
+    "age_max": 44,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 74
+   },
+   {
+    "age_min": 45,
+    "age_max": 49,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 110
+   },
+   {
+    "age_min": 45,
+    "age_max": 49,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 122
+   },
+   {
+    "age_min": 50,
+    "age_max": 54,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 171
+   },
+   {
+    "age_min": 50,
+    "age_max": 54,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 183
+   },
+   {
+    "age_min": 65,
+    "age_max": 69,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 625
+   },
+   {
+    "age_min": 65,
+    "age_max": 69,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 515
+   },
+   {
+    "age_min": 70,
+    "age_max": 74,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 830
+   },
+   {
+    "age_min": 70,
+    "age_max": 74,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 655
+   },
+   {
+    "age_min": 75,
+    "age_max": 79,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 890
+   },
+   {
+    "age_min": 75,
+    "age_max": 79,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 790
+   },
+   {
+    "age_min": 80,
+    "age_max": 80,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 770
+   },
+   {
+    "age_min": 80,
+    "age_max": 80,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 770
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": false,
+    "detail": "('F', 'DEFAULT', None) 75歲 890 → 80歲 770 大幅下降"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 7 列、女 7 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": false,
+    "detail": "年齡 40~80，缺口 [(54, 65)]"
+   }
+  },
+  "note": "第3頁可解析年齡列僅0",
+  "pdf": "cathay_health-surgery_pp2_DM.pdf"
+ },
+ "國泰人壽|國泰人壽新GO心保障100定期壽險": {
+  "source": "ocr_unreviewed",
+  "status": "needs_review",
+  "rows": [
+   {
+    "age_min": 88,
+    "age_max": 88,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 232
+   },
+   {
+    "age_min": 88,
+    "age_max": 88,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 138
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": true,
+    "detail": "2 列遞增檢查"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 1 列、女 1 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": true,
+    "detail": "年齡 88~88，缺口 []"
+   }
+  },
+  "note": "第3頁可解析年齡列僅0；OCR列數過少，檢查通過不採信",
+  "pdf": "cathay_life-caring_k84_DM.pdf"
+ },
+ "國泰人壽|國泰人壽微馨福小額終身壽險": {
+  "source": "ocr_unreviewed",
+  "status": "needs_review",
+  "rows": [
+   {
+    "age_min": 12,
+    "age_max": 12,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 154
+   },
+   {
+    "age_min": 12,
+    "age_max": 12,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 172
+   },
+   {
+    "age_min": 16,
+    "age_max": 16,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 166
+   },
+   {
+    "age_min": 16,
+    "age_max": 16,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 185
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 180
+   },
+   {
+    "age_min": 20,
+    "age_max": 20,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 200
+   },
+   {
+    "age_min": 24,
+    "age_max": 24,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 194
+   },
+   {
+    "age_min": 24,
+    "age_max": 24,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 216
+   },
+   {
+    "age_min": 27,
+    "age_max": 27,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 206
+   },
+   {
+    "age_min": 27,
+    "age_max": 27,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 229
+   },
+   {
+    "age_min": 28,
+    "age_max": 28,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 208
+   },
+   {
+    "age_min": 28,
+    "age_max": 28,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 234
+   },
+   {
+    "age_min": 29,
+    "age_max": 29,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 214
+   },
+   {
+    "age_min": 29,
+    "age_max": 29,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 238
+   },
+   {
+    "age_min": 30,
+    "age_max": 30,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 218
+   },
+   {
+    "age_min": 30,
+    "age_max": 30,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 242
+   },
+   {
+    "age_min": 31,
+    "age_max": 31,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 223
+   },
+   {
+    "age_min": 31,
+    "age_max": 31,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 248
+   },
+   {
+    "age_min": 32,
+    "age_max": 32,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 227
+   },
+   {
+    "age_min": 32,
+    "age_max": 32,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 253
+   },
+   {
+    "age_min": 36,
+    "age_max": 36,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 246
+   },
+   {
+    "age_min": 36,
+    "age_max": 36,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 273
+   },
+   {
+    "age_min": 40,
+    "age_max": 40,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 265
+   },
+   {
+    "age_min": 40,
+    "age_max": 40,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 295
+   },
+   {
+    "age_min": 43,
+    "age_max": 43,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 281
+   },
+   {
+    "age_min": 43,
+    "age_max": 43,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 313
+   },
+   {
+    "age_min": 51,
+    "age_max": 51,
+    "gender": "F",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 399
+   },
+   {
+    "age_min": 51,
+    "age_max": 51,
+    "gender": "M",
+    "plan_name": "DEFAULT",
+    "payment_term_years": null,
+    "annual_rate": 365
+   }
+  ],
+  "checks": {
+   "age_increasing": {
+    "pass": true,
+    "detail": "28 列遞增檢查"
+   },
+   "gender_columns": {
+    "pass": true,
+    "detail": "男 14 列、女 14 列"
+   },
+   "format": {
+    "pass": true,
+    "detail": "異常 0 格"
+   },
+   "example_match": {
+    "pass": null,
+    "detail": "無 DM 範例可對照"
+   },
+   "completeness": {
+    "pass": false,
+    "detail": "年齡 12~51，缺口 [(12, 16), (16, 20), (20, 24), (24, 27), (32, 36), (36, 40), (40, 43), (43, 51)]"
+   }
+  },
+  "note": "第2頁可解析年齡列僅0",
+  "pdf": "cathay_life-caring_kc3_DM.pdf"
+ }
+}

@@ -62,6 +62,7 @@ class Product:
     renewal: str | None = None      # 一年期商品必填：保證續保／非保證續保
     pain_point: str = ""            # 「解決什麼痛點」一句話
     rate_product_id: str = ""       # premium_rates 費率表 product_id（insurer|raw_name）
+    official_quote_url: str = ""    # 官方商品/試算頁（已知才填，沒有不顯示按鈕）
     note: str = ""                  # 資料來源/參數基準註記
 
     @staticmethod

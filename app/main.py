@@ -1238,6 +1238,11 @@ def _handle_free_text_intent(api: MessagingApi, event, user_key: str,
                 guide_categories=guides or None)
         _send(api, event, attach_quick_reply([card]))
         return True
+    # 方案4-B 使用者自行輸入保費（不儲存）
+    _up = compare_handler.user_premium_text(user_key, user_text)
+    if _up:
+        _send(api, event, attach_quick_reply(_up))
+        return True
     # 保費試算比較（官方費率表）：「30歲 男 比較住院日額」
     quote_req = premium_rates.parse_quote_request(user_text)
     if quote_req is not None:
