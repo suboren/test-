@@ -1,7 +1,9 @@
 """六分類意圖閘門（Lin 2026-12-17 規範 LINE_Bot.md）。
 
 POLICY_COVERAGE / PRODUCT_TERMS / HUMAN_ADVISOR / CHITCHAT /
-OUT_OF_SCOPE / UNCLEAR_INSURANCE；只有 UNCLEAR_INSURANCE 跳三選一卡。
+OUT_OF_SCOPE / UNCLEAR_INSURANCE / PRODUCT_MORE / PRODUCT_UNAVAILABLE；
+只有 UNCLEAR_INSURANCE 跳三選一卡。商品追問（PRODUCT_MORE）與
+未收錄公司/類別（PRODUCT_UNAVAILABLE）不可落入 OUT_OF_SCOPE。
 明確關鍵字先規則命中不呼叫 LLM；只有保險相關但模糊才可呼叫
 Gemini 分類，失敗/逾時/低信心一律退回規則分類，不卡住回覆。
 """
@@ -19,8 +21,13 @@ HUMAN_ADVISOR = "HUMAN_ADVISOR"
 CHITCHAT = "CHITCHAT"
 OUT_OF_SCOPE = "OUT_OF_SCOPE"
 UNCLEAR_INSURANCE = "UNCLEAR_INSURANCE"
+PRODUCT_MORE = "PRODUCT_MORE"
+PRODUCT_UNAVAILABLE = "PRODUCT_UNAVAILABLE"
+# 上一輪商品卡片狀態（main 記錄，5 分鐘有效）
+PRODUCT_MENU = "PRODUCT_MENU"
 INTENTS = {POLICY_COVERAGE, PRODUCT_TERMS, HUMAN_ADVISOR,
-           CHITCHAT, OUT_OF_SCOPE, UNCLEAR_INSURANCE}
+           CHITCHAT, OUT_OF_SCOPE, UNCLEAR_INSURANCE,
+           PRODUCT_MORE, PRODUCT_UNAVAILABLE}
 CONFIDENCE_THRESHOLD = 0.7
 
 _CHITCHAT_EXACT = {
@@ -47,6 +54,7 @@ class IntentResult:
     confidence: float = 1.0
     reply: str = ""
     source: str = "rule"  # rule | llm | rule_fallback
+    detail: str = ""  # PRODUCT_MORE: 類別 code(可逗號多個)；UNAVAILABLE: 公司/類別名
 
 
 def chitchat_reply(text: str) -> str:
@@ -71,7 +79,74 @@ COOLDOWN_TEXT = ("好的，我先不重複跳選單 😊 想查保障、條款�
                  "直接點上方卡片按鈕或下方選單就可以。")
 
 
-def classify_by_rules(text: str) -> IntentResult:
+_MORE_KEYWORDS = ("其他", "還有", "更多", "全部", "別款", "別的", "別家",
+                  "哪些", "只有這些", "只有這幾家", "還有嗎")
+# 商品查詢資料庫以國泰/富邦為主；以下公司未收錄（新光僅 1 款精選手術條款）
+_UNAVAILABLE_INSURERS = {
+    "南山": "南山人壽", "凱基": "凱基人壽", "台灣人壽": "台灣人壽",
+    "台壽": "台灣人壽", "全球人壽": "全球人壽", "三商美邦": "三商美邦人壽",
+    "遠雄": "遠雄人壽", "安聯": "安聯人壽", "保誠": "保誠人壽",
+    "宏泰": "宏泰人壽", "元大人壽": "元大人壽", "第一金人壽": "第一金人壽",
+    "新光": "新光人壽",
+}
+_UNAVAILABLE_CATEGORIES = {
+    "旅平": "旅遊平安險", "旅遊險": "旅遊平安險", "車險": "車險",
+    "產險": "產險", "寵物險": "寵物險", "火險": "火險",
+    "地震險": "地震險", "手機險": "手機險",
+}
+# 已收錄類別引導：問到要導向該類別，不可說未匯入
+_GUIDE_CATEGORIES = (
+    (("重大傷病", "重大疾病"), "medical"),
+    (("意外險", "意外傷害", "意外"), "accident"),
+    (("長照", "長期照顧", "失能"), "ltc"),
+)
+_PRODUCT_ASK_RE = re.compile(r"(有|查|看|找|商品|險|嗎|呢)")
+
+
+def classify_product_followup(text: str, last_intent: Optional[str] = None,
+                              last_category: Optional[str] = None
+                              ) -> Optional[IntentResult]:
+    """商品追問/未收錄快篩；非此類回 None 交回一般閘門。
+
+    閒聊與天氣等無關句不攔截（即使剛看過商品卡）。
+    個人保障句（我的/我有…保障）不攔截。
+    """
+    t = (text or "").strip()
+    if not t or t in _CHITCHAT_EXACT or _CHITCHAT_RE.match(t):
+        return None
+    compact = t.replace(" ", "").replace("　", "")
+    possessive = ("我的" in t or "我有" in t) and any(
+        w in t for w in ("保障", "保單", "賠", "額度"))
+    if possessive:
+        return None
+    # 未收錄保險公司
+    for alias, full in _UNAVAILABLE_INSURERS.items():
+        if alias in t and _PRODUCT_ASK_RE.search(t):
+            return IntentResult(PRODUCT_UNAVAILABLE, detail=full)
+    # 未收錄類別
+    for alias, label in _UNAVAILABLE_CATEGORIES.items():
+        if alias in t and _PRODUCT_ASK_RE.search(t):
+            return IntentResult(PRODUCT_UNAVAILABLE, detail=label)
+    # 已收錄類別引導（有X嗎/可以查X嗎/查X商品）
+    guides = [code for kws, code in _GUIDE_CATEGORIES
+              if any(k in t for k in kws)]
+    if guides and (last_intent == PRODUCT_MENU
+                   or re.search(r"(有|查|看|找).{0,8}(嗎|呢|商品|險)", t)
+                   or compact.startswith(("查", "看", "找"))):
+        return IntentResult(PRODUCT_MORE, detail="guide:" + ",".join(guides))
+    # 上一輪商品卡 + 短句追問
+    if last_intent == PRODUCT_MENU and len(compact) <= 20 and any(
+            k in compact for k in _MORE_KEYWORDS):
+        return IntentResult(PRODUCT_MORE, detail=last_category or "")
+    # 無狀態但明確問其他商品（完整句）
+    if any(k in compact for k in ("其他款商品", "其他商品", "更多商品",
+                                   "全部商品", "還有哪些商品", "還有其他商品")):
+        return IntentResult(PRODUCT_MORE, detail=last_category or "")
+    return None
+
+
+def classify_by_rules(text: str, last_intent: Optional[str] = None,
+                      last_category: Optional[str] = None) -> IntentResult:
     t = (text or "").strip()
     if not t:
         return IntentResult(CHITCHAT, reply=chitchat_reply(t))
@@ -79,6 +154,9 @@ def classify_by_rules(text: str) -> IntentResult:
         return IntentResult(CHITCHAT, reply=chitchat_reply(t))
     if _ADVISOR_RE.search(t):
         return IntentResult(HUMAN_ADVISOR)
+    product = classify_product_followup(t, last_intent, last_category)
+    if product:
+        return product
     if personal_query.classify_personal_query(t):
         return IntentResult(POLICY_COVERAGE)
     if _TERMS_RE.search(t):
@@ -89,13 +167,15 @@ def classify_by_rules(text: str) -> IntentResult:
 
 
 def classify_intent(text: str,
-                    llm_classifier: Optional[Callable] = None) -> IntentResult:
+                    llm_classifier: Optional[Callable] = None,
+                    last_intent: Optional[str] = None,
+                    last_category: Optional[str] = None) -> IntentResult:
     """規則先行；只有 UNCLEAR（模糊保險）才呼叫 LLM 精煉分類。
 
     LLM 回傳 dict {intent, confidence, reply} 或 IntentResult；
     例外/格式錯誤/信心<0.7 → 退回規則結果（UNCLEAR 跳卡）。
     """
-    rule = classify_by_rules(text)
+    rule = classify_by_rules(text, last_intent, last_category)
     if rule.intent != UNCLEAR_INSURANCE or llm_classifier is None:
         return rule
     try:
@@ -122,4 +202,6 @@ def classify_intent(text: str,
         reply = chitchat_reply(text)
     if intent == OUT_OF_SCOPE and not reply:
         reply = OUT_OF_SCOPE_TEXT
-    return IntentResult(intent, conf, reply=reply[:500], source="llm")
+    return IntentResult(intent, conf, reply=reply[:500], source="llm",
+                        detail=str(raw.get("detail", "") or "")
+                        if isinstance(raw, dict) else "")

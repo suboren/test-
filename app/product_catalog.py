@@ -129,9 +129,11 @@ def parse_product_command(text: str) -> Optional[dict]:
     t = text.strip()
     compact = t.replace(" ", "").replace("　", "")
 
-    if compact in ("商品查詢", "查找保險商品", "查商品", "保險商品", "商品特色", "找商品",
-                   "還有其他款商品", "其他款商品", "其他商品", "更多商品", "全部商品"):
+    if compact in ("商品查詢", "查找保險商品", "查商品", "保險商品", "商品特色", "找商品"):
         return {"kind": "categories"}
+    if compact in ("還有其他款商品", "其他款商品", "其他商品", "更多商品",
+                   "全部商品", "還有哪些商品", "還有其他商品"):
+        return {"kind": "more"}
     if compact in ("商品比較", "比較商品", "比較"):
         return {"kind": "categories", "mode": "compare"}
 
@@ -184,6 +186,7 @@ def _button(label: str, data: str, display: str, primary: bool = False) -> dict:
         "type": "button",
         "style": "primary" if primary else "secondary",
         "height": "sm",
+        "adjustMode": "shrink-to-fit",
         "action": {"type": "postback", "label": label[:40], "data": data,
                    "displayText": display[:300]},
     }
@@ -230,8 +233,10 @@ def build_category_card(mode: str = "browse") -> FlexMessage:
         title = "🔍 查找保險商品"
         subtitle = (f"共 {len(approved)} 款可查（國泰+富邦），選類別瀏覽，"
                     "或打字「查商品 真吉富」「查商品 意萬平安」")
-    bubble = _bubble(title, subtitle, body,
-                     [_text(DISCLAIMER, size="xxs", color="#888888")])
+    footer = [_button("沒有看到想找的商品？", "action=product_more",
+                      "還有其他款商品"),
+              _text(DISCLAIMER, size="xxs", color="#888888")]
+    bubble = _bubble(title, subtitle, body, footer)
     return FlexMessage(alt_text=title, contents=FlexContainer.from_dict(bubble))
 
 
@@ -413,12 +418,87 @@ def approved_products_text(items) -> str:
     return "\n".join(lines)
 
 
+def catalog_counts() -> Dict[str, int]:
+    approved = product_pipeline.load_approved_products()
+    return {code: sum(1 for p in approved if approved_category_of(p) == code)
+            for code in APPROVED_CATEGORIES}
+
+
+def catalog_summary_text() -> str:
+    counts = catalog_counts()
+    parts = [f"{info['label']} {counts[code]} 款"
+             for code, info in APPROVED_CATEGORIES.items()]
+    return "、".join(parts) + f"，共 {sum(counts.values())} 款"
+
+
+def build_product_more_card(category: Optional[str] = None,
+                            unavailable: str = "",
+                            guide_categories: Optional[List[str]] = None
+                            ) -> FlexMessage:
+    """PRODUCT_MORE / PRODUCT_UNAVAILABLE 回覆卡（真實 312 款款數）。"""
+    counts = catalog_counts()
+    total = sum(counts.values())
+    body: List[dict] = []
+    if unavailable:
+        if unavailable == "新光人壽":
+            body.append(_text(
+                "商品查詢資料庫目前以國泰、富邦共 "
+                f"{total} 款為主；新光只有 1 款精選手術條款可問，"
+                "還沒有整批新光商品清單喔 🙏", size="sm"))
+        else:
+            body.append(_text(
+                f"目前還沒有收錄「{unavailable}」的商品資料喔 🙏", size="sm"))
+    guides = [c for c in (guide_categories or []) if c in APPROVED_CATEGORIES]
+    if guides:
+        for code in guides:
+            info = APPROVED_CATEGORIES[code]
+            note = "（重大傷病在醫療類裡）" if code == "medical" else ""
+            body.append(_text(
+                f"有喔！「{info['label']}」已收錄 {counts[code]} 款{note}，"
+                "點下方按鈕就能看。", size="sm"))
+    if category in APPROVED_CATEGORIES and not guides:
+        info = APPROVED_CATEGORIES[category]
+        body.append(_text(
+            f"目前「{info['label']}」類別已收錄 {counts[category]} 款"
+            "（國泰、富邦）；全部類別如下：", size="sm"))
+    elif not unavailable and not guides:
+        body.append(_text(
+            f"目前資料庫已收錄 {total} 款商品（國泰、富邦），分 8 個類別：",
+            size="sm"))
+    for code, info in APPROVED_CATEGORIES.items():
+        body.append(_text(f"{info['icon']} {info['label']}：{counts[code]} 款",
+                          size="sm"))
+    body.append(_text(
+        "直接打字「查商品 關鍵字」也能找，例如「查商品 真吉富」。"
+        "精選完整比較目前有 7 款（醫療/手術/癌症/美金儲蓄）。",
+        size="xs", color="#555555"))
+    footer: List[dict] = []
+    for code in guides:
+        footer.append(_button(
+            f"查看{APPROVED_CATEGORIES[code]['label']}商品",
+            urlencode({"action": "product_category", "cat": code}),
+            f"查看{APPROVED_CATEGORIES[code]['label']}商品", primary=True))
+    footer.append(_button("👨‍💼 找顧問幫我查", "action=contact_advisor",
+                          "找顧問", primary=not guides))
+    footer.append(_button("🔍 回到商品選單", "action=product_categories",
+                          "商品查詢"))
+    title = "🔍 還有哪些商品" if not unavailable else "🔍 商品收錄說明"
+    bubble = _bubble(title, f"已收錄 {total} 款（國泰+富邦）", body, footer)
+    return FlexMessage(alt_text=title, contents=FlexContainer.from_dict(bubble))
+
+
 def messages_for_command(cmd: dict) -> List:
     kind = cmd.get("kind")
     if kind == "approved":
         return [TextMessage(text=approved_products_text(cmd.get("items") or []))]
     if kind == "categories":
         return [build_category_card(cmd.get("mode", "browse"))]
+    if kind == "more":
+        return [build_product_more_card(
+            category=cmd.get("category"),
+            guide_categories=cmd.get("guide_categories"))]
+    if kind == "unavailable":
+        return [build_product_more_card(unavailable=cmd.get("unavailable", ""))]
     if kind == "list":
         return [build_product_list_card(cmd.get("category"), cmd.get("insurer"))]
     if kind == "detail":

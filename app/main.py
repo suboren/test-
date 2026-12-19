@@ -1084,15 +1084,38 @@ _pending_clarify: Dict[str, tuple] = {}
 _pending_clarify_lock = threading.Lock()
 # 防連續彈卡冷卻：剛彈過意圖卡、好友沒點又傳訊息，不重彈同卡
 _last_clarify_card_at: Dict[str, float] = {}
+# 上一輪商品卡片狀態（PRODUCT_MENU + 類別），5 分鐘有效，供追問快篩
+PRODUCT_CONTEXT_TTL_SECONDS = 5 * 60
+_last_product_context: Dict[str, tuple] = {}
+_last_product_context_lock = threading.Lock()
 
 
-def _llm_classify_intent(text: str):
-    """模糊保險訊息才呼叫 Gemini 六分類；逾時/未設定回 None 退回規則。"""
+def _set_product_context(user_key: str, category: str = "") -> None:
+    with _last_product_context_lock:
+        _last_product_context[user_key] = (
+            intent_gate.PRODUCT_MENU, category or "",
+            time.time() + PRODUCT_CONTEXT_TTL_SECONDS)
+
+
+def _get_product_context(user_key: str) -> tuple:
+    """回 (last_intent, category)；過期回 (None, "") 並清除。"""
+    with _last_product_context_lock:
+        hit = _last_product_context.get(user_key)
+        if not hit or hit[2] <= time.time():
+            _last_product_context.pop(user_key, None)
+            return None, ""
+        return hit[0], hit[1]
+
+
+def _llm_classify_intent(text: str, last_intent: str = "NONE"):
+    """模糊保險訊息才呼叫 Gemini 分類；逾時/未設定回 None 退回規則。"""
     if not config.gemini_configured():
         return None
     from app.insurance_ai import classify_intent_llm
     with ThreadPoolExecutor(max_workers=1) as pool:
-        return pool.submit(classify_intent_llm, text).result(timeout=4)
+        return pool.submit(
+            classify_intent_llm, text, last_intent,
+            product_catalog.catalog_summary_text()).result(timeout=4)
 
 _TERMS_VOCAB_RE = re.compile(
     r"(等待期|等待期間|給付|賠付|上限|除外|不賠|解約|宣告利率|增值|續保|"
@@ -1195,8 +1218,24 @@ def _handle_free_text_intent(api: MessagingApi, event, user_key: str,
     順序：個人保障關鍵字直答 > 明確條款問題（放行）> 理賠試算（放行）
     > 無法判斷先確認意圖，不跳條款商品選單、不亂猜。
     """
-    if preclaim.is_trigger(user_text) or "旅平" in user_text:
+    if preclaim.is_trigger(user_text):
         return False
+    last_intent, last_category = _get_product_context(user_key)
+    product_result = intent_gate.classify_product_followup(
+        user_text, last_intent, last_category)
+    if product_result:
+        _set_product_context(user_key, last_category)
+        if product_result.intent == intent_gate.PRODUCT_UNAVAILABLE:
+            card = product_catalog.build_product_more_card(
+                unavailable=product_result.detail)
+        else:
+            guides = ([c for c in product_result.detail[6:].split(",") if c]
+                      if product_result.detail.startswith("guide:") else [])
+            card = product_catalog.build_product_more_card(
+                category=last_category or None,
+                guide_categories=guides or None)
+        _send(api, event, attach_quick_reply([card]))
+        return True
     query = personal_query.classify_personal_query(user_text)
     explicit_terms = _is_explicit_terms_question(user_key, user_text)
     possessive = ("我的" in user_text or "我有" in user_text
@@ -1213,7 +1252,10 @@ def _handle_free_text_intent(api: MessagingApi, event, user_key: str,
         return False  # 理賠試算交給理賠協助依實際額度回答
     # 六分類閘門：閒聊/超出範圍單則友善文字跳過選單；只有模糊保險跳卡。
     # 已鎖定商品時無關判定放寬（可能是條款追問），交給條款流程。
-    result = intent_gate.classify_intent(user_text, _llm_classify_intent)
+    result = intent_gate.classify_intent(
+        user_text,
+        lambda t: _llm_classify_intent(t, last_intent or "NONE"),
+        last_intent=last_intent, last_category=last_category)
     if result.intent == intent_gate.CHITCHAT:
         _send(api, event, [TextMessage(
             text=result.reply or intent_gate.chitchat_reply(user_text))])
@@ -1223,6 +1265,15 @@ def _handle_free_text_intent(api: MessagingApi, event, user_key: str,
             return False
         _send(api, event, [TextMessage(
             text=result.reply or intent_gate.OUT_OF_SCOPE_TEXT)])
+        return True
+    if result.intent in (intent_gate.PRODUCT_MORE,
+                         intent_gate.PRODUCT_UNAVAILABLE):
+        _set_product_context(user_key, last_category)
+        card = product_catalog.build_product_more_card(
+            category=last_category or None,
+            unavailable=(result.detail if result.intent
+                         == intent_gate.PRODUCT_UNAVAILABLE else ""))
+        _send(api, event, attach_quick_reply([card]))
         return True
     if result.intent == intent_gate.HUMAN_ADVISOR:
         _pop_pending_clarify(user_key)
@@ -1404,6 +1455,8 @@ def _clear_user_state(user_key: str) -> None:
     family_policies.sessions.clear(user_key)
     claim_pack.sessions.clear(user_key)
     plain_reply.details.clear_user(user_key)
+    with _last_product_context_lock:
+        _last_product_context.pop(user_key, None)
 
 
 def _start_planning(api: MessagingApi, event, user_key: str) -> None:
@@ -1694,6 +1747,7 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
 
     product_cmd = product_catalog.parse_product_command(user_text)
     if product_cmd is not None:
+        _set_product_context(user_key, product_cmd.get("category") or "")
         if product_cmd.get("kind") == "compare":
             _save_detail(user_key, "product_compare", "商品比較",
                          detail=product_catalog.comparison_detail_text(
@@ -2007,12 +2061,24 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
         return
 
     if action == "product_categories":
+        _set_product_context(user_key)
         _send(api, event, attach_quick_reply([product_catalog.build_category_card()]))
         return
 
-    if action == "product_category":
+    if action == "product_more":
+        _last, last_category = _get_product_context(user_key)
+        category = params.get("cat", [""])[0] or last_category
+        _set_product_context(user_key, category)
         _send(api, event, attach_quick_reply(
-            [product_catalog.build_product_list_card(params.get("cat", [""])[0])]))
+            [product_catalog.build_product_more_card(
+                category=category or None)]))
+        return
+
+    if action == "product_category":
+        category = params.get("cat", [""])[0]
+        _set_product_context(user_key, category)
+        _send(api, event, attach_quick_reply(
+            [product_catalog.build_product_list_card(category)]))
         return
 
     if action == "product_approved":
@@ -2023,6 +2089,8 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
         except (ValueError, IndexError):
             item = None
         if item:
+            _set_product_context(
+                user_key, product_catalog.approved_category_of(item))
             _send(api, event, attach_quick_reply(
                 [TextMessage(text=product_catalog.approved_products_text([item]))]))
         else:
@@ -2032,6 +2100,7 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
     if action == "product_detail":
         product = product_catalog.get_product(params.get("id", [""])[0])
         if product:
+            _set_product_context(user_key, product.get("category", ""))
             _send(api, event, attach_quick_reply(
                 [product_catalog.build_product_detail_card(product)]))
         else:
@@ -2040,6 +2109,7 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
 
     if action == "product_compare":
         category = params.get("cat", [""])[0]
+        _set_product_context(user_key, category)
         if category in product_catalog.CATEGORIES:
             _save_detail(user_key, "product_compare", "商品比較",
                          detail=product_catalog.comparison_detail_text(category))

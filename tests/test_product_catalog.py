@@ -221,4 +221,4 @@ def test_category_card_shows_all_approved_products():
     # 類別清單是已上架商品，不是只有精選 7 款
     lst = " ".join(_flex_text(pc.build_product_list_card("cancer").to_dict(), []))
     assert "共 26 款" in lst
-    assert pc.parse_product_command("還有其他款商品") == {"kind": "categories"}
+    assert pc.parse_product_command("還有其他款商品") == {"kind": "more"}

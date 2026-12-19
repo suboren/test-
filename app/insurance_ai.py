@@ -101,24 +101,30 @@ INTENT_CLASSIFIER_PROMPT = """你是保險客服 LINE Bot 的意圖分類器。�
 - CHITCHAT：打招呼、道謝、情緒抒發（例如「我很開心」、「哈哈」、「早安」）、簡短附和。
 - OUT_OF_SCOPE：與保險完全無關的提問或指令（例如天氣、美食、寫程式、新聞）。
 - UNCLEAR_INSURANCE：明確在談論保險、保障、理賠、保費或查詢需求，但資訊不足，無法分辨是要查個人保障還是商品條款。
+- PRODUCT_MORE：追問還有其他/更多/別家商品，或剛瀏覽商品卡片後省略主詞的追問（還有嗎、別家呢、只有這些嗎）。
+- PRODUCT_UNAVAILABLE：詢問特定保險公司或類別商品，但資料庫尚未收錄（如南山、凱基、旅平險）。
 
 重要防呆原則：
 1. 不要預設把未知訊息丟進 UNCLEAR_INSURANCE。
-2. 只要訊息與保險無關，一律歸類為 CHITCHAT 或 OUT_OF_SCOPE。
+2. 只要訊息與保險無關且不是上一輪保險卡片的追問，一律歸類為 CHITCHAT 或 OUT_OF_SCOPE。
+3. 「系統沒有該資料」不等於「與保險無關」：問還有沒有其他商品一律 PRODUCT_MORE 或 PRODUCT_UNAVAILABLE，不可 OUT_OF_SCOPE。
 
 輸出格式：
 {"intent": "標籤名稱", "confidence": 0.0到1.0之間的數值, "reply": "若為 CHITCHAT 或 OUT_OF_SCOPE 時直接回傳的簡短繁中回覆，否則為空字串"}"""
 
 
-def classify_intent_llm(text: str) -> dict:
-    """Gemini 六分類（僅模糊保險訊息呼叫）；失敗拋例外由閘門退回規則。"""
+def classify_intent_llm(text: str, last_intent: str = "NONE",
+                        available_catalog: str = "") -> dict:
+    """Gemini 意圖分類（僅模糊保險訊息呼叫）；失敗拋例外由閘門退回規則。"""
     import json as _json
 
     response = generate_content(
         contents=[types.Content(role="user", parts=[
             types.Part.from_text(text=(text or "")[:500])])],
         config=types.GenerateContentConfig(
-            system_instruction=INTENT_CLASSIFIER_PROMPT,
+            system_instruction=INTENT_CLASSIFIER_PROMPT + (
+                f"\n\n額外輸入資訊：\n- last_intent：{last_intent or 'NONE'}"
+                f"\n- available_catalog：{available_catalog or '（未提供）'}"),
             temperature=0.0,
             response_mime_type="application/json",
         ),
