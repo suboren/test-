@@ -1,0 +1,3974 @@
+[
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽外幣計價真吉富變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": "UOV",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽外幣計價真吉富變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13704/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%A4%96%E5%B9%A3%E8%A8%88%E5%83%B9%E7%9C%9F%E5%90%89%E5%AF%8C%E8%AE%8A%E9%A1%8D%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽真吉富變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": "UOU",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽真吉富變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13703/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%9C%9F%E5%90%89%E5%AF%8C%E8%AE%8A%E9%A1%8D%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽外幣計價真鑫富變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": "UOT",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽外幣計價真鑫富變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13702/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%A4%96%E5%B9%A3%E8%A8%88%E5%83%B9%E7%9C%9F%E9%91%AB%E5%AF%8C%E8%AE%8A%E9%A1%8D%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽真鑫富變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": "UOS",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽真鑫富變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13701/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%9C%9F%E9%91%AB%E5%AF%8C%E8%AE%8A%E9%A1%8D%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美富紅盛外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "FPI",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美富紅盛外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13647/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%AF%8C%E7%B4%85%E7%9B%9B%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽永裕一生外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FBY",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽永裕一生外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13457/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%B0%B8%E8%A3%95%E4%B8%80%E7%94%9F%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽紅運心傳外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "FPG",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽紅運心傳外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13456/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%B4%85%E9%81%8B%E5%BF%83%E5%82%B3%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽真馨守護防癌終身健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "CIB",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽真馨守護防癌終身健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13405/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%9C%9F%E9%A6%A8%E5%AE%88%E8%AD%B7%E9%98%B2%E7%99%8C%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽豪愛守護防癌終身健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "CIA",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽豪愛守護防癌終身健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13404/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E8%B1%AA%E6%84%9B%E5%AE%88%E8%AD%B7%E9%98%B2%E7%99%8C%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美裕富足外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FBV",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美裕富足外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13403/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E8%A3%95%E5%AF%8C%E8%B6%B3%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鴻運穩傳外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "FPE",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽鴻運穩傳外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13402/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%B4%BB%E9%81%8B%E7%A9%A9%E5%82%B3%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽溢卡呵護重大傷病保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "傳統型",
+  "product_code": "SDP",
+  "benefit_tags": [
+   "重大傷病"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽溢卡呵護重大傷病保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13400/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%BA%A2%E5%8D%A1%E5%91%B5%E8%AD%B7%E9%87%8D%E5%A4%A7%E5%82%B7%E7%97%85%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽永富紅運外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "FPF",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽永富紅運外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13307/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%B0%B8%E5%AF%8C%E7%B4%85%E9%81%8B%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽愛鑫安防癌終身健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "CWR4",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽愛鑫安防癌終身健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13306/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%84%9B%E9%91%AB%E5%AE%89%E9%98%B2%E7%99%8C%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽平安相守意外傷害失能保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "ACCIDENT",
+  "product_style": "傳統型",
+  "product_code": "ADN",
+  "benefit_tags": [
+   "意外傷害"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽平安相守意外傷害失能保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13146/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%B9%B3%E5%AE%89%E7%9B%B8%E5%AE%88%E6%84%8F%E5%A4%96%E5%82%B7%E5%AE%B3%E5%A4%B1%E8%83%BD%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽安心在家一年期住院醫療健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "HJL",
+  "benefit_tags": [
+   "實支實付"
+  ],
+  "feature_flags": [
+   "一年期"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "富邦人壽安心在家一年期住院醫療健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13112/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AE%89%E5%BF%83%E5%9C%A8%E5%AE%B6%E4%B8%80%E5%B9%B4%E6%9C%9F%E4%BD%8F%E9%99%A2%E9%86%AB%E7%99%82%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽益心享盈終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "XDY",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽益心享盈終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13057/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%9B%8A%E5%BF%83%E4%BA%AB%E7%9B%88%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽分齡守護重大疾病暨特定傷病健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "XDZ",
+  "benefit_tags": [
+   "重大疾病"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽分齡守護重大疾病暨特定傷病健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13056/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%88%86%E9%BD%A1%E5%AE%88%E8%AD%B7%E9%87%8D%E5%A4%A7%E7%96%BE%E7%97%85%E6%9A%A8%E7%89%B9%E5%AE%9A%E5%82%B7%E7%97%85%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鑫享人生變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VCFT",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽鑫享人生變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13302/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%91%AB%E4%BA%AB%E4%BA%BA%E7%94%9F%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鑫享人生變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": "UOQ",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽鑫享人生變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13301/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%91%AB%E4%BA%AB%E4%BA%BA%E7%94%9F%E8%AE%8A%E9%A1%8D%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽恆美富足外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "FPB",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽恆美富足外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12610/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%81%86%E7%BE%8E%E5%AF%8C%E8%B6%B3%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽順馨久久長期照顧定期健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "LTT",
+  "benefit_tags": [
+   "長期照顧"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽順馨久久長期照顧定期健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12802/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%A0%86%E9%A6%A8%E4%B9%85%E4%B9%85%E9%95%B7%E6%9C%9F%E7%85%A7%E9%A1%A7%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽詠馨久久長期照顧終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "LTS",
+  "benefit_tags": [
+   "長期照顧",
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽詠馨久久長期照顧終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12751/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E8%A9%A0%E9%A6%A8%E4%B9%85%E4%B9%85%E9%95%B7%E6%9C%9F%E7%85%A7%E9%A1%A7%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽和馨久久長期照顧終身健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "LTU",
+  "benefit_tags": [
+   "長期照顧"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽和馨久久長期照顧終身健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12521/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%92%8C%E9%A6%A8%E4%B9%85%E4%B9%85%E9%95%B7%E6%9C%9F%E7%85%A7%E9%A1%A7%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽連馨久久長期照顧終身健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "LTQ",
+  "benefit_tags": [
+   "長期照顧"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽連馨久久長期照顧終身健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12761/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%80%A3%E9%A6%A8%E4%B9%85%E4%B9%85%E9%95%B7%E6%9C%9F%E7%85%A7%E9%A1%A7%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽尊榮傳世外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "FPC",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽尊榮傳世外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12604/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%B0%8A%E6%A6%AE%E5%82%B3%E4%B8%96%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽雙盈人生外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PFT",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽雙盈人生外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13140/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%9B%99%E7%9B%88%E4%BA%BA%E7%94%9F%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美富紅盈外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PFJ",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美富紅盈外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12723/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%AF%8C%E7%B4%85%E7%9B%88%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽實在滿溢住院醫療終身健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "HAC1/HAC2/HAC3/HAD1/HAD2/HAD3",
+  "benefit_tags": [
+   "實支實付"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "富邦人壽實在滿溢住院醫療終身健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12603/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AF%A6%E5%9C%A8%E6%BB%BF%E6%BA%A2%E4%BD%8F%E9%99%A2%E9%86%AB%E7%99%82%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鍾心御守重大傷病健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "SDO",
+  "benefit_tags": [
+   "重大傷病"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽鍾心御守重大傷病健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12782/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%8D%BE%E5%BF%83%E5%BE%A1%E5%AE%88%E9%87%8D%E5%A4%A7%E5%82%B7%E7%97%85%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽豪愛無憂防癌定期健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "CLZ",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽豪愛無憂防癌定期健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12757/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E8%B1%AA%E6%84%9B%E7%84%A1%E6%86%82%E9%98%B2%E7%99%8C%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鑫安e生即期年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "傳統型",
+  "product_code": "EBA",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽鑫安e生即期年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12785/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%91%AB%E5%AE%89%20e%20%E7%94%9F%E5%8D%B3%E6%9C%9F%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽銀向健康防癌定期健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "CLY",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽銀向健康防癌定期健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12781/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%8A%80%E5%90%91%E5%81%A5%E5%BA%B7%E9%98%B2%E7%99%8C%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美盈鴻旺外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FBX",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美盈鴻旺外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12735/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E7%9B%88%E9%B4%BB%E6%97%BA%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美優外幣重大疾病終身健康保險附約(甲型)",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "FDF",
+  "benefit_tags": [
+   "重大疾病"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美優外幣重大疾病終身健康保險附約(甲型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12714/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%84%AA%E5%A4%96%E5%B9%A3%E9%87%8D%E5%A4%A7%E7%96%BE%E7%97%85%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84%28%E7%94%B2%E5%9E%8B%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美好順心外幣重大傷病終身健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "FDE",
+  "benefit_tags": [
+   "重大傷病"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美好順心外幣重大傷病終身健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12721/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%A5%BD%E9%A0%86%E5%BF%83%E5%A4%96%E5%B9%A3%E9%87%8D%E5%A4%A7%E5%82%B7%E7%97%85%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽安鑫護意外傷害住院醫療保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "ADM",
+  "benefit_tags": [
+   "實支實付",
+   "意外傷害"
+  ],
+  "feature_flags": [],
+  "payment_mode": "實支實付",
+  "scope_summary": "富邦人壽安鑫護意外傷害住院醫療保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12587/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AE%89%E9%91%AB%E8%AD%B7%E6%84%8F%E5%A4%96%E5%82%B7%E5%AE%B3%E4%BD%8F%E9%99%A2%E9%86%AB%E7%99%82%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽真馨相守防癌定期健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "CLX",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽真馨相守防癌定期健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12694/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%9C%9F%E9%A6%A8%E7%9B%B8%E5%AE%88%E9%98%B2%E7%99%8C%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽金盈美滿外幣增額終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "FCF",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽金盈美滿外幣增額終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12778/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%87%91%E7%9B%88%E7%BE%8E%E6%BB%BF%E5%A4%96%E5%B9%A3%E5%A2%9E%E9%A1%8D%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽富美鴻旺外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FBU",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽富美鴻旺外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12596/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AF%8C%E7%BE%8E%E9%B4%BB%E6%97%BA%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽傳富美滿外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FBQ",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽傳富美滿外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/1598/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%82%B3%E5%AF%8C%E7%BE%8E%E6%BB%BF%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美利大富外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FBT",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美利大富外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/1597/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%88%A9%E5%A4%A7%E5%AF%8C%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽富裕長紅增額分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PAO",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽富裕長紅增額分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12598/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AF%8C%E8%A3%95%E9%95%B7%E7%B4%85%E5%A2%9E%E9%A1%8D%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽金卡順心重大傷病保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "傳統型",
+  "product_code": "SDN",
+  "benefit_tags": [
+   "重大傷病"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽金卡順心重大傷病保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12772/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%87%91%E5%8D%A1%E9%A0%86%E5%BF%83%E9%87%8D%E5%A4%A7%E5%82%B7%E7%97%85%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美滿長紅外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PFU",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美滿長紅外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12734/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E6%BB%BF%E9%95%B7%E7%B4%85%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽e鑫享退利率變動型即期年金保險(乙型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "利率變動型",
+  "product_code": "ESD",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽e鑫享退利率變動型即期年金保險(乙型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12470/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BDe%E9%91%AB%E4%BA%AB%E9%80%80%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%8D%B3%E6%9C%9F%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA%28%E4%B9%99%E5%9E%8B%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽骨力勇意外骨折傷害保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "ACCIDENT",
+  "product_style": "傳統型",
+  "product_code": "ADH",
+  "benefit_tags": [
+   "意外傷害"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽骨力勇意外骨折傷害保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12804/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%AA%A8%E5%8A%9B%E5%8B%87%E6%84%8F%E5%A4%96%E9%AA%A8%E6%8A%98%E5%82%B7%E5%AE%B3%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽精準保護防癌定期健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "CLW",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽精準保護防癌定期健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12696/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%B2%BE%E6%BA%96%E4%BF%9D%E8%AD%B7%E9%98%B2%E7%99%8C%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽樂鑫安長期照顧終身健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "LTV",
+  "benefit_tags": [
+   "長期照顧"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽樂鑫安長期照顧終身健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12666/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%A8%82%E9%91%AB%E5%AE%89%E9%95%B7%E6%9C%9F%E7%85%A7%E9%A1%A7%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鑫安實在住院醫療終身健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "HSZ",
+  "benefit_tags": [
+   "實支實付"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "富邦人壽鑫安實在住院醫療終身健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12786/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%91%AB%E5%AE%89%E5%AF%A6%E5%9C%A8%E4%BD%8F%E9%99%A2%E9%86%AB%E7%99%82%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽尊榮紅富外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PFP",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽尊榮紅富外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12605/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%B0%8A%E6%A6%AE%E7%B4%85%E5%AF%8C%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽富美鴻運外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FBS",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽富美鴻運外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12597/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AF%8C%E7%BE%8E%E9%B4%BB%E9%81%8B%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽(國際)富美環球利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "OIB",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽(國際)富美環球利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12464/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%28%E5%9C%8B%E9%9A%9B%29%E5%AF%8C%E7%BE%8E%E7%92%B0%E7%90%83%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽金富裕變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VCET",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽金富裕變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13300/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%87%91%E5%AF%8C%E8%A3%95%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽金富裕變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": "UOP",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽金富裕變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13299/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%87%91%E5%AF%8C%E8%A3%95%E8%AE%8A%E9%A1%8D%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美好利外幣利率變動型增額終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FBP",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美好利外幣利率變動型增額終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12718/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%A5%BD%E5%88%A9%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%A2%9E%E9%A1%8D%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽醫保安心重大傷病終身健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "SDG",
+  "benefit_tags": [
+   "重大傷病"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽醫保安心重大傷病終身健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12763/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%86%AB%E4%BF%9D%E5%AE%89%E5%BF%83%E9%87%8D%E5%A4%A7%E5%82%B7%E7%97%85%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽溢起防癌終身健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "PCC5",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽溢起防癌終身健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13390/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%BA%A2%E8%B5%B7%E9%98%B2%E7%99%8C%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽溢卡安心重大傷病一年定期健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "SDL",
+  "benefit_tags": [
+   "重大傷病"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽溢卡安心重大傷病一年定期健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12675/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%BA%A2%E5%8D%A1%E5%AE%89%E5%BF%83%E9%87%8D%E5%A4%A7%E5%82%B7%E7%97%85%E4%B8%80%E5%B9%B4%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽醫靠安心重大傷病定期健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "SDKA/SDKB",
+  "benefit_tags": [
+   "重大傷病"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽醫靠安心重大傷病定期健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12765/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%86%AB%E9%9D%A0%E5%AE%89%E5%BF%83%E9%87%8D%E5%A4%A7%E5%82%B7%E7%97%85%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美好安心外幣重大傷病保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "傳統型",
+  "product_code": "FDC",
+  "benefit_tags": [
+   "重大傷病"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美好安心外幣重大傷病保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12719/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%A5%BD%E5%AE%89%E5%BF%83%E5%A4%96%E5%B9%A3%E9%87%8D%E5%A4%A7%E5%82%B7%E7%97%85%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽優卡安心重大傷病健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "SDJ",
+  "benefit_tags": [
+   "重大傷病"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽優卡安心重大傷病健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12502/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%84%AA%E5%8D%A1%E5%AE%89%E5%BF%83%E9%87%8D%E5%A4%A7%E5%82%B7%E7%97%85%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽日日心安一年期住院醫療健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "HJK",
+  "benefit_tags": [
+   "實支實付"
+  ],
+  "feature_flags": [
+   "一年期"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "富邦人壽日日心安一年期住院醫療健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13389/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%97%A5%E6%97%A5%E5%BF%83%E5%AE%89%E4%B8%80%E5%B9%B4%E6%9C%9F%E4%BD%8F%E9%99%A2%E9%86%AB%E7%99%82%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽金卡安心重大傷病保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "傳統型",
+  "product_code": "SDH",
+  "benefit_tags": [
+   "重大傷病"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽金卡安心重大傷病保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12771/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%87%91%E5%8D%A1%E5%AE%89%E5%BF%83%E9%87%8D%E5%A4%A7%E5%82%B7%E7%97%85%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽順鑫外幣利率變動型即期年金保險(乙型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "利率變動型",
+  "product_code": "SBD1/SBD2/SBD3",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽順鑫外幣利率變動型即期年金保險(乙型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12800/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%A0%86%E9%91%AB%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%8D%B3%E6%9C%9F%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA%28%E4%B9%99%E5%9E%8B%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鑫享外幣利率變動型即期年金保險(乙型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "利率變動型",
+  "product_code": "SBC1/SBC2/SBC3",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽鑫享外幣利率變動型即期年金保險(乙型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12784/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%91%AB%E4%BA%AB%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%8D%B3%E6%9C%9F%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA%28%E4%B9%99%E5%9E%8B%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽卡好康重大傷病終身健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "SDM",
+  "benefit_tags": [
+   "重大傷病"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽卡好康重大傷病終身健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12514/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%8D%A1%E5%A5%BD%E5%BA%B7%E9%87%8D%E5%A4%A7%E5%82%B7%E7%97%85%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽意外無憂傷害保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ACCIDENT",
+  "product_style": "傳統型",
+  "product_code": "NAG1/NAG2/NAG3",
+  "benefit_tags": [
+   "意外傷害"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽意外無憂傷害保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13162/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%84%8F%E5%A4%96%E7%84%A1%E6%86%82%E5%82%B7%E5%AE%B3%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽外幣計價真福利變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VCDF",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽外幣計價真福利變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13298/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%A4%96%E5%B9%A3%E8%A8%88%E5%83%B9%E7%9C%9F%E7%A6%8F%E5%88%A9%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽真福利變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VCDT",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽真福利變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13297/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%9C%9F%E7%A6%8F%E5%88%A9%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽卡好利重大傷病保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "傳統型",
+  "product_code": "SDF",
+  "benefit_tags": [
+   "重大傷病"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽卡好利重大傷病保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12513/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%8D%A1%E5%A5%BD%E5%88%A9%E9%87%8D%E5%A4%A7%E5%82%B7%E7%97%85%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽金給力防癌健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "CLV",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽金給力防癌健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/1594/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%87%91%E7%B5%A6%E5%8A%9B%E9%98%B2%E7%99%8C%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽全鑫一年期住院醫療健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "HSY1/HSY2",
+  "benefit_tags": [
+   "實支實付"
+  ],
+  "feature_flags": [
+   "一年期"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "富邦人壽全鑫一年期住院醫療健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12506/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%85%A8%E9%91%AB%E4%B8%80%E5%B9%B4%E6%9C%9F%E4%BD%8F%E9%99%A2%E9%86%AB%E7%99%82%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美利大運外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FBO",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美利大運外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12716/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%88%A9%E5%A4%A7%E9%81%8B%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鑫樂悠利率變動型即期年金保險(乙型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "利率變動型",
+  "product_code": "SBA",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽鑫樂悠利率變動型即期年金保險(乙型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12789/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%91%AB%E6%A8%82%E6%82%A0%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%8D%B3%E6%9C%9F%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA%28%E4%B9%99%E5%9E%8B%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽享美鑫外幣利率變動型即期年金保險(乙型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "利率變動型",
+  "product_code": "SAZ",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽享美鑫外幣利率變動型即期年金保險(乙型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12481/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E4%BA%AB%E7%BE%8E%E9%91%AB%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%8D%B3%E6%9C%9F%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA%28%E4%B9%99%E5%9E%8B%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽澳運傳富外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FBN",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽澳運傳富外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12678/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%BE%B3%E9%81%8B%E5%82%B3%E5%AF%8C%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽順順美利外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FBM",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽順順美利外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12801/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%A0%86%E9%A0%86%E7%BE%8E%E5%88%A9%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽愛實在一年期防癌醫療健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "HSW1/HSW2/HSW3",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "一年期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽愛實在一年期防癌醫療健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12613/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%84%9B%E5%AF%A6%E5%9C%A8%E4%B8%80%E5%B9%B4%E6%9C%9F%E9%98%B2%E7%99%8C%E9%86%AB%E7%99%82%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽富好鑽利率變動型增額終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "ICH",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽富好鑽利率變動型增額終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12594/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AF%8C%E5%A5%BD%E9%91%BD%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%A2%9E%E9%A1%8D%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽佳實在一年期住院醫療健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "HSV1/HSV2/HSV3",
+  "benefit_tags": [
+   "實支實付"
+  ],
+  "feature_flags": [
+   "一年期"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "富邦人壽佳實在一年期住院醫療健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12488/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E4%BD%B3%E5%AF%A6%E5%9C%A8%E4%B8%80%E5%B9%B4%E6%9C%9F%E4%BD%8F%E9%99%A2%E9%86%AB%E7%99%82%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽享安寶意外傷害暨兒童傷害失能保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "ACCIDENT",
+  "product_style": "傳統型",
+  "product_code": "ADG/TMR",
+  "benefit_tags": [
+   "意外傷害"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽享安寶意外傷害暨兒童傷害失能保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/1329/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E4%BA%AB%E5%AE%89%E5%AF%B6%E6%84%8F%E5%A4%96%E5%82%B7%E5%AE%B3%E6%9A%A8%E5%85%92%E7%AB%A5%E5%82%B7%E5%AE%B3%E5%A4%B1%E8%83%BD%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美利大心外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FAZ",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美利大心外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12715/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%88%A9%E5%A4%A7%E5%BF%83%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽網投e平安定期壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "ETF",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽網投e平安定期壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13387/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%B6%B2%E6%8A%95e%E5%B9%B3%E5%AE%89%E5%AE%9A%E6%9C%9F%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽樂溢定期壽險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "XTY",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽樂溢定期壽險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12665/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%A8%82%E6%BA%A2%E5%AE%9A%E6%9C%9F%E5%A3%BD%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽詠馨滿溢長期照顧終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "長期照顧",
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽詠馨滿溢長期照顧終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12752/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E8%A9%A0%E9%A6%A8%E6%BB%BF%E6%BA%A2%E9%95%B7%E6%9C%9F%E7%85%A7%E9%A1%A7%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽智富紅運外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PFK",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽智富紅運外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12659/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%99%BA%E5%AF%8C%E7%B4%85%E9%81%8B%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽日安心住院醫療定額健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "HKR5",
+  "benefit_tags": [
+   "實支實付"
+  ],
+  "feature_flags": [],
+  "payment_mode": "實支實付",
+  "scope_summary": "富邦人壽日安心住院醫療定額健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12655/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%97%A5%E5%AE%89%E5%BF%83%E4%BD%8F%E9%99%A2%E9%86%AB%E7%99%82%E5%AE%9A%E9%A1%8D%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽癌無憂防癌定期健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "CL70-CL75-CL80",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽癌無憂防癌定期健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12684/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%99%8C%E7%84%A1%E6%86%82%E9%98%B2%E7%99%8C%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽連馨滿溢長期照顧終身健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "長期照顧"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽連馨滿溢長期照顧終身健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12762/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%80%A3%E9%A6%A8%E6%BB%BF%E6%BA%A2%E9%95%B7%E6%9C%9F%E7%85%A7%E9%A1%A7%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽順馨滿溢長期照顧定期健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "長期照顧"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽順馨滿溢長期照顧定期健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12803/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%A0%86%E9%A6%A8%E6%BB%BF%E6%BA%A2%E9%95%B7%E6%9C%9F%E7%85%A7%E9%A1%A7%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鴻運久久分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PAI",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽鴻運久久分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12807/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%B4%BB%E9%81%8B%E4%B9%85%E4%B9%85%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽華富紅運分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PAH",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽華富紅運分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12745/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E8%8F%AF%E5%AF%8C%E7%B4%85%E9%81%8B%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽圓滿鑽利率變動型增額終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "ICB",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽圓滿鑽利率變動型增額終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12527/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%9C%93%E6%BB%BF%E9%91%BD%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%A2%9E%E9%A1%8D%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽富利傳家利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "IBZ",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽富利傳家利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12593/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AF%8C%E5%88%A9%E5%82%B3%E5%AE%B6%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽智富美家外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FAX",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽智富美家外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12660/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%99%BA%E5%AF%8C%E7%BE%8E%E5%AE%B6%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽紅運長樂增額分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PAF",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽紅運長樂增額分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12705/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%B4%85%E9%81%8B%E9%95%B7%E6%A8%82%E5%A2%9E%E9%A1%8D%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽紅富美好外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PFD",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽紅富美好外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12699/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%B4%85%E5%AF%8C%E7%BE%8E%E5%A5%BD%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美紅大吉外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PFH",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美紅大吉外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12736/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E7%B4%85%E5%A4%A7%E5%90%89%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽真心重大疾病暨特定傷病定期健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "SWZ",
+  "benefit_tags": [
+   "重大疾病"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽真心重大疾病暨特定傷病定期健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12690/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%9C%9F%E5%BF%83%E9%87%8D%E5%A4%A7%E7%96%BE%E7%97%85%E6%9A%A8%E7%89%B9%E5%AE%9A%E5%82%B7%E7%97%85%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽星美富足外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PFG",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽星美富足外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12658/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%98%9F%E7%BE%8E%E5%AF%8C%E8%B6%B3%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽溢起樂血利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "IBV",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽溢起樂血利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12677/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%BA%A2%E8%B5%B7%E6%A8%82%E8%A1%80%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽真豐利變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VCCT",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽真豐利變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13294/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%9C%9F%E8%B1%90%E5%88%A9%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽真吉利變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VCBT",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽真吉利變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13293/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%9C%9F%E5%90%89%E5%88%A9%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽真好利變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VCAT",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽真好利變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13292/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%9C%9F%E5%A5%BD%E5%88%A9%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鑫富一生變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": "UOJ",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽鑫富一生變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13291/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%91%AB%E5%AF%8C%E4%B8%80%E7%94%9F%E8%AE%8A%E9%A1%8D%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鑫富一生變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VBYT",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽鑫富一生變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13290/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%91%AB%E5%AF%8C%E4%B8%80%E7%94%9F%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽外幣計價鑫富一生變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": "UOK",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽外幣計價鑫富一生變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13289/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%A4%96%E5%B9%A3%E8%A8%88%E5%83%B9%E9%91%AB%E5%AF%8C%E4%B8%80%E7%94%9F%E8%AE%8A%E9%A1%8D%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽外幣計價鑫富一生變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VBYF",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽外幣計價鑫富一生變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13288/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%A4%96%E5%B9%A3%E8%A8%88%E5%83%B9%E9%91%AB%E5%AF%8C%E4%B8%80%E7%94%9F%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽外幣計價真豐利變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VCCF",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽外幣計價真豐利變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13285/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%A4%96%E5%B9%A3%E8%A8%88%E5%83%B9%E7%9C%9F%E8%B1%90%E5%88%A9%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽外幣計價真吉利變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VCBF",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽外幣計價真吉利變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13284/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%A4%96%E5%B9%A3%E8%A8%88%E5%83%B9%E7%9C%9F%E5%90%89%E5%88%A9%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鑫鑽一生變額年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VBWT",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽鑫鑽一生變額年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13283/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%91%AB%E9%91%BD%E4%B8%80%E7%94%9F%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鑫鑽一生變額壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "投資型",
+  "product_code": "UOL",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽鑫鑽一生變額壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13282/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%91%AB%E9%91%BD%E4%B8%80%E7%94%9F%E8%AE%8A%E9%A1%8D%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽年年吉祥變額萬能壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "萬能型",
+  "product_code": "UND",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽年年吉祥變額萬能壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13281/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%B9%B4%E5%B9%B4%E5%90%89%E7%A5%A5%E8%AE%8A%E9%A1%8D%E8%90%AC%E8%83%BD%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美富長紅外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PFB",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美富長紅外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12460/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%AF%8C%E9%95%B7%E7%B4%85%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美富紅運外幣分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PFA",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美富紅運外幣分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12724/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%AF%8C%E7%B4%85%E9%81%8B%E5%A4%96%E5%B9%A3%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美滿鑽外幣利率變動型增額終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FAT",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美滿鑽外幣利率變動型增額終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12733/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E6%BB%BF%E9%91%BD%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%A2%9E%E9%A1%8D%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽富貴長紅分紅終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "PAA",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽富貴長紅分紅終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12601/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AF%8C%E8%B2%B4%E9%95%B7%E7%B4%85%E5%88%86%E7%B4%85%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽優世代遞減型定期壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "SPV5/SPV6",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽優世代遞減型定期壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12501/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%84%AA%E4%B8%96%E4%BB%A3%E9%81%9E%E6%B8%9B%E5%9E%8B%E5%AE%9A%E6%9C%9F%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽優世代平準型定期壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "SPV1/SPV2",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽優世代平準型定期壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12500/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%84%AA%E4%B8%96%E4%BB%A3%E5%B9%B3%E6%BA%96%E5%9E%8B%E5%AE%9A%E6%9C%9F%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽樂齡增福防癌定期健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "CLQ",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽樂齡增福防癌定期健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12667/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%A8%82%E9%BD%A1%E5%A2%9E%E7%A6%8F%E9%98%B2%E7%99%8C%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽金滿富利利率變動型年金保險(甲型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "利率變動型",
+  "product_code": "SAU",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽金滿富利利率變動型年金保險(甲型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12777/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%87%91%E6%BB%BF%E5%AF%8C%E5%88%A9%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA%28%E7%94%B2%E5%9E%8B%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽富貴樂齡利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "IBS",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽富貴樂齡利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12602/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AF%8C%E8%B2%B4%E6%A8%82%E9%BD%A1%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽網投微型意外傷害醫療保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "EMRS",
+  "benefit_tags": [
+   "意外傷害"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽網投微型意外傷害醫療保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12710/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%B6%B2%E6%8A%95%E5%BE%AE%E5%9E%8B%E6%84%8F%E5%A4%96%E5%82%B7%E5%AE%B3%E9%86%AB%E7%99%82%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽網路投保一年定期微型壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "EMTL",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽網路投保一年定期微型壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12712/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%B6%B2%E8%B7%AF%E6%8A%95%E4%BF%9D%E4%B8%80%E5%B9%B4%E5%AE%9A%E6%9C%9F%E5%BE%AE%E5%9E%8B%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽華富美溢外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FAS",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽華富美溢外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12746/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E8%8F%AF%E5%AF%8C%E7%BE%8E%E6%BA%A2%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽華富滿溢利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "IBQ",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽華富滿溢利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12744/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E8%8F%AF%E5%AF%8C%E6%BB%BF%E6%BA%A2%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽吉利好運利率變動型增額終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "IBP",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽吉利好運利率變動型增額終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12516/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%90%89%E5%88%A9%E5%A5%BD%E9%81%8B%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%A2%9E%E9%A1%8D%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽和馨長期照顧終身健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "長期照顧"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽和馨長期照顧終身健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12522/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%92%8C%E9%A6%A8%E9%95%B7%E6%9C%9F%E7%85%A7%E9%A1%A7%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽富享世代利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "IBN1",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽富享世代利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12589/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AF%8C%E4%BA%AB%E4%B8%96%E4%BB%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽丰彩人生重大疾病一年定期保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "傳統型",
+  "product_code": "SWW",
+  "benefit_tags": [
+   "重大疾病"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽丰彩人生重大疾病一年定期保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12477/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E4%B8%B0%E5%BD%A9%E4%BA%BA%E7%94%9F%E9%87%8D%E5%A4%A7%E7%96%BE%E7%97%85%E4%B8%80%E5%B9%B4%E5%AE%9A%E6%9C%9F%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽真愛安康防癌定期健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "CNR",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽真愛安康防癌定期健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12691/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%9C%9F%E6%84%9B%E5%AE%89%E5%BA%B7%E9%98%B2%E7%99%8C%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽愛精準防癌定期健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "CMR",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽愛精準防癌定期健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12615/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%84%9B%E7%B2%BE%E6%BA%96%E9%98%B2%E7%99%8C%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽美滿世代外幣利率變動型終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "FAK1",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽美滿世代外幣利率變動型終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12730/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E6%BB%BF%E4%B8%96%E4%BB%A3%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽醫樣安心重大疾病一年定期健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "UCR",
+  "benefit_tags": [
+   "重大疾病"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽醫樣安心重大疾病一年定期健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12764/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%86%AB%E6%A8%A3%E5%AE%89%E5%BF%83%E9%87%8D%E5%A4%A7%E7%96%BE%E7%97%85%E4%B8%80%E5%B9%B4%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽e定幸福定期壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "ETC/ETD",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽e定幸福定期壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12465/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BDe%E5%AE%9A%E5%B9%B8%E7%A6%8F%E5%AE%9A%E6%9C%9F%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽e關懷重大疾病定期健康保險(甲型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "EDB1",
+  "benefit_tags": [
+   "重大疾病"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽e關懷重大疾病定期健康保險(甲型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12471/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BDe%E9%97%9C%E6%87%B7%E9%87%8D%E5%A4%A7%E7%96%BE%E7%97%85%E5%AE%9A%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%28%E7%94%B2%E5%9E%8B%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽e真心重大疾病一年期健康保險(甲型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "EDA1",
+  "benefit_tags": [
+   "重大疾病"
+  ],
+  "feature_flags": [
+   "一年期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽e真心重大疾病一年期健康保險(甲型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12469/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BDe%E7%9C%9F%E5%BF%83%E9%87%8D%E5%A4%A7%E7%96%BE%E7%97%85%E4%B8%80%E5%B9%B4%E6%9C%9F%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%28%E7%94%B2%E5%9E%8B%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽珍給利利率變動型增額終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "IBC",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽珍給利利率變動型增額終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12679/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%8F%8D%E7%B5%A6%E5%88%A9%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%A2%9E%E9%A1%8D%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽e家安心網路投保一年定期壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "ETB",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽e家安心網路投保一年定期壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12466/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BDe%E5%AE%B6%E5%AE%89%E5%BF%83%E7%B6%B2%E8%B7%AF%E6%8A%95%E4%BF%9D%E4%B8%80%E5%B9%B4%E5%AE%9A%E6%9C%9F%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽安享定期壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "XTW1",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽安享定期壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12582/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AE%89%E4%BA%AB%E5%AE%9A%E6%9C%9F%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽終愛e生網路投保小額意外傷害保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "ACCIDENT",
+  "product_style": "傳統型",
+  "product_code": "EOR",
+  "benefit_tags": [
+   "意外傷害"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽終愛e生網路投保小額意外傷害保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12706/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%B5%82%E6%84%9Be%E7%94%9F%E7%B6%B2%E8%B7%AF%E6%8A%95%E4%BF%9D%E5%B0%8F%E9%A1%8D%E6%84%8F%E5%A4%96%E5%82%B7%E5%AE%B3%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽終愛e生網路投保小額終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "EOL2",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽終愛e生網路投保小額終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12707/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%B5%82%E6%84%9Be%E7%94%9F%E7%B6%B2%E8%B7%AF%E6%8A%95%E4%BF%9D%E5%B0%8F%E9%A1%8D%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽新吉好利利率變動型增額終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "利率變動型",
+  "product_code": "IAT2",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽新吉好利利率變動型增額終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12637/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%96%B0%E5%90%89%E5%A5%BD%E5%88%A9%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%A2%9E%E9%A1%8D%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽新真開心利率變動型年金保險(甲型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "利率變動型",
+  "product_code": "ESC1",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽新真開心利率變動型年金保險(甲型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12649/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%96%B0%E7%9C%9F%E9%96%8B%E5%BF%83%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA%28%E7%94%B2%E5%9E%8B%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽真享福平準終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "XLX4",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽真享福平準終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12685/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%9C%9F%E4%BA%AB%E7%A6%8F%E5%B9%B3%E6%BA%96%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽富利人生變額年金保險(V1)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VAUT",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽富利人生變額年金保險(V1)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13277/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AF%8C%E5%88%A9%E4%BA%BA%E7%94%9F%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA%28V1%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽外幣計價富利人生變額年金保險(V1)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "投資型",
+  "product_code": "VAUF",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽外幣計價富利人生變額年金保險(V1)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13276/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%A4%96%E5%B9%A3%E8%A8%88%E5%83%B9%E5%AF%8C%E5%88%A9%E4%BA%BA%E7%94%9F%E8%AE%8A%E9%A1%8D%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA%28V1%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽新豪開鑫利率變動型年金保險(甲型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "利率變動型",
+  "product_code": "ESB1",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽新豪開鑫利率變動型年金保險(甲型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12652/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%96%B0%E8%B1%AA%E9%96%8B%E9%91%AB%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA%28%E7%94%B2%E5%9E%8B%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽金來寶小額終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "OLA6",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽金來寶小額終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12770/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%87%91%E4%BE%86%E5%AF%B6%E5%B0%8F%E9%A1%8D%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽金好運萬能終身壽險(V1)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "萬能型",
+  "product_code": "UWA2",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽金好運萬能終身壽險(V1)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12774/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%87%91%E5%A5%BD%E9%81%8B%E8%90%AC%E8%83%BD%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA%28V1%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽新e桶金利率變動型年金保險（甲型）",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "利率變動型",
+  "product_code": "ESA1",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽新e桶金利率變動型年金保險（甲型）之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12634/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%96%B0e%E6%A1%B6%E9%87%91%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA%EF%BC%88%E7%94%B2%E5%9E%8B%EF%BC%89.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽鍾情一生重大疾病終身健康保險(乙型)",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "SWD1",
+  "benefit_tags": [
+   "重大疾病"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽鍾情一生重大疾病終身健康保險(乙型)之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12783/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%8D%BE%E6%83%85%E4%B8%80%E7%94%9F%E9%87%8D%E5%A4%A7%E7%96%BE%E7%97%85%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%28%E4%B9%99%E5%9E%8B%29.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽高枕無憂定期壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽高枕無憂定期壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12806/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%AB%98%E6%9E%95%E7%84%A1%E6%86%82%E5%AE%9A%E6%9C%9F%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽安心百分百一年定期重大疾病保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "重大疾病"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽安心百分百一年定期重大疾病保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12586/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AE%89%E5%BF%83%E7%99%BE%E5%88%86%E7%99%BE%E4%B8%80%E5%B9%B4%E5%AE%9A%E6%9C%9F%E9%87%8D%E5%A4%A7%E7%96%BE%E7%97%85%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽金享福住院醫療定額終身健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "HLR2",
+  "benefit_tags": [
+   "實支實付"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "實支實付",
+  "scope_summary": "富邦人壽金享福住院醫療定額終身健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12768/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%87%91%E4%BA%AB%E7%A6%8F%E4%BD%8F%E9%99%A2%E9%86%AB%E7%99%82%E5%AE%9A%E9%A1%8D%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽重大疾病親子型豁免保險費附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "UNKNOWN",
+  "product_style": "傳統型",
+  "product_code": "WPF1",
+  "benefit_tags": [
+   "重大疾病"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽重大疾病親子型豁免保險費附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12767/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%87%8D%E5%A4%A7%E7%96%BE%E7%97%85%E8%A6%AA%E5%AD%90%E5%9E%8B%E8%B1%81%E5%85%8D%E4%BF%9D%E9%9A%AA%E8%B2%BB%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽新終身防癌健康保險附約",
+  "contract_role": "RIDER",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "CWR3",
+  "benefit_tags": [
+   "癌症險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽新終身防癌健康保險附約之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12650/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%96%B0%E7%B5%82%E8%BA%AB%E9%98%B2%E7%99%8C%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽喜轉年年遞延年金保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "ANNUITY",
+  "product_style": "傳統型",
+  "product_code": "DAA",
+  "benefit_tags": [
+   "年金"
+  ],
+  "feature_flags": [],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽喜轉年年遞延年金保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/13355/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%96%9C%E8%BD%89%E5%B9%B4%E5%B9%B4%E9%81%9E%E5%BB%B6%E5%B9%B4%E9%87%91%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽安心百分百一年定期壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": null,
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽安心百分百一年定期壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12585/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E5%AE%89%E5%BF%83%E7%99%BE%E5%88%86%E7%99%BE%E4%B8%80%E5%B9%B4%E5%AE%9A%E6%9C%9F%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽一年定期微型壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "MTL",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "定期"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽一年定期微型壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/729/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E4%B8%80%E5%B9%B4%E5%AE%9A%E6%9C%9F%E5%BE%AE%E5%9E%8B%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽欣真心關懷重大疾病暨特定傷病終身健康保險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "HEALTH",
+  "product_style": "傳統型",
+  "product_code": "SWB5",
+  "benefit_tags": [
+   "重大疾病"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽欣真心關懷重大疾病暨特定傷病終身健康保險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12671/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%AC%A3%E7%9C%9F%E5%BF%83%E9%97%9C%E6%87%B7%E9%87%8D%E5%A4%A7%E7%96%BE%E7%97%85%E6%9A%A8%E7%89%B9%E5%AE%9A%E5%82%B7%E7%97%85%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ },
+ {
+  "insurer": "富邦人壽",
+  "raw_name": "富邦人壽新平準終身壽險",
+  "contract_role": "MAIN",
+  "is_group": false,
+  "statutory_type": "LIFE",
+  "product_style": "傳統型",
+  "product_code": "XWS5",
+  "benefit_tags": [
+   "壽險"
+  ],
+  "feature_flags": [
+   "終身"
+  ],
+  "payment_mode": "未知",
+  "scope_summary": "富邦人壽新平準終身壽險之核心保障（mock 標註，待條款確認）",
+  "confidence": 0.85,
+  "needs_review": false,
+  "publish_status": "candidate",
+  "classifier_version": "rules-v1+mock-llm-v1",
+  "terms_url": "https://www.fubon.com/life/api/v1/files/12648/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%96%B0%E5%B9%B3%E6%BA%96%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "raw_source_url": "https://www.fubon.com/life/investor/public-info1?c=commodity",
+  "source_section": "契約條款",
+  "source_updated_at": "2026-12-19T10:14:34.900314+00:00"
+ }
+]

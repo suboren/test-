@@ -47,12 +47,15 @@ def test_segment_terms():
     seg = segment_terms_text("文號及日期：金管保壽字第1號。主要給付項目：住院醫療。保險範圍：...名詞定義：...")
     assert "primary_benefits" in seg and "scope" in seg
 
-def test_approved_149_searchable_draft_not():
+def test_approved_312_searchable_draft_not():
     from app.product_pipeline import load_approved_products, search_approved_products
     items = load_approved_products()
-    assert len(items) == 149
+    assert len(items) == 312
+    assert sum(p["insurer"] == "國泰人壽" for p in items) == 149
+    assert sum(p["insurer"] == "富邦人壽" for p in items) == 163
     assert all(p["publish_status"] == "approved" and not p["is_group"] for p in items)
     assert search_approved_products("意萬平安")
+    assert search_approved_products("真吉富")
     assert search_approved_products("幸福一生") == []  # draft 需覆核，查不到
 
 def test_catalog_approved_command():
@@ -62,3 +65,14 @@ def test_catalog_approved_command():
     text = product_catalog.messages_for_command(cmd)[0].text
     assert "意萬平安" in text and "cathaylife.com.tw" in text
     assert product_catalog.parse_product_command("商品查詢")["kind"] == "categories"
+
+def test_approved_products_text_uses_item_insurer():
+    from app import product_catalog
+    text = product_catalog.approved_products_text([{
+        "insurer": "富邦人壽",
+        "raw_name": "富邦人壽測試住院醫療健康保險附約",
+        "benefit_tags": ["實支實付"],
+        "terms_url": "https://www.fubon.com/life/api/v1/files/123/open/test.pdf",
+    }])
+    assert "富邦人壽公開資料" in text
+    assert "國泰公開資料" not in text

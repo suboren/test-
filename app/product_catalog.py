@@ -334,7 +334,13 @@ def build_comparison_card(category: str) -> FlexMessage:
 
 
 def approved_products_text(items) -> str:
-    lines = ["🔍 查到這些商品（國泰公開資料）："]
+    insurers = []
+    for p in items[:5]:
+        insurer = p.get("insurer")
+        if insurer and insurer not in insurers:
+            insurers.append(insurer)
+    source = "、".join(insurers) + "公開資料" if insurers else "保險公司公開資料"
+    lines = [f"🔍 查到這些商品（{source}）："]
     for p in items[:5]:
         tags = "、".join(p.get("benefit_tags") or [])
         lines.append(f"\n{p['raw_name']}")
