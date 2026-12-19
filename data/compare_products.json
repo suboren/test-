@@ -1,0 +1,228 @@
+[
+ {
+  "clause_version": "2025-12",
+  "data_updated_at": "2026-12-19",
+  "on_sale": true,
+  "reviewed_by": "su-條款核對2026-12-19",
+  "product_id": "cathay_hospital_2026",
+  "insurer": "國泰人壽",
+  "name": "新實全心意PLUS住院醫療健康保險附約（外溢型）",
+  "type": "reimbursement",
+  "payout_mode": "actual_expense_capped",
+  "term": "一年期附約",
+  "premium_term": "一年（自然費率）",
+  "renewal": "保證續保至80歲",
+  "params": {
+   "misc_cap_per_stay": 200000,
+   "surgery_cap_per_op": 20000,
+   "plan": "M20"
+  },
+  "key_limits": [
+   "每年總限額75萬（M20）",
+   "門診手術限額2萬、自負額1,000元",
+   "需附加主契約"
+  ],
+  "clause_refs": {
+   "payout_mode": "第四條",
+   "misc_cap_per_stay": "第四條及附表一",
+   "surgery_cap_per_op": "第五條及附表一",
+   "key_limits": "第十一條"
+  },
+  "clause_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-reimbursement-benefits/CV4.pdf",
+  "pain_point": "擋住院手術自費帳單",
+  "note": "參數以計劃M20為基準（附表一）",
+  "rate_product_id": "國泰人壽|國泰人壽新實全心意PLUS住院醫療健康保險附約(外溢型)"
+ },
+ {
+  "clause_version": "2025-12",
+  "data_updated_at": "2026-12-19",
+  "on_sale": true,
+  "reviewed_by": "su-條款核對2026-12-19",
+  "product_id": "fubon_hospital_2026",
+  "insurer": "富邦人壽",
+  "name": "鑫安實在住院醫療終身健康保險",
+  "type": "reimbursement",
+  "payout_mode": "actual_expense_capped",
+  "term": "終身",
+  "premium_term": "依要保書",
+  "params": {
+   "misc_cap_per_stay": 2000000,
+   "surgery_cap_per_op": 2000000,
+   "plan": "每投保單位累計上限"
+  },
+  "key_limits": [
+   "累計給付達200萬/單位契約終止",
+   "前5年累計限額受躉繳保費比例限制",
+   "身故給付須扣已領醫療金"
+  ],
+  "clause_refs": {
+   "payout_mode": "第十二條",
+   "misc_cap_per_stay": "第十二條",
+   "surgery_cap_per_op": "第十三條",
+   "key_limits": "第十二條"
+  },
+  "clause_url": "https://www.fubon.com/life/api/v1/files/12786/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E9%91%AB%E5%AE%89%E5%AF%A6%E5%9C%A8%E4%BD%8F%E9%99%A2%E9%86%AB%E7%99%82%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf",
+  "pain_point": "終身擋住院自費帳單",
+  "note": "上限為每投保單位累計總額，非單次上限；試算以累計上限呈現",
+  "rate_product_id": "富邦人壽|富邦人壽鑫安實在住院醫療終身健康保險"
+ },
+ {
+  "clause_version": "2025-12",
+  "data_updated_at": "2026-12-19",
+  "on_sale": true,
+  "reviewed_by": "su-條款核對2026-12-19",
+  "product_id": "fubon_cancer_2025",
+  "insurer": "富邦人壽",
+  "name": "愛實在一年期防癌醫療健康保險附約",
+  "type": "reimbursement",
+  "payout_mode": "actual_expense_capped",
+  "term": "一年期附約",
+  "premium_term": "一年（自然費率）",
+  "renewal": "非保證續保",
+  "params": {
+   "misc_cap_per_stay": 500000,
+   "surgery_cap_per_op": 500000,
+   "deductible": 200000,
+   "plan": "計劃2"
+  },
+  "key_limits": [
+   "只保癌症相關費用",
+   "自負額20萬（計劃2）",
+   "等待期90日、非保證續保"
+  ],
+  "clause_refs": {
+   "payout_mode": "第八條",
+   "misc_cap_per_stay": "第八條及附表一",
+   "surgery_cap_per_op": "第九條",
+   "key_limits": "第十一條"
+  },
+  "clause_url": "https://www.fubon.com/life/api/v1/files/12613/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E6%84%9B%E5%AF%A6%E5%9C%A8%E4%B8%80%E5%B9%B4%E6%9C%9F%E9%98%B2%E7%99%8C%E9%86%AB%E7%99%82%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84.pdf",
+  "pain_point": "擋癌症治療自費",
+  "note": "參數以計劃2為基準；自負額未扣入試算上限呈現，見key_limits",
+  "rate_product_id": "富邦人壽|富邦人壽愛實在一年期防癌醫療健康保險附約"
+ },
+ {
+  "clause_version": "2025-12",
+  "data_updated_at": "2026-12-19",
+  "on_sale": true,
+  "reviewed_by": "su-條款核對2026-12-19",
+  "product_id": "cathay_zhenyang_agh",
+  "insurer": "國泰人壽",
+  "name": "真漾心安住院醫療終身保險（外溢型）",
+  "type": "daily_hospital",
+  "payout_mode": "fixed_per_day",
+  "term": "終身",
+  "premium_term": "20年（範例）",
+  "params": {
+   "daily_amount": 1000,
+   "max_days": 365
+  },
+  "key_limits": [
+   "累計給付上限為日額2,500倍",
+   "無解約金",
+   "日額依投保金額，範例以1,000元計"
+  ],
+  "clause_refs": {
+   "payout_mode": "第十二條",
+   "daily_amount": "第十二條",
+   "max_days": "第十二條",
+   "key_limits": "第十四條"
+  },
+  "clause_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/laws-policies/public-info/insurance/life-health-annuity/AGH.pdf",
+  "pain_point": "補貼請假沒收入",
+  "note": "住院日額型（原誤標實支實付已修正）；daily_amount為DM範例投保日額1,000元",
+  "rate_product_id": "國泰人壽|國泰人壽真漾心安住院醫療終身保險(外溢型)"
+ },
+ {
+  "clause_version": "2025-12",
+  "data_updated_at": "2026-12-19",
+  "on_sale": true,
+  "reviewed_by": "su-條款核對2026-12-19",
+  "product_id": "shinkong_xdd_2025",
+  "insurer": "新光人壽",
+  "name": "Go 實在門診手術暨處置醫療健康保險附約",
+  "type": "outpatient_surgery_reimbursement",
+  "payout_mode": "actual_expense_capped",
+  "term": "一年期附約",
+  "premium_term": "一年（自然費率）",
+  "renewal": "保證續保至80歲",
+  "params": {},
+  "key_limits": [
+   "只給付門診手術與附表處置，不含住院"
+  ],
+  "clause_refs": {
+   "payout_mode": "第九條"
+  },
+  "clause_url": "data/pdfs/XDD_1_CT.pdf",
+  "pain_point": "補門診手術自費"
+ },
+ {
+  "clause_version": "2025-12",
+  "data_updated_at": "2026-12-19",
+  "on_sale": true,
+  "reviewed_by": "su-條款核對2026-12-19",
+  "product_id": "cathay_med_2025",
+  "insurer": "國泰人壽",
+  "name": "真康順手術醫療終身保險（外溢型）",
+  "type": "surgery_fixed",
+  "payout_mode": "lump_sum",
+  "term": "終身",
+  "premium_term": "依投保年齡與繳費年期",
+  "params": {},
+  "key_limits": [
+   "定額給付非實支實付",
+   "無解約金"
+  ],
+  "clause_refs": {
+   "payout_mode": "條款第4-5頁"
+  },
+  "clause_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-surgery/L67.pdf",
+  "pain_point": "手術定額給付"
+ },
+ {
+  "clause_version": "2025-12",
+  "data_updated_at": "2026-12-19",
+  "on_sale": true,
+  "reviewed_by": "su-條款核對2026-12-19",
+  "product_id": "cathay_usd_life_2026",
+  "insurer": "國泰人壽",
+  "name": "美添增鑫利率變動型美元終身壽險",
+  "type": "usd_life",
+  "payout_mode": "lump_sum",
+  "term": "終身",
+  "premium_term": "躉繳/2/6/10年",
+  "params": {},
+  "key_limits": [
+   "匯率風險自負",
+   "宣告利率非保證"
+  ],
+  "clause_refs": {
+   "payout_mode": "條款第5-6頁"
+  },
+  "clause_url": "https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/life-caring/WQ6WQ7WQ8.pdf",
+  "pain_point": "美元資產配置"
+ },
+ {
+  "clause_version": "2025-12",
+  "data_updated_at": "2026-12-19",
+  "on_sale": true,
+  "reviewed_by": "su-條款核對2026-12-19",
+  "product_id": "fubon_usd_life_2026",
+  "insurer": "富邦人壽",
+  "name": "美利大運外幣利率變動型終身壽險",
+  "type": "usd_life",
+  "payout_mode": "lump_sum",
+  "term": "終身",
+  "premium_term": "2/6/8年",
+  "params": {},
+  "key_limits": [
+   "匯率風險自負",
+   "宣告利率非保證"
+  ],
+  "clause_refs": {
+   "payout_mode": "條款第5頁"
+  },
+  "clause_url": "https://www.fubon.com/life/api/v1/files/12716/open/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%BE%8E%E5%88%A9%E5%A4%A7%E9%81%8B%E5%A4%96%E5%B9%A3%E5%88%A9%E7%8E%87%E8%AE%8A%E5%8B%95%E5%9E%8B%E7%B5%82%E8%BA%AB%E5%A3%BD%E9%9A%AA.pdf",
+  "pain_point": "美元資產配置"
+ }
+]

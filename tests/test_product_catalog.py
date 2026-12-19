@@ -177,7 +177,8 @@ def run(sent, event):
 
 def test_text_flow_browse_detail_compare(sent):
     run(sent, text_event("商品查詢"))
-    assert isinstance(sent[0][0], FlexMessage)
+    # v3：入口先需求情境 Quick Reply，不再倒類別清單
+    assert "你最擔心哪一種情況" in sent[0][0].text
     run(sent, text_event("查商品 國泰醫療"))
     texts = " ".join(_flex_text(sent[1][0].to_dict(), []))
     assert "新實全心意" in texts
@@ -191,21 +192,24 @@ def test_text_flow_browse_detail_compare(sent):
 
 def test_postback_flow_and_terms_lock(sent):
     run(sent, postback_event("action=product_categories"))
+    assert "你最擔心哪一種情況" in sent[0][0].text
+    run(sent, postback_event("action=compare_scenario&sc=other"))
+    assert isinstance(sent[1][0], FlexMessage)  # 其他類型接312款類別卡
     run(sent, postback_event("action=product_category&cat=usd_life"))
     run(sent, postback_event("action=product_detail&id=cathay_usd_life_2026"))
     run(sent, postback_event("action=product_compare&cat=usd_life"))
-    assert all(isinstance(m[0], FlexMessage) for m in sent)
-    assert len(sent[3]) == 1 and "先看結論" in " ".join(_flex_text(sent[3][0].to_dict(), []))
+    assert all(isinstance(m[0], FlexMessage) for m in sent[1:])
+    assert len(sent[4]) == 1 and "先看結論" in " ".join(_flex_text(sent[4][0].to_dict(), []))
     # 特色卡「問這款條款」鎖定商品供條款問答
     run(sent, postback_event("action=product_terms&id=cathay_usd_life_2026"))
-    assert "已鎖定商品" in sent[4][0].text
+    assert "已鎖定商品" in sent[5][0].text
     assert main.registry._user_active_policy["U1"] == "cathay_usd_life_2026"
 
 
 def test_product_query_no_consent_needed(sent):
     # 公開商品資訊：未同意隱私的新用戶也能查（同條款查詢）
     run(sent, text_event("商品查詢", user="NEW_USER_X"))
-    assert isinstance(sent[0][0], FlexMessage)
+    assert "你最擔心哪一種情況" in sent[0][0].text
 
 
 def test_category_card_shows_all_approved_products():

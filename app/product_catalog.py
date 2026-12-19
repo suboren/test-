@@ -235,6 +235,10 @@ def build_category_card(mode: str = "browse") -> FlexMessage:
                     "或打字「查商品 真吉富」「查商品 意萬平安」")
     footer = [_button("沒有看到想找的商品？", "action=product_more",
                       "還有其他款商品"),
+              {"type": "button", "style": "secondary", "height": "sm",
+               "adjustMode": "shrink-to-fit",
+               "action": {"type": "message", "label": "💰 輸入年紀試算保費",
+                          "text": "保費試算"}},
               _text(DISCLAIMER, size="xxs", color="#888888")]
     bubble = _bubble(title, subtitle, body, footer)
     return FlexMessage(alt_text=title, contents=FlexContainer.from_dict(bubble))

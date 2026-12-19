@@ -67,6 +67,8 @@ from app import claim_pack
 from app import deidentify
 from app import benefit_summary as benefit_summary_mod
 from app import intent_gate
+from app import premium_rates
+from app.product_compare import handler as compare_handler
 from app import personal_query
 from app import plain_reply
 from app.reply_pack import coalesce_messages
@@ -1236,6 +1238,26 @@ def _handle_free_text_intent(api: MessagingApi, event, user_key: str,
                 guide_categories=guides or None)
         _send(api, event, attach_quick_reply([card]))
         return True
+    # 保費試算比較（官方費率表）：「30歲 男 比較住院日額」
+    quote_req = premium_rates.parse_quote_request(user_text)
+    if quote_req is not None:
+        if quote_req.get("need") == "age":
+            _send(api, event, attach_quick_reply([TextMessage(text=(
+                "輸入年紀試算保費：請告訴我年齡、性別與想比較的保障，"
+                "例如「30歲 男 比較住院日額」或「45歲 女 比較癌症險保費」。"))]))
+            return True
+        if quote_req.get("need") == "gender":
+            _send(api, event, attach_quick_reply([TextMessage(text=(
+                f"好的，{quote_req.get('age')} 歲。請再告訴我性別"
+                "（男/女），例如「30歲 男 比較住院日額」。"))]))
+            return True
+        _set_product_context(user_key, quote_req["category"])
+        card = premium_rates.build_quote_card(
+            quote_req["category"], quote_req["age"], quote_req["gender"],
+            occupation_class=quote_req.get("occupation_class"),
+            age_is_insurance_age=quote_req.get("age_is_insurance_age", True))
+        _send(api, event, attach_quick_reply([card]))
+        return True
     query = personal_query.classify_personal_query(user_text)
     explicit_terms = _is_explicit_terms_question(user_key, user_text)
     possessive = ("我的" in user_text or "我有" in user_text
@@ -1752,8 +1774,13 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
             _save_detail(user_key, "product_compare", "商品比較",
                          detail=product_catalog.comparison_detail_text(
                              product_cmd["category"]))
-        _send(api, event, attach_quick_reply(
-            product_catalog.messages_for_command(product_cmd)))
+        if product_cmd.get("kind") == "categories":
+            # v3：商品查詢入口先出需求情境；「其他類型」接312款類別卡
+            _send(api, event, attach_quick_reply(
+                compare_handler.entry_messages(user_key)))
+        else:
+            _send(api, event, attach_quick_reply(
+                product_catalog.messages_for_command(product_cmd)))
         return
 
     if user_text in CONTACT_COMMANDS:
@@ -2060,9 +2087,16 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
             _run_checkup(api, event, user_key)
         return
 
+    if action.startswith("compare_"):
+        _set_product_context(user_key)
+        _send(api, event, attach_quick_reply(
+            compare_handler.handle(user_key, params)))
+        return
+
     if action == "product_categories":
         _set_product_context(user_key)
-        _send(api, event, attach_quick_reply([product_catalog.build_category_card()]))
+        _send(api, event, attach_quick_reply(
+            compare_handler.entry_messages(user_key)))
         return
 
     if action == "product_more":
