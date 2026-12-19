@@ -93,12 +93,12 @@ def _flex_text(node, acc):
 def test_category_and_list_and_detail_cards():
     card = pc.build_category_card()
     texts = " ".join(_flex_text(card.to_dict(), []))
-    for label in ("醫療", "手術", "癌症", "美金儲蓄壽險"):
+    for label in ("醫療", "手術", "癌症", "美金/外幣壽險", "壽險", "年金"):
         assert label in texts
 
     lst = pc.build_product_list_card("medical")
     texts = " ".join(_flex_text(lst.to_dict(), []))
-    assert "新實全心意" in texts and "鑫安實在" in texts
+    assert "共 57 款" in texts
 
     detail = pc.build_product_detail_card(pc.get_product("fubon_cancer_2025"))
     texts = " ".join(_flex_text(detail.to_dict(), []))
@@ -206,3 +206,19 @@ def test_product_query_no_consent_needed(sent):
     # 公開商品資訊：未同意隱私的新用戶也能查（同條款查詢）
     run(sent, text_event("商品查詢", user="NEW_USER_X"))
     assert isinstance(sent[0][0], FlexMessage)
+
+
+def test_category_card_shows_all_approved_products():
+    from app import product_pipeline
+    approved = product_pipeline.load_approved_products()
+    assert len(approved) == 312
+    counts = {code: len(pc.approved_by_category(code)) for code in pc.APPROVED_CATEGORIES}
+    assert sum(counts.values()) == 312
+    texts = " ".join(_flex_text(pc.build_category_card().to_dict(), []))
+    assert "共 312 款" in texts
+    for code, info in pc.APPROVED_CATEGORIES.items():
+        assert f"{info['label']}（{counts[code]} 款" in texts
+    # 類別清單是已上架商品，不是只有精選 7 款
+    lst = " ".join(_flex_text(pc.build_product_list_card("cancer").to_dict(), []))
+    assert "共 26 款" in lst
+    assert pc.parse_product_command("還有其他款商品") == {"kind": "categories"}

@@ -31,6 +31,18 @@ CATEGORIES: Dict[str, dict] = {
 
 INSURER_ALIASES = {"國泰": "國泰人壽", "富邦": "富邦人壽", "新光": "新光人壽"}
 
+# 已上架商品（approved_products.json，國泰+富邦）瀏覽類別；每筆只歸一類，總數對得上。
+APPROVED_CATEGORIES: Dict[str, dict] = {
+    "medical": {"label": "醫療", "icon": "🏥"},
+    "surgery": {"label": "手術", "icon": "🩺"},
+    "cancer": {"label": "癌症", "icon": "🎗️"},
+    "usd_life": {"label": "美金/外幣壽險", "icon": "💵"},
+    "life": {"label": "壽險", "icon": "🛡️"},
+    "annuity": {"label": "年金", "icon": "🌱"},
+    "accident": {"label": "意外傷害", "icon": "⚡"},
+    "ltc": {"label": "長照/失能", "icon": "🤝"},
+}
+
 DISCLAIMER = ("⚠️ 依條款整理，僅供看懂差異，不是叫你買哪一款；"
               "實際以保險公司條款與審核為準。")
 
@@ -53,6 +65,33 @@ def load_products(path: Optional[Path] = None) -> List[dict]:
 
 def products_by_category(category: str) -> List[dict]:
     return [p for p in load_products() if p.get("category") == category]
+
+
+def approved_category_of(item: dict) -> str:
+    name = item.get("raw_name", "")
+    tags = item.get("benefit_tags") or []
+    statutory = item.get("statutory_type")
+    if "癌" in name or "癌症險" in tags:
+        return "cancer"
+    if "手術" in name or "手術" in tags:
+        return "surgery"
+    if any(k in name for k in ("長期照顧", "失能", "長照")) or "長期照顧" in tags:
+        return "ltc"
+    if statutory == "ACCIDENT" or "意外" in name or "意外傷害" in tags:
+        return "accident"
+    if statutory == "HEALTH" or any(
+            k in name for k in ("醫療", "住院", "重大傷病", "重大疾病", "特定疾病")):
+        return "medical"
+    if any(k in name for k in ("美元", "外幣", "美金")):
+        return "usd_life"
+    if statutory == "ANNUITY" or "年金" in name:
+        return "annuity"
+    return "life"
+
+
+def approved_by_category(category: str) -> List[dict]:
+    return [p for p in product_pipeline.load_approved_products()
+            if approved_category_of(p) == category]
 
 
 def get_product(product_id: str) -> Optional[dict]:
@@ -90,7 +129,8 @@ def parse_product_command(text: str) -> Optional[dict]:
     t = text.strip()
     compact = t.replace(" ", "").replace("　", "")
 
-    if compact in ("商品查詢", "查找保險商品", "查商品", "保險商品", "商品特色", "找商品"):
+    if compact in ("商品查詢", "查找保險商品", "查商品", "保險商品", "商品特色", "找商品",
+                   "還有其他款商品", "其他款商品", "其他商品", "更多商品", "全部商品"):
         return {"kind": "categories"}
     if compact in ("商品比較", "比較商品", "比較"):
         return {"kind": "categories", "mode": "compare"}
@@ -165,50 +205,71 @@ def _bubble(title: str, subtitle: str, body: List[dict], footer: List[dict]) -> 
 
 def build_category_card(mode: str = "browse") -> FlexMessage:
     body = []
-    for code, info in CATEGORIES.items():
-        items = products_by_category(code)
-        insurers = "、".join(sorted({p["insurer"].replace("人壽", "") for p in items}))
-        action = "product_compare" if mode == "compare" else "product_category"
-        verb = "比較" if mode == "compare" else "查看"
-        body.append(_button(
-            f"{info['icon']} {verb}{info['label']}（{len(items)} 款：{insurers}）",
-            urlencode({"action": action, "cat": code}),
-            f"{verb}{info['label']}商品",
-            primary=(mode == "compare"),
-        ))
-    title = "⚖️ 商品比較" if mode == "compare" else "🔍 查找保險商品"
-    subtitle = "選類別，同類跨公司並排比較優劣" if mode == "compare" else "選類別看商品特色，或打字「查商品 國泰醫療」「比較醫療險」"
+    if mode == "compare":
+        for code, info in CATEGORIES.items():
+            items = products_by_category(code)
+            insurers = "、".join(sorted({p["insurer"].replace("人壽", "") for p in items}))
+            body.append(_button(
+                f"{info['icon']} 比較{info['label']}（精選 {len(items)} 款：{insurers}）",
+                urlencode({"action": "product_compare", "cat": code}),
+                f"比較{info['label']}商品",
+                primary=True,
+            ))
+        title = "⚖️ 商品比較"
+        subtitle = "精選 7 款有完整條款整理，同類跨公司並排比較優劣"
+    else:
+        approved = product_pipeline.load_approved_products()
+        for code, info in APPROVED_CATEGORIES.items():
+            items = [p for p in approved if approved_category_of(p) == code]
+            insurers = "、".join(sorted({p["insurer"].replace("人壽", "") for p in items}))
+            body.append(_button(
+                f"{info['icon']} 查看{info['label']}（{len(items)} 款：{insurers}）",
+                urlencode({"action": "product_category", "cat": code}),
+                f"查看{info['label']}商品",
+            ))
+        title = "🔍 查找保險商品"
+        subtitle = (f"共 {len(approved)} 款可查（國泰+富邦），選類別瀏覽，"
+                    "或打字「查商品 真吉富」「查商品 意萬平安」")
     bubble = _bubble(title, subtitle, body,
                      [_text(DISCLAIMER, size="xxs", color="#888888")])
     return FlexMessage(alt_text=title, contents=FlexContainer.from_dict(bubble))
 
 
 def build_product_list_card(category: Optional[str], insurer: Optional[str] = None) -> FlexMessage:
-    items = load_products()
+    approved = product_pipeline.load_approved_products()
+    items = approved
     if category:
-        items = [p for p in items if p["category"] == category]
+        items = [p for p in items if approved_category_of(p) == category]
     if insurer:
         items = [p for p in items if p["insurer"] == insurer]
-    label = CATEGORIES[category]["label"] if category in CATEGORIES else (insurer or "全部")
+    label = (APPROVED_CATEGORIES.get(category, {}).get("label")
+             or CATEGORIES.get(category, {}).get("label") or insurer or "全部")
     body = []
-    for p in items:
-        body.append(_text(f"{p['insurer']}｜{p['name']}", weight="bold", size="sm"))
-        body.append(_text(f"{p['form']}・{p['features'][0]}", size="xs", color="#555555"))
+    for p in items[:10]:
+        idx = approved.index(p)
+        tags = "、".join(p.get("benefit_tags") or [])
+        body.append(_text(f"{p['insurer']}｜{p['raw_name']}", weight="bold", size="sm"))
+        if tags:
+            body.append(_text(f"保障重點：{tags}", size="xs", color="#555555"))
         body.append(_button(
-            "看商品特色",
-            urlencode({"action": "product_detail", "id": p["product_id"]}),
-            f"查商品 {p['insurer']}{p['category_label']}",
+            "看條款連結",
+            urlencode({"action": "product_approved", "idx": idx}),
+            f"查商品 {p['raw_name']}",
         ))
         body.append({"type": "separator", "margin": "md"})
     if not items:
         body = [_text("目前沒有符合的商品資料。", size="sm")]
+    elif len(items) > 10:
+        body.append(_text(
+            f"先顯示前 10 款，共 {len(items)} 款。打字「查商品 關鍵字」可直接找，"
+            "例如「查商品 真吉富」。", size="xs", color="#555555"))
     footer = []
-    if category and len(products_by_category(category)) >= 2:
-        footer.append(_button("⚖️ 同類商品比較",
+    if category in CATEGORIES and len(products_by_category(category)) >= 2:
+        footer.append(_button("⚖️ 精選同類比較",
                               urlencode({"action": "product_compare", "cat": category}),
                               f"比較{label}", primary=True))
     footer.append(_button("🔍 回商品類別", "action=product_categories", "商品查詢"))
-    bubble = _bubble(f"🔍 {label}商品", f"共 {len(items)} 款，點選看特色", body, footer)
+    bubble = _bubble(f"🔍 {label}商品", f"共 {len(items)} 款，點選看條款連結", body, footer)
     return FlexMessage(alt_text=f"{label}商品清單", contents=FlexContainer.from_dict(bubble))
 
 

@@ -2015,6 +2015,20 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
             [product_catalog.build_product_list_card(params.get("cat", [""])[0])]))
         return
 
+    if action == "product_approved":
+        from app import product_pipeline as _pp
+        items = _pp.load_approved_products()
+        try:
+            item = items[int(params.get("idx", ["-1"])[0])]
+        except (ValueError, IndexError):
+            item = None
+        if item:
+            _send(api, event, attach_quick_reply(
+                [TextMessage(text=product_catalog.approved_products_text([item]))]))
+        else:
+            _send(api, event, [TextMessage(text="找不到該商品資料，請輸入「商品查詢」重新選擇。")])
+        return
+
     if action == "product_detail":
         product = product_catalog.get_product(params.get("id", [""])[0])
         if product:
