@@ -5,10 +5,12 @@ on:
     paths:
       - 'tmf-api/**'
       - '.github/workflows/tests.yml'
+      - '.github/workflows/deploy-tmf-api.yml'
   pull_request:
     paths:
       - 'tmf-api/**'
       - '.github/workflows/tests.yml'
+      - '.github/workflows/deploy-tmf-api.yml'
   workflow_dispatch:
 
 jobs:
