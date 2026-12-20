@@ -50,6 +50,7 @@ from app.insurance_ai import (
     parse_policy_image,
 )
 from app import checkup_guide
+from app.text_utils import strip_number_prefix
 from app.checkup_chart import build_checkup_chart_card
 from app.insurance_ai import mask_policy_number
 from app.policy_analytics import format_user_summary_text, summarize_user_policies
@@ -1722,7 +1723,7 @@ def _prompt_contact_advisor(api: MessagingApi, event) -> None:
 
 def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
     user_key = _user_key(event)
-    user_text = event.message.text.strip()
+    user_text = strip_number_prefix(event.message.text)
 
     if user_text.lower() in MENU_COMMANDS:
         _send(api, event, attach_quick_reply(
@@ -2131,7 +2132,7 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
             _set_product_context(
                 user_key, product_catalog.approved_category_of(item))
             _send(api, event, attach_quick_reply(
-                [TextMessage(text=product_catalog.approved_products_text([item]))]))
+                [product_catalog.build_approved_products_card([item])]))
         else:
             _send(api, event, [TextMessage(text="找不到該商品資料，請輸入「商品查詢」重新選擇。")])
         return

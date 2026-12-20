@@ -62,8 +62,10 @@ def test_catalog_approved_command():
     from app import product_catalog
     cmd = product_catalog.parse_product_command("查商品條款 意萬平安")
     assert cmd["kind"] == "approved"
-    text = product_catalog.messages_for_command(cmd)[0].text
-    assert "意萬平安" in text and "cathaylife.com.tw" in text
+    card = product_catalog.messages_for_command(cmd)[0]
+    dumped = str(card.to_dict())
+    assert "意萬平安" in dumped and "cathaylife.com.tw" in dumped
+    assert "'type': 'uri'" in dumped  # 條款走按鈕，不裸露長 URL
     assert product_catalog.parse_product_command("商品查詢")["kind"] == "categories"
 
 def test_approved_products_text_uses_item_insurer():

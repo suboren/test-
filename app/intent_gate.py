@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from typing import Callable, Optional
 
 from app import personal_query
+from app.text_utils import strip_number_prefix
 
 POLICY_COVERAGE = "POLICY_COVERAGE"
 PRODUCT_TERMS = "PRODUCT_TERMS"
@@ -111,7 +112,7 @@ def classify_product_followup(text: str, last_intent: Optional[str] = None,
     閒聊與天氣等無關句不攔截（即使剛看過商品卡）。
     個人保障句（我的/我有…保障）不攔截。
     """
-    t = (text or "").strip()
+    t = strip_number_prefix(text or "")
     if not t or t in _CHITCHAT_EXACT or _CHITCHAT_RE.match(t):
         return None
     compact = t.replace(" ", "").replace("　", "")
@@ -147,7 +148,7 @@ def classify_product_followup(text: str, last_intent: Optional[str] = None,
 
 def classify_by_rules(text: str, last_intent: Optional[str] = None,
                       last_category: Optional[str] = None) -> IntentResult:
-    t = (text or "").strip()
+    t = strip_number_prefix(text or "")
     if not t:
         return IntentResult(CHITCHAT, reply=chitchat_reply(t))
     if t in _CHITCHAT_EXACT or _CHITCHAT_RE.match(t):

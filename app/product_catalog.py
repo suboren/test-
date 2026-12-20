@@ -15,6 +15,7 @@ from urllib.parse import urlencode
 from linebot.v3.messaging import FlexContainer, FlexMessage, TextMessage
 
 from app import plain_reply, product_pipeline
+from app.text_utils import strip_number_prefix
 
 logger = logging.getLogger("insurance-line-bot")
 
@@ -126,7 +127,7 @@ def parse_product_command(text: str) -> Optional[dict]:
 
     回傳 {"kind": "categories"|"list"|"detail"|"compare", ...}
     """
-    t = text.strip()
+    t = strip_number_prefix(text)
     compact = t.replace(" ", "").replace("　", "")
 
     if compact in ("商品查詢", "查找保險商品", "查商品", "保險商品", "商品特色", "找商品"):
@@ -417,9 +418,48 @@ def approved_products_text(items) -> str:
         if tags:
             lines.append(f"保障重點：{tags}")
         if p.get("terms_url"):
-            lines.append(f"條款：{p['terms_url']}")
+            lines.append("條款：點卡片按鈕看官方條款")
     lines.append("\n⚠️ 僅供看懂商品，實際以保險公司條款為準。")
     return "\n".join(lines)
+
+
+def _uri_button(label: str, uri: str) -> dict:
+    return {
+        "type": "button", "style": "primary", "height": "sm",
+        "adjustMode": "shrink-to-fit",
+        "action": {"type": "uri", "label": label[:40], "uri": uri},
+    }
+
+
+def build_approved_products_card(items) -> FlexMessage:
+    """商品搜尋結果卡：條款走 uri 按鈕，不裸露超長編碼 URL。"""
+    items = list(items or [])[:5]
+    insurers = []
+    for p in items:
+        insurer = p.get("insurer")
+        if insurer and insurer not in insurers:
+            insurers.append(insurer)
+    source = "、".join(insurers) + "公開資料" if insurers else "保險公司公開資料"
+    body: List[dict] = []
+    for p in items:
+        body.append(_text(p.get("raw_name", ""), weight="bold", size="sm"))
+        tags = "、".join(p.get("benefit_tags") or [])
+        if tags:
+            body.append(_text(f"保障重點：{tags}", size="xs", color="#555555"))
+        uri = str(p.get("terms_url") or "")
+        if uri.startswith(("https://", "http://")):
+            body.append(_uri_button("📄 看官方條款", uri))
+        body.append({"type": "separator", "margin": "md"})
+    if not items:
+        body = [_text("目前沒有符合的商品資料。", size="sm")]
+    footer = [
+        _button("🔍 回到商品選單", "action=product_categories", "商品查詢"),
+        _text("⚠️ 僅供看懂商品，實際以保險公司條款為準。",
+              size="xxs", color="#888888"),
+    ]
+    bubble = _bubble("🔍 查到這些商品", source, body, footer)
+    return FlexMessage(alt_text="查到這些商品",
+                       contents=FlexContainer.from_dict(bubble))
 
 
 def catalog_counts() -> Dict[str, int]:
@@ -494,7 +534,7 @@ def build_product_more_card(category: Optional[str] = None,
 def messages_for_command(cmd: dict) -> List:
     kind = cmd.get("kind")
     if kind == "approved":
-        return [TextMessage(text=approved_products_text(cmd.get("items") or []))]
+        return [build_approved_products_card(cmd.get("items") or [])]
     if kind == "categories":
         return [build_category_card(cmd.get("mode", "browse"))]
     if kind == "more":

@@ -16,3 +16,15 @@ def to_line_text(text: str, limit: int = LINE_TEXT_LIMIT) -> str:
     if len(text) > limit:
         text = text[: limit - 20].rstrip() + "\n…（內容過長已截斷）"
     return text
+
+
+_NUMBER_PREFIX_RE = re.compile(
+    r"^\s*(?:\(\d{1,2}\)|（\d{1,2}）|\d{1,2}\s*[.、)）:：](?!\d))\s*")
+
+
+def strip_number_prefix(text: str) -> str:
+    """去除訊息開頭的清單編號（「5. 」「5、」「(5)」），避免污染意圖分類。
+
+    小數（5.5萬）與年齡（30歲）不是編號，不去除。
+    """
+    return _NUMBER_PREFIX_RE.sub("", text or "", count=1).strip()
