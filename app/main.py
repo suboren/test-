@@ -43,7 +43,14 @@ from linebot.v3.webhooks import (
 
 from app import config
 from app.conversation_memory import ConversationMemoryManager
-from app.flex_menus import attach_quick_reply, build_insurance_main_menu, build_policy_selector_menu
+from app import menu_registry
+from app.flex_menus import (
+    attach_quick_reply,
+    build_claim_guide_card,
+    build_insurance_main_menu,
+    build_my_policies_card,
+    build_policy_selector_menu,
+)
 from app.insurance_ai import (
     ask_insurance_question_with_history,
     format_policy_extraction_message,
@@ -98,7 +105,8 @@ sheets_exporter: Optional[PolicySheetsExporter] = (
 MENU_COMMANDS = {"選單", "功能", "主選單", "menu", "help", "幫助", "開始", "start"}
 SELECT_COMMANDS = {"切換保單", "選擇保單", "保單列表"}
 CLEAR_COMMANDS = {"忘記對話", "清除記憶", "重新開始"}
-CHECKUP_COMMANDS = {"保單健診", "我的保單", "保單摘要", "保費統計"}
+CHECKUP_COMMANDS = {"保單健診", "保單摘要", "保費統計"}
+# 「我的保單」V2.1 改進我的保單卡（卡內有保單健診按鈕），見 menu_registry.TEXT_ACTION_MAP
 CANCEL_COMMANDS = {"取消", "不用了", "算了"}
 TERMS_COMMANDS = {"條款查詢", "查條款", "查商品條款"}
 CONTACT_COMMANDS = {"找顧問", "聯絡顧問", "聯絡專人"}
@@ -113,13 +121,11 @@ INVITE_COMMANDS = {"產生邀請碼", "新增顧問邀請碼", "顧問邀請碼"
 # LINE 圖文選單只在手機 App 顯示；平板/電腦改用網頁選單頁，點格子以
 # oaMessage 連結把指令帶回 Carol 聊天室送出。
 WEB_MENU_URL = "https://insurance-line-bot-awf53zwipa-de.a.run.app/menu"
+# V2.1 六格，由 Menu Registry 生成（圖示/標籤/副標/粉彩色），
+# oaMessage 送標籤文字回聊天室，走文字指令同一 Router。
 WEB_MENU_ITEMS = [
-    ("📊", "保單健診", "保障缺口一次看", "#FDE8EF"),
-    ("🏥", "理賠協助", "就醫前先估算", "#E4F5E9"),
-    ("📄", "條款查詢", "想問的直接點", "#E3EEFC"),
-    ("🔄", "同步保單", "最新資料馬上更新", "#FFF3DC"),
-    ("💬", "找顧問", "真人協助你", "#F0E8FB"),
-    ("📋", "主選單", "所有功能在這裡", "#E0F4F1"),
+    (menu["emoji"], menu["label"], menu["subtitle"], menu["color"])
+    for menu in menu_registry.MENUS
 ]
 
 
@@ -1721,6 +1727,77 @@ def _prompt_contact_advisor(api: MessagingApi, event) -> None:
     ))])
 
 
+def _send_unknown_action(api: MessagingApi, event) -> None:
+    """未知/失效按鈕的友善可恢復回覆（不空白、不暴露內部錯誤）。"""
+    _send(api, event, attach_quick_reply([TextMessage(text=(
+        "這個按鈕好像是舊版或已失效 🙏\n"
+        "輸入「主選單」看全部功能，或直接打字告訴我想查什麼，"
+        "例如「保單健診」「理賠試算」「商品比較」。"))]))
+
+
+def _dispatch_canonical_action(api: MessagingApi, event, user_key: str,
+                               action: str) -> bool:
+    """統一 Action Router 派送（Rich Menu/Quick Reply/Flex/文字共用）。
+
+    只派送 registry allowlist 內的 canonical action 到既有 handler；
+    回傳 True 表示已處理。
+    """
+    if action == "menu_checkup":
+        if _require_identified(api, event, "保單健診") and \
+                _require_consent(api, event, user_key, "保單健診"):
+            _run_checkup(api, event, user_key)
+        return True
+    if action == "menu_claim_calc":
+        if _require_consent(api, event, user_key, "理賠試算"):
+            _start_claim_assist(api, event, user_key)
+        return True
+    if action == "menu_product_cmp":
+        _set_product_context(user_key)
+        _send(api, event, attach_quick_reply(
+            compare_handler.entry_messages(user_key)))
+        return True
+    if action == "menu_my_policies":
+        if _require_identified(api, event, "我的保單") and \
+                _require_consent(api, event, user_key, "我的保單"):
+            _send(api, event, attach_quick_reply([build_my_policies_card(
+                _load_user_policy_rows(user_key),
+                display_name=_display_name(api, event, user_key))]))
+        return True
+    if action == "menu_claim_guide":
+        # 通用資訊，不需同意/綁定；試算與文件清單由卡內按鈕進既有流程
+        _send(api, event, attach_quick_reply([build_claim_guide_card()]))
+        return True
+    if action == "menu_advisor":
+        if _require_consent(api, event, user_key, "找顧問"):
+            _prompt_contact_advisor(api, event)
+        return True
+    if action == "menu_clauses":
+        _send(api, event, attach_quick_reply([
+            TextMessage(text="請先點選要查詢的保單商品，或直接打字問條款問題（註明保險公司）："),
+            build_policy_selector_menu(registry.policies.values()),
+        ]))
+        return True
+    if action == "menu_premium_calc":
+        # 主選單保費試算格 feature flag 關閉：誠實說明，不假裝可試算。
+        # 商品比較內既有官方費率試算保留（有官方費率表才顯示數字）。
+        _send(api, event, attach_quick_reply([TextMessage(text=(
+            "主選單的「保費試算」尚未開放（官方費率資料核實中）🙏\n"
+            "想查參考保費，可到「商品比較」輸入例如「30歲 男 比較住院日額」，"
+            "有官方費率表的商品會顯示試算，沒有的會標示暫無官方費率表。"))]))
+        return True
+    if action == "flow_cancel":
+        preclaim.sessions.clear(user_key)
+        claim_pack.sessions.clear(user_key)
+        _send(api, event, attach_quick_reply([TextMessage(text=(
+            "好的，已取消目前流程。輸入「主選單」可看全部功能。"))]))
+        return True
+    if action == "policy_upload":
+        # 沿用既有授權同步 handler，不強制先進我的保單總覽
+        _handle_agent_commands(api, event, user_key, "同步保單")
+        return True
+    return False
+
+
 def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
     user_key = _user_key(event)
     user_text = strip_number_prefix(event.message.text)
@@ -1728,6 +1805,14 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
     if user_text.lower() in MENU_COMMANDS:
         _send(api, event, attach_quick_reply(
             [build_insurance_main_menu(), _web_menu_link_message()]))
+        return
+
+    # V2.1 文字指令（理賠試算/理賠指南/理賠懶人包/商品比較/我的保單）：
+    # 在各 session 攔截前處理，避免被進行中的理賠流程吃掉；
+    # 與 Rich Menu/按鈕走同一 canonical Router。
+    canonical_text_action = menu_registry.TEXT_ACTION_MAP.get(user_text)
+    if canonical_text_action:
+        _dispatch_canonical_action(api, event, user_key, canonical_text_action)
         return
 
     if user_text in ("看為什麼", "🤔 看為什麼", "看詳細說明", "📖 看詳細說明"):
@@ -1898,6 +1983,19 @@ def handle_text_message(api: MessagingApi, event: MessageEvent) -> None:
 
 def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
     user_key = _user_key(event)
+    # 統一 Action Router：act= canonical 與舊 action= 相容映射先派送；
+    # 未知 act/重複鍵/超長回友善可恢復訊息；既有 action= 細部流程
+    # （compare_*、plan_answer 等）parse 回 (None, ..., None) 不攔截，
+    # 落到下方既有 handler 原樣運作。
+    canonical_action, _router_params, router_error = \
+        menu_registry.parse_postback(event.postback.data)
+    if router_error:
+        logger.warning("postback 路由拒絕：%s", router_error)
+        _send_unknown_action(api, event)
+        return
+    if canonical_action:
+        _dispatch_canonical_action(api, event, user_key, canonical_action)
+        return
     params = parse_qs(event.postback.data)
     action = params.get("action", [""])[0]
 

@@ -232,9 +232,11 @@ def test_planning_requires_consent(sent):
     assert pp.sessions.get("U_NEW_PLAN") is None
 
 
-def test_menu_and_quick_reply_have_planning(sent):
+def test_menu_has_planning_and_qr_canonical(sent):
     from app.flex_menus import QUICK_REPLY_ITEMS, build_insurance_main_menu
-    assert ("🧭 保單規劃", "保單規劃") in QUICK_REPLY_ITEMS
+    # V2.1 QR 改 canonical 四格，保單規劃保留在主選單
+    assert [a for _l, a in QUICK_REPLY_ITEMS] == [
+        "menu_checkup", "menu_claim_calc", "menu_product_cmp", "menu_advisor"]
     assert "action=start_planning" in card_text(build_insurance_main_menu())
     run(postback_event("action=start_planning"))
     assert isinstance(sent[-1][1], FlexMessage)

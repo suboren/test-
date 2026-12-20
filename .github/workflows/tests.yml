@@ -6,11 +6,17 @@ on:
       - 'tmf-api/**'
       - '.github/workflows/tests.yml'
       - '.github/workflows/deploy-tmf-api.yml'
+      - 'app/**'
+      - 'tests/**'
+      - 'tools/**'
   pull_request:
     paths:
       - 'tmf-api/**'
       - '.github/workflows/tests.yml'
       - '.github/workflows/deploy-tmf-api.yml'
+      - 'app/**'
+      - 'tests/**'
+      - 'tools/**'
   workflow_dispatch:
 
 jobs:

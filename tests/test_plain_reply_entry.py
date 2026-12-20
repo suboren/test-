@@ -88,15 +88,16 @@ def test_detail_store_layers_and_expiry():
 
 
 def test_quick_reply_four_and_menu_groups():
-    assert [t for _l, t in QUICK_REPLY_ITEMS] == [
-        "保單健診", "理賠協助", "保單規劃", "主選單"]
+    assert [a for _l, a in QUICK_REPLY_ITEMS] == [
+        "menu_checkup", "menu_claim_calc", "menu_product_cmp", "menu_advisor"]
     menu = json.dumps(build_insurance_main_menu().contents.to_dict(),
                       ensure_ascii=False)
     for group in ("我的保障", "規劃與商品", "理賠", "其他"):
         assert group in menu
-    for label in ("保單健診", "保費體檢", "家庭保單", "保單規劃", "商品查詢",
-                  "為什麼需要保險", "理賠協助", "同步保單", "找顧問",
-                  "隱私權", "免責聲明", "刪除我的資料", "清除記憶"):
+    for label in ("保單健診", "我的保單", "保費體檢", "家庭保單", "保單規劃",
+                  "商品比較", "為什麼需要保險", "理賠試算", "理賠指南",
+                  "同步保單", "找顧問", "隱私權", "免責聲明", "刪除我的資料",
+                  "清除記憶"):
         assert label in menu, label
     assert "理賠懶人包" not in menu and "理賠預審" not in menu
 
@@ -155,12 +156,24 @@ def all_text(sent):
     return "\n".join(parts)
 
 
-@pytest.mark.parametrize("cmd", ["理賠協助", "理賠預審", "理賠懶人包"])
+@pytest.mark.parametrize("cmd", ["理賠協助", "理賠預審"])
 def test_claim_assist_old_commands_compatible(sent, cmd):
     run(text_event(cmd))
     assert "理賠協助" in sent[0][0].text
     assert isinstance(sent[0][1], FlexMessage)  # 情境卡
     main.preclaim.sessions.clear("U_PLAIN")
+
+
+@pytest.mark.parametrize("cmd", ["理賠指南", "理賠懶人包"])
+def test_claim_guide_commands_show_guide_card(sent, cmd):
+    # V2.1：理賠懶人包改名理賠指南，先出指南卡，卡內按鈕進試算/文件流程
+    run(text_event(cmd))
+    assert isinstance(sent[0][0], FlexMessage)
+    card = all_text(sent)
+    assert "理賠指南" in card and "申請流程" in card and "應備文件" in card
+    assert "act=menu_claim_calc" in card  # 可進理賠試算（試算後給文件清單）
+    assert "act=menu_advisor" in card and "act=menu_clauses" in card
+    assert main.preclaim.sessions.get("U_PLAIN") is None
 
 
 def test_claim_assist_full_flow_calc_and_documents(sent, monkeypatch):
@@ -184,7 +197,8 @@ def test_claim_assist_full_flow_calc_and_documents(sent, monkeypatch):
 
 def test_claim_assist_direct_diagnosis_input(sent, monkeypatch):
     monkeypatch.setattr(main, "_load_user_policy_rows", lambda uid: [])
-    run(text_event("理賠懶人包"))
+    run(text_event("理賠懶人包"))  # 先指南卡
+    run(postback_event("act=menu_claim_calc"))  # 點卡內理賠試算進流程
     run(text_event("車禍骨折、住院 5 天、自費 3 萬"))
     assert "大概可申請" in all_text(sent) or "查不到" in all_text(sent)
     main.preclaim.sessions.clear("U_PLAIN")
