@@ -16,11 +16,11 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 from fastapi import Depends, FastAPI, HTTPException, Query, Response
-from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from jobs.repair_bars import normalize_bars, normalize_gaps, is_settlement
 from app.auth import auth_enabled, rate_limit, require_owner
+from app.cors_errors import check_required_env, install_cors_and_errors
 from engine.tmf_replay.config import Config
 from engine.tmf_replay.ledger import Ledger
 from engine.tmf_replay.market_data import Bar
@@ -135,8 +135,10 @@ def load_data():
     return out
 
 app = FastAPI(title="tmf-api")
-app.add_middleware(CORSMiddleware, allow_origins=allowed_origins(),
-                   allow_methods=["GET", "POST"], allow_credentials=False)
+# CORS：明確允許 Authorization（登入後的 POST 預檢原本被擋，iPhone 顯示 Load failed），
+# 並讓未處理的 500 也帶 CORS 標頭，瀏覽器才看得到錯誤訊息與 error_id。
+install_cors_and_errors(app, origins=allowed_origins())
+check_required_env()
 
 def _tp(iso):
     return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(TAIPEI)
