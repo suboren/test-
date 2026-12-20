@@ -12,7 +12,7 @@ from linebot.v3.webhooks import (
 
 import app.main as main
 
-EXPECTED_COMMANDS = ["保單健診", "理賠協助", "條款查詢", "同步保單", "找顧問", "主選單"]
+EXPECTED_COMMANDS = ["保單健診", "理賠試算", "商品比較", "我的保單", "理賠指南", "找顧問"]  # V2.1 六格
 
 
 def test_menu_page_returns_html_with_six_cards():

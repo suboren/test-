@@ -258,19 +258,25 @@ def test_claim_pack_accident_keywords():
 
 
 def test_claim_pack_flow_text(sent):
+    # V2.1：理賠懶人包先出理賠指南卡，點/打理賠試算才進試算＋文件流程
     run(text_event("理賠懶人包"))
-    assert "理賠協助" in all_text(sent)
+    assert "理賠指南" in all_text(sent)
+    assert "act=menu_claim_calc" in all_text(sent)
+    run(text_event("理賠試算"))
     run(text_event("膽囊切除手術、住院 3 天、自費約 6 萬"))
     text = all_text(sent)
     assert "大概可申請" in text and "先準備" in text
 
 
-def test_claim_pack_requires_consent(sent):
+def test_claim_guide_public_but_calc_requires_consent(sent):
+    # 指南是通用資訊不需同意；進理賠試算（用個人保單）才攔同意
     run(text_event("理賠懶人包", user="U_NEW_CLAIM"))
+    assert "理賠指南" in all_text(sent)
+    run(text_event("理賠試算", user="U_NEW_CLAIM"))
     assert "同意" in all_text(sent)
 
 
 def test_menu_contains_new_entries(sent):
     run(text_event("主選單"))
     text = all_text(sent)
-    assert "保費體檢" in text and "家庭保單" in text and "理賠協助" in text
+    assert "保費體檢" in text and "家庭保單" in text and "理賠試算" in text and "理賠指南" in text

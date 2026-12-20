@@ -187,7 +187,9 @@ def test_text_flow_browse_detail_compare(sent):
     assert len(sent[2]) == 1 and "先看結論" in " ".join(_flex_text(sent[2][0].to_dict(), []))
     # Quick Reply 精簡 4 顆
     qr = sent[2][-1].quick_reply
-    assert [i.action.text for i in qr.items] == ["保單健診", "理賠協助", "保單規劃", "主選單"]
+    assert [i.action.data for i in qr.items] == [
+        "act=menu_checkup", "act=menu_claim_calc",
+        "act=menu_product_cmp", "act=menu_advisor"]
 
 
 def test_postback_flow_and_terms_lock(sent):
