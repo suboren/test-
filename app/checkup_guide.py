@@ -119,14 +119,19 @@ def build_question_card(asked: Optional[Set[str]] = None,
                    "backgroundColor": "#2E4053", "paddingAll": "16px",
                    "contents": [_text(header, color="#FFFFFF",
                                       weight="bold", size="md")]},
+        # 按鈕緊接說明文字放 body（不用 footer 釘底）：與高圖表卡同列時
+        # 不會在中間留大片空白（Lin 2026-12-21 截圖）。
         "body": {"type": "box", "layout": "vertical", "spacing": "sm",
                  "paddingAll": "16px",
-                 "contents": [_text(intro, size="sm", color="#34495E")]},
-        "footer": {"type": "box", "layout": "vertical", "spacing": "sm",
-                   "paddingAll": "12px", "contents": buttons},
+                 "contents": [_text(intro, size="sm", color="#34495E"),
+                              {"type": "separator", "margin": "md"}]
+                 + buttons},
     }
-    return FlexMessage(alt_text=header[:400],
-                       contents=FlexContainer.from_dict(bubble))
+    msg = FlexMessage(alt_text=header[:400],
+                      contents=FlexContainer.from_dict(bubble))
+    # 獨立一則送出（同輪 reply 內），不與圖表卡合成等高 carousel。
+    object.__setattr__(msg, "keep_separate", True)  # pydantic 模型需繞過欄位檢查
+    return msg
 
 
 # ---------------------------------------------------------------- 規則式解答

@@ -661,7 +661,7 @@ def _run_checkup(api: MessagingApi, event, user_id: str) -> None:
         summary_message = TextMessage(text=to_line_text(format_user_summary_text(summary)))
     checkup_guide.sessions.reset(user_id)
     _save_checkup_detail(user_id, summary)
-    # 一輪一包：圖表卡＋問題卡合成一則 carousel 送出後停下來等好友點選；
+    # 同輪兩則：圖表卡＋問題卡各自自然高度（不合成等高 carousel 留空白），送出後等好友點選；
     # 建議/詳細說明存 detail，好友點「看為什麼/看詳細說明」才展開，
     # 不再背景 push 第二包。
     _send(api, event, attach_quick_reply([
