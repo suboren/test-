@@ -13,3 +13,6 @@ photos/
 
 # 費率 DM 原始 PDF 快取（約198MB，不進 repo；索引與費率 JSON 進 repo）
 data/rate_cache/
+
+# Rich Menu 發布紀錄（含 richMenuId，本機保存）
+tools/rich_menu_release.json

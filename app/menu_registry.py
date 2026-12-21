@@ -122,6 +122,33 @@ EXTRA_ACTION_HANDLERS: Dict[str, str] = {
     "menu_premium_calc": "premium_calc.start",  # flag 關閉時回誠實說明
     "flow_cancel": "session.cancel",           # 取消進行中流程
     "policy_upload": "my_policies.upload",     # 同步/上傳保單資料
+    # 保單健診子功能（規格 7.3：快速健診免填個資為預設入口）
+    "checkup_quick": "checkup.quickStart",     # 快速健診（免填個資、不持久保存）
+    "qc_set": "checkup.quickAnswer",           # 快速健診作答（f/v/rev）
+    "checkup_saved": "checkup.savedPolicies",  # 使用我的保單健診（需私訊+同意）
+    # 個資管理與自主刪除（規格 6.2、7.7）
+    "privacy_manage": "privacy.manage",
+    "privacy_clear_temp": "privacy.clearTemp",
+    "privacy_delete_review": "privacy.reviewDeletion",
+    "privacy_delete_confirm": "privacy.confirmDeletion",
+    "privacy_delete_cancel": "privacy.cancelDeletion",
+    "privacy_delete_status": "privacy.deletionStatus",
+}
+
+# 各 action 允許的額外參數與格式（act 以外）。未列者不得帶任何參數；
+# 未知鍵或格式不符一律拒絕，不信任用戶端傳入的 ID（伺服器端另驗所屬者）。
+_TOKEN_RE = r"[A-Za-z0-9_-]{16,64}"
+ACTION_PARAMS: Dict[str, Dict[str, str]] = {
+    "qc_set": {"f": r"(med|cancer|accident|life)",
+               "v": r"(none|below|mid|ok|unknown)",
+               "rev": r"[0-9]{1,3}"},
+    "privacy_delete_review": {"scope": r"(checkup_reports|all_saved_personal_data)"},
+    "privacy_delete_confirm": {"cid": _TOKEN_RE},
+    "privacy_delete_cancel": {"cid": _TOKEN_RE},
+}
+# 必填參數
+ACTION_REQUIRED_PARAMS: Dict[str, frozenset] = {
+    action: frozenset(spec) for action, spec in ACTION_PARAMS.items()
 }
 
 ACTION_HANDLERS: Dict[str, str] = {
@@ -134,7 +161,7 @@ CANONICAL_ACTIONS = frozenset(ACTION_HANDLERS)
 # 未列在此表的 action=（compare_*、plan_answer 等細部流程）不攔截，
 # 由既有 handler 原樣處理。
 LEGACY_ACTION_MAP: Dict[str, str] = {
-    "run_policy_checkup": "menu_checkup",
+    "run_policy_checkup": "checkup_saved",  # 舊「立即健診」按鈕：維持直接用已建檔保單健診
     "start_claim_assist": "menu_claim_calc",
     "start_preclaim": "menu_claim_calc",
     "claim_pack_start": "menu_claim_calc",
@@ -142,6 +169,8 @@ LEGACY_ACTION_MAP: Dict[str, str] = {
     "terms_query": "menu_clauses",
     "contact_advisor": "menu_advisor",
     "sync_policies": "policy_upload",
+    # 舊「確定刪除」卡：只開啟個資管理選擇頁，不可直接執行刪除（規格 6.4、7.7.2）
+    "delete_my_data_confirm": "privacy_manage",
 }
 
 # V2.1 新增/改義的文字指令 → canonical action（精確比對）。
@@ -153,6 +182,15 @@ TEXT_ACTION_MAP: Dict[str, str] = {
     "理賠懶人包": "menu_claim_guide",
     "商品比較": "menu_product_cmp",
     "我的保單": "menu_my_policies",
+    "快速健診": "checkup_quick",
+    # 個資：自然語言只開啟個資管理頁，不可直接刪除（規格 7.7.2）
+    "個資管理": "privacy_manage",
+    "刪除個人資料": "privacy_manage",
+    "刪除健診紀錄": "privacy_manage",
+    "刪除我的資料": "privacy_manage",
+    "刪除資料": "privacy_manage",
+    "清除本次資料": "privacy_clear_temp",
+    "查詢刪除進度": "privacy_delete_status",
 }
 
 _SLOTS = (
@@ -329,9 +367,18 @@ def parse_postback(data: Optional[str]) -> Tuple[Optional[str], Dict[str, str], 
         return None, params, "conflicting_action"
     if "act" in params:
         act = params["act"]
-        if act in CANONICAL_ACTIONS:
-            return act, params, None
-        return None, params, "unknown_action"
+        if act not in CANONICAL_ACTIONS:
+            return None, params, "unknown_action"
+        spec = ACTION_PARAMS.get(act, {})
+        extra = set(params) - {"act"}
+        if extra - set(spec):
+            return None, params, "unexpected_param"
+        if ACTION_REQUIRED_PARAMS.get(act, frozenset()) - extra:
+            return None, params, "missing_param"
+        for key, pattern in spec.items():
+            if key in params and not re.fullmatch(pattern, params[key]):
+                return None, params, "invalid_param"
+        return act, params, None
     if "action" in params:
         legacy = params["action"]
         if legacy in LEGACY_ACTION_MAP:

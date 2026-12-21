@@ -210,6 +210,13 @@ class DetailStore:
         with self._lock:
             return self._last.get(user_key)
 
+    def clear_kind(self, user_key: str, kind: str) -> None:
+        """只清除某一種功能的暫存（例如 checkup），其他功能保留。"""
+        with self._lock:
+            self._data.pop((user_key, kind), None)
+            if self._last.get(user_key) == kind:
+                self._last.pop(user_key, None)
+
     def clear_user(self, user_key: str) -> None:
         with self._lock:
             for key in [k for k in self._data if k[0] == user_key]:

@@ -157,7 +157,7 @@ def test_validate_registry_catches_errors():
 
 
 # ---------------------------------------------------------------- parse_postback
-@pytest.mark.parametrize("act", sorted(reg.CANONICAL_ACTIONS))
+@pytest.mark.parametrize("act", sorted(reg.CANONICAL_ACTIONS - set(reg.ACTION_REQUIRED_PARAMS)))
 def test_parse_canonical_allowlist(act):
     action, params, error = reg.parse_postback(f"act={act}")
     assert (action, error) == (act, None)
@@ -202,22 +202,31 @@ def test_parse_rejects_bad_postback(data, error):
 
 # ---------------------------------------------------------------- 六格派送
 def test_dispatch_checkup(sent, monkeypatch):
+    """V2.1 §7.3：保單健診格先給入口卡，快速健診（免填個資）為預設。"""
     called = []
     monkeypatch.setattr(main, "_run_checkup",
                         lambda api, event, uid: called.append(uid))
     run(postback_event("act=menu_checkup"))
+    card = all_text(sent)
+    assert called == []
+    assert "act=checkup_quick" in card and "act=checkup_saved" in card
+    assert "身分證" in card  # 說明不必填姓名或身分證字號
+    run(postback_event("act=checkup_saved"))
     assert called == [USER]
+    # 舊「立即健診」按鈕維持直接用已建檔保單健診
+    run(postback_event("action=run_policy_checkup"))
+    assert called == [USER, USER]
 
 
 def test_dispatch_checkup_group_and_no_consent(sent, monkeypatch):
     called = []
     monkeypatch.setattr(main, "_run_checkup",
                         lambda api, event, uid: called.append(uid))
-    run(postback_event("act=menu_checkup",
+    run(postback_event("act=checkup_saved",
                        source=GroupSource(type="group", group_id="G1")))
     assert called == [] and "私訊" in all_text(sent)
     monkeypatch.setattr(main, "_has_consent", lambda uid: False)
-    run(postback_event("act=menu_checkup"))
+    run(postback_event("act=checkup_saved"))
     assert called == [] and "隱私告知" in all_text(sent)
 
 

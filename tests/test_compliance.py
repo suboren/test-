@@ -160,18 +160,42 @@ def test_delete_my_data_flow(sent, monkeypatch):
         delete_user_rows=lambda uid: deleted.update(uid=uid) or
         {"policy_rows": 3, "contact_rows": 1}))
 
-    # 二次確認卡（含顧問身分警告）
+    # V2.1：文字只開啟個資管理頁，不直接刪除
     run(text_event("刪除我的資料", user="DEL1"))
     assert isinstance(sent[-1][0], FlexMessage)
-    assert "顧問身分" in str(sent[-1][0].to_dict())
+    assert "個資管理" in str(sent[-1][0].to_dict())
+    # 舊「確定刪除」卡也只開啟個資管理，不可一鍵刪除
+    run(postback_event("action=delete_my_data_confirm", user="DEL1"))
+    assert "個資管理" in str(sent[-1][0].to_dict())
+    assert d.get_agent("DEL1") is not None and deleted == {}
+    # 選全部刪除：影響卡含顧問身分警告與單次確認碼
+    run(postback_event("act=privacy_delete_review&scope=all_saved_personal_data",
+                       user="DEL1"))
+    card = str(sent[-1][0].to_dict())
+    assert "顧問身分" in card and "確認刪除（無法復原）" in card
+    cid = re.search(r"act=privacy_delete_confirm&cid=([A-Za-z0-9_-]+)", card).group(1)
     # 取消保留
+    run(postback_event(f"act=privacy_delete_cancel&cid={cid}", user="DEL1"))
+    assert "沒有刪除任何資料" in sent[-1][0].text
+    assert d.get_agent("DEL1") is not None
+    # 已取消的確認碼不能再用
+    run(postback_event(f"act=privacy_delete_confirm&cid={cid}", user="DEL1"))
+    assert "不會重複刪除" in sent[-1][0].text or "失效" in sent[-1][0].text
+    assert d.get_agent("DEL1") is not None
+    # 舊卡的取消按鈕仍可用
     run(postback_event("action=delete_my_data_cancel", user="DEL1"))
     assert "完整保留" in sent[-1][0].text
-    assert d.get_agent("DEL1") is not None
-    # 確定刪除
-    run(postback_event("action=delete_my_data_confirm", user="DEL1"))
+    # 重新確認後刪除
+    run(postback_event("act=privacy_delete_review&scope=all_saved_personal_data",
+                       user="DEL1"))
+    cid = re.search(r"act=privacy_delete_confirm&cid=([A-Za-z0-9_-]+)",
+                    str(sent[-1][0].to_dict())).group(1)
+    run(postback_event(f"act=privacy_delete_confirm&cid={cid}", user="DEL1"))
     reply = sent[-1][0].text
-    assert "保單明細 3 筆" in reply and "顧問身分與推薦碼已解除" in reply
+    assert "已完成" in reply and "資料庫" in reply and "試算表" in reply
+    # 重複點擊不重複刪除
+    run(postback_event(f"act=privacy_delete_confirm&cid={cid}", user="DEL1"))
+    assert "不會重複刪除" in sent[-1][0].text
     assert deleted["uid"] == "DEL1"
     assert d.get_agent("DEL1") is None
     assert not d.has_consent("DEL1")

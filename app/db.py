@@ -160,6 +160,23 @@ class Consent(Base):
     consented_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
+class PrivacyDeletionRequest(Base):
+    """自主刪除請求（規格 §7.7.3）：只存受控 subject reference（雜湊）、範圍、
+    狀態與各步驟結果；不存原始 LINE ID、保單內容或確認碼明文。"""
+    __tablename__ = "privacy_deletion_requests"
+    request_id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    subject_ref: Mapped[str] = mapped_column(String(64), index=True)
+    scope: Mapped[str] = mapped_column(String(40))
+    status: Mapped[str] = mapped_column(String(30))
+    revision: Mapped[str] = mapped_column(String(64), default="0")
+    confirmation_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    steps: Mapped[dict] = mapped_column(JSON, default=dict)
+    error_code: Mapped[Optional[str]] = mapped_column(String(40), nullable=True)
+
+
 class AgentInvite(Base):
     """顧問一次性邀請碼：現有顧問產生、7 天有效、用過即失效。"""
     __tablename__ = "agent_invites"

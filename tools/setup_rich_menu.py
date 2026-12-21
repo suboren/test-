@@ -25,11 +25,25 @@ Token 取得（不要把 token 寫進程式、聊天或 log）：
                      規格檢查（尺寸/大小/bounds 並集），不呼叫 LINE API
     --image PATH     圖片輸出路徑（預設 tools/rich_menu_v21.png）
     --json PATH      payload JSON 輸出路徑（預設 tools/rich_menu_v21.json）
-    --replace        部署成功後刪除其他同名舊選單；預設保留全部舊選單。
+    --replace        （僅供 setup() 函式庫流程）成功後刪除其他同名舊選單；
+                     分段發布（預設指令）不刪任何選單。
                      永遠不刪除部署前的舊 default ID（回滾用），即使同名。
     --project ID     Secret Manager 專案（預設 sinuous-land-517402-v0）
 
-安全部署流程（規格第 10 節）：
+分段發布（規格 10.1，指令列預設只做到候選，不切全體預設）：
+    1) 候選：python3 tools/setup_rich_menu.py --from-secret-manager \
+             [--test-user-id U...]
+       記錄舊 default -> validate -> create -> 上傳圖片 -> （可選）只掛到
+       獲准測試帳號 -> 寫 tools/rich_menu_release.json。不會改全體預設。
+    2) 測試帳號實機點六格、舊按鈕、健診、個資管理。
+    3) 正式切換（需人工批准）：
+       APPROVE_PRODUCTION_RELEASE=YES python3 tools/setup_rich_menu.py \
+             --from-secret-manager --promote <新 richMenuId>
+    4) 回滾（需人工批准）：
+       APPROVE_PRODUCTION_RELEASE=YES python3 tools/setup_rich_menu.py \
+             --from-secret-manager --rollback <舊 richMenuId 或 none>
+
+setup()（函式庫用，一次做完到設預設）的流程：
     GET 舊 default ID（404/無預設容忍並記錄）
     -> POST /v2/bot/richmenu/validate（成功才 create）
     -> POST /v2/bot/richmenu 建立 -> 上傳圖片 -> 設為全體預設
@@ -646,6 +660,94 @@ def setup(token: str, image_png: bytes, replace: bool = False) -> str:
     return new_id
 
 
+RELEASE_MANIFEST = os.path.join(_HERE, "rich_menu_release.json")
+
+
+def _sha256(data: bytes) -> str:
+    import hashlib
+    return hashlib.sha256(data).hexdigest()
+
+
+def _require_approval() -> None:
+    if os.environ.get("APPROVE_PRODUCTION_RELEASE", "") != "YES":
+        raise SystemExit("缺少正式發布批准：請確認測試帳號驗收通過後，"
+                         "以 APPROVE_PRODUCTION_RELEASE=YES 執行。未呼叫 LINE API。")
+
+
+def stage_candidate(token: str, image_png: bytes, test_user_id: str = "",
+                    manifest_path: str = RELEASE_MANIFEST) -> str:
+    """建立候選選單（不切全體預設）；可只掛到獲准測試帳號。回傳新 ID。"""
+    payload = build_rich_menu_payload()
+    checks = spec_checks(payload, image_png)
+    if not checks["ok"]:
+        raise RuntimeError(f"本地規格檢查未通過，不呼叫 LINE API：{checks}")
+    old_id = _get_old_default_id(token)
+    _api(token, "POST", f"{API_BASE}/v2/bot/richmenu/validate",
+         json.dumps(payload).encode())
+    print("validate：PASS")
+    created = _api(token, "POST", f"{API_BASE}/v2/bot/richmenu",
+                   json.dumps(payload).encode())
+    new_id = created.get("richMenuId")
+    if not new_id:
+        raise RuntimeError(f"create 未回 richMenuId：{created}")
+    manifest = {
+        "menu_name": MENU_NAME, "old_default_id": old_id, "new_id": new_id,
+        "payload_sha256": _sha256(json.dumps(payload, sort_keys=True).encode()),
+        "image_sha256": _sha256(image_png), "image_uploaded": False,
+        "test_user_linked": False, "promoted": False,
+    }
+
+    def save():
+        with open(manifest_path, "w", encoding="utf-8") as f:
+            json.dump(manifest, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+
+    save()  # 先記下新 ID，失敗也不盲目重建
+    print(f"候選 Rich Menu ID：{new_id}（已記入 {manifest_path}）")
+    _api(token, "POST", f"{DATA_API_BASE}/v2/bot/richmenu/{new_id}/content",
+         image_png, content_type="image/png")
+    manifest["image_uploaded"] = True
+    save()
+    if test_user_id:
+        _api(token, "POST",
+             f"{API_BASE}/v2/bot/user/{test_user_id}/richmenu/{new_id}", b"")
+        manifest["test_user_linked"] = True
+        save()
+        print("已只掛到測試帳號（個別掛載）；全體預設未變更。")
+    print(f"全體預設仍是：{old_id or '無'}。驗收後再用 --promote {new_id}。")
+    return new_id
+
+
+def promote(token: str, new_id: str) -> None:
+    """人工批准後設為全體預設並 GET 驗證。"""
+    _require_approval()
+    old_id = _get_old_default_id(token)
+    _api(token, "POST", f"{API_BASE}/v2/bot/user/all/richmenu/{new_id}", b"")
+    verified = _api(token, "GET", f"{API_BASE}/v2/bot/user/all/richmenu")
+    if (verified or {}).get("richMenuId") != new_id:
+        raise RuntimeError(f"GET 驗證失敗：目前 default={verified}，預期 {new_id}")
+    print(f"全體預設已切換：{old_id or '無'} -> {new_id}（GET 驗證通過）")
+    print("已開啟的聊天室可能要重新進入才會看到新選單。")
+    if old_id:
+        print(f"回滾：APPROVE_PRODUCTION_RELEASE=YES ... --rollback {old_id}")
+    else:
+        print("回滾：APPROVE_PRODUCTION_RELEASE=YES ... --rollback none")
+
+
+def rollback(token: str, old_id: str) -> None:
+    """人工批准後恢復舊全體預設；none 表示原本無 API default。"""
+    _require_approval()
+    if old_id.lower() == "none":
+        _api(token, "DELETE", f"{API_BASE}/v2/bot/user/all/richmenu")
+        print("已解除 API 全體預設（恢復原本無 API default 的狀態）。")
+        return
+    _api(token, "POST", f"{API_BASE}/v2/bot/user/all/richmenu/{old_id}", b"")
+    verified = _api(token, "GET", f"{API_BASE}/v2/bot/user/all/richmenu")
+    if (verified or {}).get("richMenuId") != old_id:
+        raise RuntimeError(f"回滾 GET 驗證失敗：目前 default={verified}")
+    print(f"已回滾全體預設到 {old_id}。個別掛載的使用者需另外檢查。")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="建立 Carol Rich Menu V2.1 圖文選單")
     ap.add_argument("--dry-run", action="store_true",
@@ -656,7 +758,21 @@ def main() -> None:
                     help="部署成功後刪除其他同名舊選單（永不刪舊 default）")
     ap.add_argument("--from-secret-manager", action="store_true")
     ap.add_argument("--project", default="sinuous-land-517402-v0")
+    ap.add_argument("--test-user-id", default="",
+                    help="候選階段只掛到這個獲准的測試帳號")
+    ap.add_argument("--promote", metavar="RICH_MENU_ID",
+                    help="設為全體預設（需 APPROVE_PRODUCTION_RELEASE=YES）")
+    ap.add_argument("--rollback", metavar="OLD_ID_OR_NONE",
+                    help="恢復舊全體預設（需 APPROVE_PRODUCTION_RELEASE=YES）")
     args = ap.parse_args()
+    if args.promote or args.rollback:
+        _require_approval()  # 先擋，避免讀 token
+        token = get_token(args.from_secret_manager, args.project)
+        if args.promote:
+            promote(token, args.promote)
+        else:
+            rollback(token, args.rollback)
+        return
 
     payload = build_rich_menu_payload()
     image_png = generate_image()
@@ -677,8 +793,7 @@ def main() -> None:
         return
 
     token = get_token(args.from_secret_manager, args.project)
-    rich_menu_id = setup(token, image_png, replace=args.replace)
-    print(f"Rich Menu V2.1 已建立並設為預設：{rich_menu_id}")
+    stage_candidate(token, image_png, test_user_id=args.test_user_id)
 
 
 if __name__ == "__main__":

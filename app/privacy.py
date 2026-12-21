@@ -183,3 +183,117 @@ def build_disclaimer_card() -> FlexMessage:
                    }]},
     }
     return _flex("⚖️ 法律免責聲明", bubble)
+
+
+# ---------------------------------------------------------------- V2.1 個資管理（規格 §7.7）
+def _pb_button(label: str, data: str, display: str, style: str = "secondary",
+               color: str = "") -> dict:
+    node = {"type": "button", "style": style, "height": "sm",
+            "action": {"type": "postback", "label": label[:20], "data": data,
+                       "displayText": display[:300]}}
+    if color:
+        node["color"] = color
+    return node
+
+
+def build_privacy_manage_card() -> FlexMessage:
+    """個資管理：選擇刪除範圍（不直接刪除）。"""
+    body = [
+        _text("選一個範圍，下一步會先列出影響，按確認才會刪除。",
+              size="sm", color="#34495E"),
+        _text("• 清除本次健診資料：只清掉這次快速健診與健診暫存，已建檔的保單不受影響。",
+              size="xs", color="#5D6D7E"),
+        _text("• 刪除健診紀錄：清掉健診結果快取與說明暫存。",
+              size="xs", color="#5D6D7E"),
+        _text("• 刪除所有已儲存個人資料：保單、保障彙總、紀錄全部刪除。",
+              size="xs", color="#5D6D7E"),
+        _text("想只刪某一張保單，目前請輸入「找顧問」由專人協助。",
+              size="xs", color="#7F8C8D", margin="md"),
+    ]
+    bubble = {
+        "type": "bubble", "size": "mega",
+        "header": {"type": "box", "layout": "vertical", "backgroundColor": "#1B4F72",
+                   "paddingAll": "16px",
+                   "contents": [_text("🔒 個資管理", color="#FFFFFF", weight="bold",
+                                      size="lg")]},
+        "body": {"type": "box", "layout": "vertical", "spacing": "sm",
+                 "paddingAll": "16px", "contents": body},
+        "footer": {"type": "box", "layout": "vertical", "spacing": "sm",
+                   "paddingAll": "12px", "contents": [
+                       _pb_button("清除本次健診資料", "act=privacy_clear_temp",
+                                  "清除本次健診資料"),
+                       _pb_button("刪除健診紀錄",
+                                  "act=privacy_delete_review&scope=checkup_reports",
+                                  "刪除健診紀錄"),
+                       _pb_button("刪除所有已儲存個人資料",
+                                  "act=privacy_delete_review&scope=all_saved_personal_data",
+                                  "刪除所有已儲存個人資料"),
+                       _pb_button("查詢刪除進度", "act=privacy_delete_status",
+                                  "查詢刪除進度"),
+                   ]},
+    }
+    return _flex("🔒 個資管理：選擇要清除或刪除的範圍", bubble)
+
+
+def build_deletion_review_card(token: str, scope: str, is_agent: bool = False,
+                               ttl_minutes: int = 10) -> FlexMessage:
+    """刪除影響與例外 + 單次確認碼按鈕。token 只放在本卡按鈕 data。"""
+    from app.privacy_deletion import EXCEPTIONS_TEXT, SCOPES
+    info = SCOPES[scope]
+    body = [
+        _text(f"會刪除：{info['removes']}", size="sm", color="#2C3E50"),
+        _text(f"不受影響：{info['keeps']}", size="sm", color="#34495E", margin="sm"),
+    ]
+    if info.get("lose"):
+        body.append(_text(info["lose"], size="sm", color="#B03A2E", margin="sm"))
+    if is_agent and scope == "all_saved_personal_data":
+        body.append(_text("你目前是顧問：顧問身分與推薦碼會一併解除，綁定的客戶也會解除綁定。",
+                          size="sm", color="#B03A2E", weight="bold", margin="sm"))
+    body.append(_text(EXCEPTIONS_TEXT, size="xs", color="#7F8C8D", margin="md"))
+    body.append(_text(f"這張確認卡 {ttl_minutes} 分鐘內有效，只能使用一次。",
+                      size="xs", color="#7F8C8D"))
+    bubble = {
+        "type": "bubble", "size": "mega",
+        "header": {"type": "box", "layout": "vertical", "backgroundColor": "#B03A2E",
+                   "paddingAll": "16px",
+                   "contents": [_text(f"🗑️ {info['label']}", color="#FFFFFF",
+                                      weight="bold", size="lg")]},
+        "body": {"type": "box", "layout": "vertical", "spacing": "sm",
+                 "paddingAll": "16px", "contents": body},
+        "footer": {"type": "box", "layout": "vertical", "spacing": "sm",
+                   "paddingAll": "12px", "contents": [
+                       _pb_button("確認刪除（無法復原）",
+                                  f"act=privacy_delete_confirm&cid={token}",
+                                  "確認刪除", style="primary", color="#B03A2E"),
+                       _pb_button("取消", f"act=privacy_delete_cancel&cid={token}",
+                                  "取消刪除"),
+                   ]},
+    }
+    return _flex(f"🗑️ {info['label']}：確認前請看影響範圍", bubble)
+
+
+_STEP_LABELS = {
+    "sheets": "試算表（保單明細、諮詢需求）",
+    "database": "資料庫（保單、紀錄、同意）",
+    "conversation_state": "對話暫存與記憶",
+    "checkup_cache": "健診快取",
+    "checkup_details": "健診說明暫存",
+    "checkup_session": "進行中的健診問答",
+    "quick_checkup": "快速健診暫存",
+    "persisted_reports": "已儲存健診報告",
+}
+_STEP_VALUES = {"done": "已刪除", "failed": "失敗", "not_stored": "本來就沒有儲存",
+                "not_applicable": "不適用"}
+
+
+def deletion_result_text(job) -> str:
+    """依逐項實際結果回報，不假稱全部完成。"""
+    from app.privacy_deletion import SCOPES, STATUS_LABELS
+    label = SCOPES.get(job.scope, {}).get("label", "刪除")
+    lines = [f"🗑️ {label}：{STATUS_LABELS.get(job.status, job.status)}"]
+    for key, value in (job.steps or {}).items():
+        lines.append(f"• {_STEP_LABELS.get(key, key)}：{_STEP_VALUES.get(value, value)}")
+    if job.status in ("partially_completed", "failed_retryable"):
+        lines.append("沒刪完的項目可以到「個資管理」再試一次，或輸入「找顧問」請專人確認。")
+    lines.append("LINE 聊天紀錄由 LINE 保存，Carol 無法刪除。")
+    return "\n".join(lines)

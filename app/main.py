@@ -81,6 +81,8 @@ from app import personal_query
 from app import plain_reply
 from app.reply_pack import coalesce_messages
 from app import privacy
+from app import privacy_deletion
+from app import quick_checkup
 from app.db import db as flywheel_db
 from app import notifications
 from app.policy_sync import rows_from_db_policies, sync_policy_rows
@@ -746,6 +748,182 @@ def _delete_my_data(user_key: str) -> dict:
     with _consent_lock:
         _consent_memory.discard(user_key)
     return result
+
+
+def _is_private_chat(event) -> bool:
+    """一對一聊天室（source.type == user）。群組/多人聊天室不處理個人資料。"""
+    src = getattr(event, "source", None)
+    return getattr(src, "type", None) == "user" and \
+        bool(getattr(src, "user_id", None))
+
+
+def _require_private(api: MessagingApi, event, feature: str) -> bool:
+    if _is_private_chat(event):
+        return True
+    _send(api, event, attach_quick_reply([TextMessage(text=(
+        f"「{feature}」只在一對一聊天室使用，請私訊 Carol，"
+        "避免群組其他人看到你的資料 🙏"))]))
+    return False
+
+
+def _clear_checkup_temp(user_key: str) -> Dict[str, str]:
+    """清除本人本次健診暫存（不動已建檔保單、工單）。"""
+    steps: Dict[str, str] = {}
+    quick_checkup.store.clear(user_key)
+    steps["quick_checkup"] = "done"
+    checkup_guide.sessions.clear(user_key)
+    steps["checkup_session"] = "done"
+    plain_reply.details.clear_kind(user_key, "checkup")
+    steps["checkup_details"] = "done"
+    _invalidate_checkup_cache(user_key)
+    steps["checkup_cache"] = "done"
+    return steps
+
+
+def _execute_deletion(scope: str, user_key: str) -> Dict[str, str]:
+    """privacy_deletion 的逐項執行器；冪等（資料不存在也視為完成）。"""
+    if scope == "checkup_reports":
+        steps = _clear_checkup_temp(user_key)
+        steps["persisted_reports"] = "not_stored"  # 健診報告本來就不持久保存
+        return steps
+    if scope == "all_saved_personal_data":
+        quick_checkup.store.clear(user_key)
+        result = _delete_my_data(user_key)
+        return {
+            "sheets": ("failed" if result.get("sheets_error") else
+                       "done" if sheets_exporter else "not_applicable"),
+            "database": ("failed" if result.get("db_error") else
+                         "done" if flywheel_db.enabled else "not_applicable"),
+            "conversation_state": "done",
+            "quick_checkup": "done",
+        }
+    raise ValueError("unknown scope")
+
+
+def _deletion_revision(scope: str, user_key: str) -> str:
+    """資料版本：確認前後不同就不執行，請本人重新確認影響範圍。"""
+    if scope != "all_saved_personal_data":
+        return "0"
+    rows = _load_user_policy_rows(user_key)
+    is_agent = bool(flywheel_db.get_agent(user_key)) if flywheel_db.enabled else False
+    return f"rows={len(rows)};agent={int(is_agent)}"
+
+
+_memory_deletion_store = privacy_deletion.MemoryDeletionStore()
+
+
+def _deletion_store():
+    if flywheel_db.enabled:
+        return privacy_deletion.SqlDeletionStore(flywheel_db)
+    return _memory_deletion_store
+
+
+deletion_service = privacy_deletion.PrivacyDeletionService(
+    store_provider=lambda: _deletion_store(),
+    executor=lambda scope, user_key: _execute_deletion(scope, user_key),
+    revision_fn=lambda scope, user_key: _deletion_revision(scope, user_key),
+)
+
+
+def _handle_privacy_action(api: MessagingApi, event, user_key: str,
+                           action: str, params: Dict[str, str]) -> None:
+    """個資管理與自主刪除（規格 7.7）。僅一對一私訊、僅本人資料。"""
+    if not _require_private(api, event, "個資管理"):
+        return
+    if action == "privacy_manage":
+        _send(api, event, [privacy.build_privacy_manage_card()])
+        return
+    if action == "privacy_clear_temp":
+        _clear_checkup_temp(user_key)
+        _send(api, event, attach_quick_reply([TextMessage(text=(
+            "已清除本次健診資料（快速健診答案、健診暫存與快取）。\n"
+            "已建檔的保單和顧問留言都沒有變動。"))]))
+        return
+    if action == "privacy_delete_review":
+        scope = params.get("scope", "")
+        try:
+            token, _job = deletion_service.review(user_key, scope)
+        except Exception:
+            logger.exception("建立刪除確認失敗")
+            _send(api, event, [TextMessage(text=(
+                "現在沒辦法建立刪除確認，資料沒有被刪除。請稍後再試，"
+                "或輸入「找顧問」請專人協助。"))])
+            return
+        is_agent = False
+        if scope == "all_saved_personal_data" and flywheel_db.enabled:
+            try:
+                is_agent = bool(flywheel_db.get_agent(user_key))
+            except Exception:
+                logger.exception("查詢顧問身分失敗")
+        _send(api, event, [privacy.build_deletion_review_card(
+            token, scope, is_agent=is_agent,
+            ttl_minutes=int(deletion_service.ttl.total_seconds() // 60))])
+        return
+    if action == "privacy_delete_confirm":
+        _start_loading(api, event)
+        outcome, job = deletion_service.confirm(user_key, params.get("cid", ""))
+        if outcome in ("not_found", "expired"):
+            text = ("這張確認卡已失效（超過有效時間或不是你的確認卡），資料沒有被刪除。"
+                    "如果還要刪除，請到「個資管理」重新選擇。")
+        elif outcome == "revision_changed":
+            text = ("確認後你的資料有變動，為了避免刪錯範圍，這次沒有執行刪除。"
+                    "請到「個資管理」重新確認影響範圍。")
+        elif outcome == "already":
+            text = ("這張確認卡已經用過了，不會重複刪除。\n\n"
+                    + privacy.deletion_result_text(job)
+                    if job and job.status not in (privacy_deletion.PENDING,
+                                                  privacy_deletion.CANCELLED)
+                    else "這張確認卡已經用過或已取消，不會重複刪除。")
+        else:
+            text = privacy.deletion_result_text(job)
+        _send(api, event, attach_quick_reply([TextMessage(text=text)]))
+        return
+    if action == "privacy_delete_cancel":
+        job = deletion_service.cancel(user_key, params.get("cid", ""))
+        if job is not None and job.status not in (privacy_deletion.CANCELLED,
+                                                  privacy_deletion.PENDING):
+            text = ("這次刪除已經執行，取消只能用在還沒確認的刪除。\n\n"
+                    + privacy.deletion_result_text(job))
+        else:
+            text = "好的，已取消，這次沒有刪除任何資料。"
+        _send(api, event, attach_quick_reply([TextMessage(text=text)]))
+        return
+    if action == "privacy_delete_status":
+        job = deletion_service.latest(user_key)
+        text = privacy.deletion_result_text(job) if job else "目前沒有你的刪除紀錄。"
+        _send(api, event, attach_quick_reply([TextMessage(text=text)]))
+        return
+
+
+def _handle_quick_checkup(api: MessagingApi, event, user_key: str,
+                          action: str, params: Dict[str, str]) -> None:
+    """快速健診（免填個資、不需同意/綁定、不持久保存；規格 7.3）。"""
+    if not _require_private(api, event, "快速健診"):
+        return
+    if action == "checkup_quick":
+        session = quick_checkup.store.start(user_key)
+        _send(api, event, [quick_checkup.build_question_card(session)])
+        return
+    session, err = quick_checkup.store.answer(
+        user_key, params.get("f", ""), params.get("v", ""),
+        int(params.get("rev", "-1")))
+    if err == "expired":
+        _send(api, event, [TextMessage(text=(
+            "這次快速健診已經逾時，答案已清除。想再做一次請點下面的按鈕。")),
+            quick_checkup.build_entry_card()])
+        return
+    if err:
+        current = quick_checkup.store.get(user_key)
+        msgs = [TextMessage(text="這個按鈕是舊的，請從最新一題繼續 🙏")]
+        if current and quick_checkup.next_field(current.answers):
+            msgs.append(quick_checkup.build_question_card(current))
+        _send(api, event, msgs)
+        return
+    if quick_checkup.next_field(session.answers) is not None:
+        _send(api, event, [quick_checkup.build_question_card(session)])
+        return
+    quick_checkup.store.clear(user_key)  # 結果產生後立即清除暫存
+    _send(api, event, [quick_checkup.build_result_card(session.answers)])
 
 
 def _terms_version_text() -> str:
@@ -1736,16 +1914,28 @@ def _send_unknown_action(api: MessagingApi, event) -> None:
 
 
 def _dispatch_canonical_action(api: MessagingApi, event, user_key: str,
-                               action: str) -> bool:
+                               action: str,
+                               params: Optional[Dict[str, str]] = None) -> bool:
     """統一 Action Router 派送（Rich Menu/Quick Reply/Flex/文字共用）。
 
     只派送 registry allowlist 內的 canonical action 到既有 handler；
     回傳 True 表示已處理。
     """
+    params = params or {}
     if action == "menu_checkup":
+        # 規格 7.3：快速健診（免填個資）為預設入口，使用我的保單為選用入口
+        _send(api, event, [quick_checkup.build_entry_card()])
+        return True
+    if action == "checkup_saved":
         if _require_identified(api, event, "保單健診") and \
                 _require_consent(api, event, user_key, "保單健診"):
             _run_checkup(api, event, user_key)
+        return True
+    if action in ("checkup_quick", "qc_set"):
+        _handle_quick_checkup(api, event, user_key, action, params)
+        return True
+    if action.startswith("privacy_"):
+        _handle_privacy_action(api, event, user_key, action, params)
         return True
     if action == "menu_claim_calc":
         if _require_consent(api, event, user_key, "理賠試算"):
@@ -1994,7 +2184,8 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
         _send_unknown_action(api, event)
         return
     if canonical_action:
-        _dispatch_canonical_action(api, event, user_key, canonical_action)
+        _dispatch_canonical_action(api, event, user_key, canonical_action,
+                                   _router_params)
         return
     params = parse_qs(event.postback.data)
     action = params.get("action", [""])[0]
@@ -2009,21 +2200,8 @@ def handle_postback(api: MessagingApi, event: PostbackEvent) -> None:
         ]))
         return
 
-    if action == "delete_my_data_confirm":
-        result = _delete_my_data(user_key)
-        lines = [
-            "🗑️ 已刪除您的資料：",
-            f"• 保單明細 {result['sheet_policy_rows']} 筆、諮詢需求 {result['sheet_contact_rows']} 筆（試算表）",
-            f"• 保單 {result.get('policies', 0)} 筆、互動紀錄 {result.get('events', 0)} 筆、"
-            f"標籤 {result.get('tags', 0)} 筆、理賠預審紀錄 {result.get('claims', 0)} 筆（資料庫）",
-        ]
-        if result.get("agent_removed"):
-            lines.append(f"• 顧問身分與推薦碼已解除，{result.get('clients_unbound', 0)} 位綁定客戶已解除綁定")
-        if result.get("sheets_error") or result.get("db_error"):
-            lines.append("⚠️ 部分刪除發生錯誤，請輸入「找顧問」聯繫管理員協助確認。")
-        lines.append("之後使用健診等功能需重新同意並重新建檔；公開條款查詢可直接使用。")
-        _send(api, event, attach_quick_reply([TextMessage(text="\n".join(lines))]))
-        return
+    # 舊「確定刪除」卡（action=delete_my_data_confirm）已由 menu_registry
+    # 映射到 privacy_manage：只開啟範圍選擇與二次確認，不再一鍵刪除。
 
     if action == "delete_my_data_cancel":
         _send(api, event, attach_quick_reply(
@@ -2612,6 +2790,9 @@ def process_events(events: list) -> None:
                 _dispatch(api, blob_api, event)
             except Exception:
                 logger.exception("處理事件失敗：%s", type(event).__name__)
+                event_id = getattr(event, "webhook_event_id", None)
+                if event_id:
+                    event_dedupe.discard(str(event_id))
                 if getattr(event, "reply_token", None):
                     try:
                         _send(api, event, [TextMessage(text=GENERIC_ERROR)])

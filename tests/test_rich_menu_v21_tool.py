@@ -217,3 +217,60 @@ def test_dry_run_writes_files_without_api(tool, tmp_path, monkeypatch):
     assert len(image.read_bytes()) <= 900 * 1024
     assert json.loads(payload_json.read_text(encoding="utf-8")) == \
         tool.build_rich_menu_payload()
+
+
+# ---------------------------------------------------------------- 分段發布（規格 10.1）
+def test_stage_candidate_never_changes_default(tool, image_png, monkeypatch, tmp_path):
+    fake = FakeAPI(old_id="richmenu-old")
+    monkeypatch.setattr(tool, "_api", fake)
+    manifest = tmp_path / "release.json"
+    new_id = tool.stage_candidate("dummy-token", image_png,
+                                  test_user_id="Utest", manifest_path=str(manifest))
+    assert new_id == "richmenu-new"
+    assert fake.default_id == "richmenu-old"  # 全體預設未變
+    assert not any(m == "POST" and "/user/all/richmenu/" in u for m, u in fake.calls)
+    assert ("POST", "https://api.line.me/v2/bot/user/Utest/richmenu/richmenu-new") \
+        in fake.calls
+    assert fake.deletes == []
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    assert data["old_default_id"] == "richmenu-old" and data["new_id"] == "richmenu-new"
+    assert data["image_uploaded"] and data["test_user_linked"] and not data["promoted"]
+
+
+def test_stage_candidate_validate_failure_does_not_create(tool, image_png,
+                                                          monkeypatch, tmp_path):
+    fake = FakeAPI(validate_fails=True)
+    monkeypatch.setattr(tool, "_api", fake)
+    with pytest.raises(RuntimeError):
+        tool.stage_candidate("t", image_png, manifest_path=str(tmp_path / "m.json"))
+    assert ("POST", "https://api.line.me/v2/bot/richmenu") not in fake.calls
+
+
+def test_promote_and_rollback_require_approval(tool, monkeypatch):
+    fake = FakeAPI(old_id="richmenu-old")
+    monkeypatch.setattr(tool, "_api", fake)
+    monkeypatch.delenv("APPROVE_PRODUCTION_RELEASE", raising=False)
+    with pytest.raises(SystemExit):
+        tool.promote("t", "richmenu-new")
+    with pytest.raises(SystemExit):
+        tool.rollback("t", "richmenu-old")
+    assert fake.calls == []
+    monkeypatch.setenv("APPROVE_PRODUCTION_RELEASE", "YES")
+    tool.promote("t", "richmenu-new")
+    assert fake.default_id == "richmenu-new"
+    tool.rollback("t", "richmenu-old")
+    assert fake.default_id == "richmenu-old"
+
+
+def test_cli_default_run_only_stages(tool, image_png, monkeypatch, tmp_path):
+    fake = FakeAPI(old_id="richmenu-old")
+    monkeypatch.setattr(tool, "_api", fake)
+    monkeypatch.setattr(tool, "get_token", lambda *a: "t")
+    monkeypatch.setattr(tool, "RELEASE_MANIFEST", str(tmp_path / "m.json"))
+    monkeypatch.setattr(tool.stage_candidate, "__defaults__",
+                        ("", str(tmp_path / "m.json")))
+    monkeypatch.setattr("sys.argv", [
+        "setup_rich_menu.py", "--image", str(tmp_path / "i.png"),
+        "--json", str(tmp_path / "p.json")])
+    tool.main()
+    assert fake.default_id == "richmenu-old"
