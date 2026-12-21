@@ -173,9 +173,15 @@ def test_checkup_one_pack_no_background_push(api, monkeypatch):
     monkeypatch.setattr(main, "_load_checkup_summary",
                         lambda uid: (summary_with_bs(uid), None))
     main.handle_text_message(api, text_event("保單健診"))
-    assert_one_pack(api)  # 圖表+問題卡 carousel 一則，不背景 push 第二包
-    contents = api.replies[0][0].contents.to_dict()
-    assert contents["type"] == "carousel"
+    # 同輪 reply 兩則（圖表卡+問題卡各自自然高度，不合成等高 carousel
+    # 留空白；Lin 2026-12-21），不背景 push 第二包
+    assert len(api.replies) == 1 and api.pushes == []
+    msgs = api.replies[0]
+    assert len(msgs) == 2
+    assert all(m.contents.to_dict()["type"] == "bubble" for m in msgs)
+    qbody = msgs[1].contents.to_dict()["body"]["contents"]
+    assert any(c.get("type") == "button" for c in qbody)
+    assert "footer" not in msgs[1].contents.to_dict()
 
 
 def test_claim_assist_start_one_pack(api):
@@ -261,3 +267,19 @@ def test_flywheel_from_event_does_not_push_user(monkeypatch):
           "flex": {"kind": "r04_travel"}, "text": "旅平"}],
         from_event=True)
     assert pushed == []  # 同一輪已回覆，不主動連發
+
+
+def test_coalesce_carousel_footer_moves_into_body():
+    # carousel 等高：footer 釘底會在矮卡中間留空白，合併時移入 body
+    out = coalesce_messages([build_insurance_main_menu(),
+                             personal_query.build_clarify_card("保險怎麼買")])
+    bubbles = out[0].contents.to_dict()["contents"]
+    assert all("footer" not in b for b in bubbles)
+
+
+def test_coalesce_keep_separate_card_not_in_carousel():
+    from app import checkup_guide
+    out = coalesce_messages([build_insurance_main_menu(),
+                             checkup_guide.build_question_card()])
+    assert len(out) == 2
+    assert all(m.contents.to_dict()["type"] == "bubble" for m in out)

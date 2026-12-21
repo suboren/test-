@@ -94,10 +94,11 @@ def action_bubble(liff_url: str | None) -> dict:
     if liff_url:
         btns.insert(0, {"type": "button", "style": "primary",
                         "action": {"type": "uri", "label": "進入完整比較", "uri": liff_url}})
+    # 按鈕放 body 緊接文字：carousel 等高時不用 footer 釘底，避免中間空白。
     return {"type": "bubble", "size": "kilo", "body": {"type": "box", "layout": "vertical", "spacing": "md",
             "contents": [{"type": "text", "text": "想看更完整的比較？", "weight": "bold"},
-                         {"type": "text", "text": DISCLAIMER, "size": "xxs", "wrap": True, "color": "#888888"}]},
-            "footer": {"type": "box", "layout": "vertical", "spacing": "sm", "contents": btns}}
+                         {"type": "text", "text": DISCLAIMER, "size": "xxs", "wrap": True, "color": "#888888"},
+                         {"type": "separator", "margin": "md"}] + btns}}
 
 
 def comparison_message(products: list[Product], premiums: dict[str, str] | None = None,

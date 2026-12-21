@@ -110,8 +110,10 @@ def test_chart_no_numeric_coverage_still_shows_kpi():
 def test_question_card_lists_unasked_and_advisor():
     card = checkup_guide.build_question_card(asked={"gap", "premium"})
     d = card.contents.to_dict()
-    labels = [c["action"]["label"] for c in d["footer"]["contents"]]
-    datas = [c["action"]["data"] for c in d["footer"]["contents"]]
+    btns = [c for c in d["body"]["contents"] if c.get("type") == "button"]
+    assert "footer" not in d  # 按鈕緊接說明，不釘底留空白
+    labels = [c["action"]["label"] for c in btns]
+    datas = [c["action"]["data"] for c in btns]
     assert "我的保障缺口在哪？" not in labels
     assert "醫療險夠不夠？" in labels
     assert "action=checkup_q&q=medical" in datas
@@ -123,7 +125,8 @@ def test_question_card_all_asked():
     card = checkup_guide.build_question_card(
         asked={code for code, _ in checkup_guide.QUESTIONS})
     d = card.contents.to_dict()
-    labels = [c["action"]["label"] for c in d["footer"]["contents"]]
+    labels = [c["action"]["label"] for c in d["body"]["contents"]
+              if c.get("type") == "button"]
     assert labels == ["重新保單健診", "👨‍💼 找顧問討論"]
 
 
@@ -238,7 +241,8 @@ def test_checkup_sends_chart_ai_and_question_card(sent, monkeypatch):
     assert isinstance(msgs[1], FlexMessage)          # 問題點選卡
     assert len(sent) == 1  # 只送一包，等好友點選
     labels = [c["action"]["label"]
-              for c in msgs[1].contents.to_dict()["footer"]["contents"]]
+              for c in msgs[1].contents.to_dict()["body"]["contents"]
+              if c.get("type") == "button"]
     assert "我的保障缺口在哪？" in labels
 
 
@@ -273,7 +277,8 @@ def test_guided_question_flow_no_repeat_recommendation(sent, monkeypatch):
     answer, card = sent[1]
     assert "180.0 萬元" in answer.text
     labels = [c["action"]["label"]
-              for c in card.contents.to_dict()["footer"]["contents"]]
+              for c in card.contents.to_dict()["body"]["contents"]
+              if c.get("type") == "button"]
     assert "癌症保障夠嗎？" not in labels       # 已問不重複推薦
     assert "我的保障缺口在哪？" in labels
     assert labels[-1] == "👨‍💼 找顧問討論"
